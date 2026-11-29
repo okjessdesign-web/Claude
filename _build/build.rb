@@ -1047,3 +1047,28 @@ File.write(File.join(SITE, 'sitemap.xml'),
   pages.map { |s| "  <url><loc>#{s == 'index' ? DOMAIN : "#{DOMAIN}#{s}"}</loc></url>" }.join("\n") + "\n</urlset>\n")
 File.write(File.join(SITE, 'robots.txt'), "User-agent: *\nAllow: /\nDisallow: /index_1.html\nDisallow: /noko-blind-box_1.html\nDisallow: /_build/\n\nSitemap: #{DOMAIN}sitemap.xml\n")
 puts 'SEO tags, sitemap.xml, robots.txt'
+
+# Own copies of everything that used to load from Framer's servers (the Framer plan ends Aug 2027).
+# Each picture/video is saved once into media/ at the same size the site already used; later builds reuse the saved copy.
+MEDIA = File.join(SITE, 'media')
+Dir.mkdir(MEDIA) unless Dir.exist?(MEDIA)
+FRAMER = %r{https://framerusercontent\.com/(?:images|assets)/([A-Za-z0-9]+)\.([a-z0-9]+)(?:\?scale-down-to=(\d+))?}
+def local_name(id, ext, size) size ? "#{id}-#{size}.#{ext}" : "#{id}.#{ext}" end
+built = Dir[File.join(SITE, '*.html')].reject { |f| f.end_with?('_1.html') }   # the two _1 files are the templates, left as they are
+want = {}
+built.each { |f| File.read(f, encoding: 'UTF-8').scan(FRAMER) { want[$&] = local_name($1, $2, $3) } }
+todo = want.reject { |_, n| File.size?(File.join(MEDIA, n)) }.to_a
+fails = []
+4.times.map { Thread.new { while (job = todo.shift)
+  url, name = job; out = File.join(MEDIA, name)
+  ok = system('curl', '-sfL', '--retry', '2', '--max-time', '180', '-o', out + '.part', url) && File.size?(out + '.part')
+  ok ? File.rename(out + '.part', out) : (fails << url; File.delete(out + '.part') rescue nil)
+end } }.each(&:join)
+abort "could not save from Framer: #{fails.join(' ')}" unless fails.empty?
+built.each do |f|
+  s = File.read(f, encoding: 'UTF-8')
+  t = s.gsub(/(<meta property="og:image" content=")#{FRAMER}/) { $1 + DOMAIN + 'media/' + local_name($2, $3, $4) }   # link previews need the full address
+       .gsub(FRAMER) { 'media/' + local_name($1, $2, $3) }
+  File.write(f, t) if t != s
+end
+puts "media/: #{want.size} files used (#{want.size - fails.size} saved locally)"
