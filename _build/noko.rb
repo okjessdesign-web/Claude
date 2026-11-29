@@ -129,7 +129,7 @@ page('index', 'NOKO | Art that gives back', 'NOKO is a blind box series of hand-
   <section class="prog" id="progress">
     <div class="prog-head"><span class="prog-n display ghost">10</span><h2 class="mono">&lt;Animals successfully rehabilitated&gt;</h2></div>
     <ul class="prog-list">
-  #{ANIMALS.each_with_index.map { |(n, img, w), i| %(    <li data-img="img/animal-#{img}.jpg"><span class="mono muted">#{format('%02d', i + 1)}</span><span class="nm">#{n}</span><span class="where mono">#{w}</span><img class="thumb" src="img/animal-#{img}.jpg" alt="" loading="lazy"></li>) }.join("\n")}
+  #{ANIMALS.each_with_index.map { |(n, img, w), i| %(    <li data-img="img/animal-#{img}.jpg"><span class="mono muted">#{format('%02d', i + 1)}</span><span class="nm">#{n}</span><img class="thumb" src="img/animal-#{img}.jpg" alt="" loading="lazy"></li>) }.join("\n")}
     </ul>
     <p class="note mono">*Individual animals under the care of NOKO keepers.</p>
     <div class="blobpic" aria-hidden="true"><div class="in"><img alt="" src="img/animal-cougar.jpg"></div></div>
@@ -181,31 +181,29 @@ page('about', 'About | NOKO', 'NOKO is a blind box project rooted in care for en
 H
 
 # ------------------------------------------------------------------ collection pages (same layout for all four)
-# animals: [name, icon or photo]. Seaside's copy and animals are from the Framer site; the three archived drops are drafts.
+# copy, dates, animals, icons and videos all come from the Framer site's collection pages
 COLL_PAGES = [
-  ['caves', 'Caves', 'Archived drop', 'Sold out',
-   'These burrowing and den-dwelling animals face habitat loss, disease, and disappearing grasslands and alpine slopes. Each figure is unique, handmade from clay, and hand-painted. 30% of every purchase supported the rehabilitation programs caring for them underground and above it.',
-   [['Black-footed Ferret', :photo, 'ferret'], ['Burrowing Owl', :photo, 'owl'], ['Collared Pika', :photo, 'pika']]],
-  ['desert', 'Desert', 'Archived drop', 'Sold out',
-   'These desert animals face drought, poaching, and shrinking ranges as their habitats heat up. Each figure is unique, handmade from clay, and hand-painted. 30% of every purchase supported desert rehabilitation, protecting water sources and safe corridors.',
-   [['Wild Bactrian Camel', :icon, 'camel'], ['Black Rhino', :icon, 'rhino'], ['Desert Scorpion', :icon, 'scorpion'], ['Desert Fox', :icon, 'fox']]],
-  ['forest', 'Forest', 'Archived drop', 'Sold out',
-   'These forest animals face logging, road traffic, and fragmented habitats. Each figure is unique, handmade from clay, and hand-painted. 30% of every purchase supported forest rehabilitation, restoring wetlands, meadows and the old growth they depend on.',
-   [['Eastern Cougar', :photo, 'cougar'], ['Blanding’s Turtle', :photo, 'turtle'], ['Bobolink', :photo, 'bobolink'], ['Wolverine', :photo, 'wolverine'], ['Peary Caribou', :photo, 'caribou']]],
+  ['caves', 'Caves', 'Archive', 'Available December&ndash;February 2026',
+   'These cave animals face habitat disturbance, pollution, and human impact. Each figure is handmade from clay and painted by hand. 30% of your purchase supports cave habitat protection, restoring clean water and safe underground spaces.',
+   [['Cave Wrinkled Ground Frog', 'caves-frog'], ['Beauty Rat Snake', 'caves-snake'], ['Townsend’s Big Eared Bat', 'caves-bat'], ['Brazilian Cave Scorpion', 'caves-scorpion'], ['Devils Hole Pupfish', 'caves-pupfish'], ['Jollyville Plateau Salamander', 'caves-salamander']]],
+  ['desert', 'Desert', 'Archive', 'Available August&ndash;November, 2025',
+   'These desert animals face poaching, habitat loss, and climate challenges. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports desert restoration, replenishing scarce water sources and protecting fragile arid habitats.',
+   [['Addax', 'desert-addax'], ['Bactrian Camel', 'desert-camel'], ['North African Ostrich', 'desert-ostrich'], ['Mojave Desert Tortoise', 'desert-tortoise'], ['Riverine Rabbit', 'desert-rabbit'], ['Black Rhino', 'desert-rhino']]],
+  ['forest', 'Forest', 'Archive', 'Available May&ndash;July, 2025',
+   'These forest animals face deforestation, fires, and illegal hunting. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports forest rehab centers, protecting habitats and helping these species thrive.',
+   [['Red Deer', 'forest-deer'], ['Sumatran Striped Rabbit', 'forest-rabbit'], ['Kakapo', 'forest-kakapo'], ['Gobi Bear', 'forest-bear'], ['Amur Leopard', 'forest-leopard'], ['Black Squirrel Monkey', 'forest-monkey']]],
   ['seaside', 'Seaside', 'Current drop', 'Available March&ndash;May, 2026',
    'These coastal and marine animals face overfishing, pollution, and habitat loss. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports marine rehabilitation, protecting breeding grounds and cleaning coastlines for safer seas.',
-   [['Atlantic Puffin', :icon, 'puffin'], ['Hammerhead Shark', :icon, 'hammerhead'], ['Roughy Umbrella Octopus', :icon, 'octopus'], ['Waved Albatross', :icon, 'albatross'], ['Monk Seal', :icon, 'seal'], ['Manta Ray', :icon, 'manta']]],
+   [['Atlantic Puffin', 'puffin'], ['Hammerhead Shark', 'hammerhead'], ['Roughy Umbrella Octopus', 'octopus'], ['Waved Albatross', 'albatross'], ['Monk Seal', 'seal'], ['Manta Ray', 'manta']]],
 ]
+VIDEO = { 'seaside' => '../media/Rrg2qJAJHJRopyiIjcKx4pVZ3Ik.mp4', 'caves' => 'img/caves.mp4', 'desert' => 'img/desert.mp4', 'forest' => 'img/forest.mp4' }
 COLL_PAGES.each_with_index do |(k, name, status, when_, desc, animals), i|
   now = k == 'seaside'
   nk, nname = COLL_PAGES[(i + 1) % COLL_PAGES.size].values_at(0, 1)
-  media = now ? %(<video src="../media/Rrg2qJAJHJRopyiIjcKx4pVZ3Ik.mp4" poster="img/seaside-poster.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-hidden="true"></video>)
-              : %(<img src="img/box-#{k}.png" alt="Noko blind box, #{name} Collection" data-liquid><img src="img/box-#{k}-2.png" alt="" data-liquid>)
+  media = %(<video src="#{VIDEO[k]}" poster="img/#{k}-poster.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-hidden="true"></video>)
   btn = now ? %(<a class="btn solid" href="#drop">Purchase now #{ARROW}</a>) : %(<a class="btn solid" href="seaside.html">Shop the current drop #{ARROW}</a>)
-  boxes = now ? %w[seaside-a seaside-b seaside-c seaside-d] : ["#{k}", "#{k}-2"]
-  tiles = animals.map { |n, kind, src|
-    pic = kind == :icon ? icon(src) : %(<img class="ph" src="img/animal-#{src}.jpg" alt="#{n}" loading="lazy">)
-    %(    <div class="tile #{kind}">#{pic}<p class="mono">#{n}</p></div>) }.join("\n")
+  boxes = %w[seaside-a seaside-b seaside-c seaside-d]   # the same four box shots appear on every collection page on the Framer site
+  tiles = animals.map { |n, src| %(    <div class="tile">#{icon(src)}<p class="mono">#{n}</p></div>) }.join("\n")
   page(k, "#{name} Collection | NOKO", "The NOKO #{name} Collection: hand-sculpted, hand-painted blind box figures. 30% of every purchase supports animal rehabilitation.", k, <<~H)
     <section class="sea-hero" style="--c:var(--#{k})">
       <div class="sea-top">
@@ -214,7 +212,7 @@ COLL_PAGES.each_with_index do |(k, name, status, when_, desc, animals), i|
         <span class="mono muted">Collection</span>
         #{spark('left:40%;top:-14%;--s:64px')}#{spark('right:12%;bottom:-6%;--s:48px')}
       </div>
-      <div class="frame#{now ? '' : ' still'}">#{media}</div>
+      <div class="frame">#{media}</div>
       <div class="sea-info">
         <p>#{desc}</p>
         #{btn}
