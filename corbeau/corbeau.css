@@ -295,3 +295,12 @@ body { font-weight: 400; font-size: 18px; }
 
 /* the postmark sits on its own under the text on the right, clear of the stamps */
 .desk .note .postmark { position: static; display: block; width: 132px; margin-top: 26px; transform: rotate(-8deg); opacity: .8; }
+
+/* the opening desk in light sage, with dark ink */
+.desk { background: #d5d7c6; color: var(--ink); }
+.desk::before { background: radial-gradient(90% 80% at 50% 40%, transparent 50%, rgba(70, 76, 50, .12)); }
+.desk .note .label, .desk .note p { color: #3f4136; }
+.desk .note .hand, .desk .link { color: var(--ink); }
+.desk .note .postmark { color: #4a4c3e; opacity: .75; }
+.stack { filter: drop-shadow(0 14px 18px rgba(60, 64, 40, .28)); }
+.stack-hint { color: #5b5d4f; }
