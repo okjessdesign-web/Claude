@@ -133,7 +133,7 @@ page('index', 'NOKO | Art that gives back', 'NOKO is a blind box series of hand-
   <section class="prog" id="progress">
     <div class="prog-head"><span class="prog-n display ghost">10</span><h2 class="mono">&lt;Animals successfully rehabilitated&gt;</h2></div>
     <ul class="prog-list">
-  #{ANIMALS.each_with_index.map { |(n, img, w), i| %(    <li data-img="img/animal-#{img}.jpg"#{img == 'shark' ? ' data-fit="contain"' : ''}><span class="mono muted">#{format('%02d', i + 1)}</span><span class="nm">#{n}</span><img class="thumb#{img == 'shark' ? ' fit' : ''}" src="img/animal-#{img}.jpg" alt="" loading="lazy"></li>) }.join("\n")}
+  #{ANIMALS.each_with_index.map { |(n, img, w), i| %(    <li data-img="img/animal-#{img}.jpg"#{img == 'shark' ? ' data-pos="10% 45%"' : ''}><span class="mono muted">#{format('%02d', i + 1)}</span><span class="nm">#{n}</span><img class="thumb#{img == 'shark' ? ' face' : ''}" src="img/animal-#{img}.jpg" alt="" loading="lazy"></li>) }.join("\n")}
     </ul>
     <p class="note mono">*Individual animals under the care of NOKO keepers.</p>
     <div class="blobpic" aria-hidden="true"><div class="in"><img alt="" src="img/animal-cougar.jpg"></div></div>
