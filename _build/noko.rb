@@ -5,7 +5,7 @@ OUT = File.join(SITE, 'noko')
 DOMAIN = 'https://okjess.com/noko/'
 
 ARROW = %(<svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg>)
-def icon(name, cls = '') %(<span class="icon #{cls}" style="--src:url('img/icon-#{name}.png')" aria-hidden="true"></span>) end
+def icon(name, cls = '') %(<img class="icon #{cls}" src="img/icon-#{name}.png" alt="">) end   # plain images (masks don't show when opened from files)
 
 def head(slug, title, desc)
   url = slug == 'index' ? DOMAIN : "#{DOMAIN}#{slug}"
@@ -101,7 +101,6 @@ page('index', 'NOKO | Art that gives back', 'NOKO is a blind box series of hand-
     <div class="hero-shade"></div>
     <div class="hero-foot mono"><span>(01) Seaside collection</span><span>Available March&ndash;May, 2026</span></div>
     <p class="hero-intro mono"><b>(noun)</b>A small, curious &ldquo;child of nature.&rdquo; Hand-sculpted blind box figures for endangered animals.</p>
-    <img class="hero-mark" src="img/mark-dog.png" alt="" data-speed=".25">
     <h1 class="hero-word display ghost" data-speed="-.12">Noko</h1>
 
 

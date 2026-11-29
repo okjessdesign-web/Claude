@@ -309,3 +309,12 @@ html.intro .hero .center, html.intro .hero .bar { opacity: 0; transform: transla
   .desk-links { display: grid; border-top: 1px solid rgba(179, 34, 23, .35); }
   .desk-links a { padding: 15px 0; border-bottom: 1px solid rgba(179, 34, 23, .35); font-family: 'Azeret Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .02em; color: #b32217; }
 }
+
+/* icons and logos are plain images now (CSS masks don't show when the site is opened from files) */
+img.shape, .hero .wordmark, .foot-logo .wordmark-sm { background: none !important; -webkit-mask: none !important; mask: none !important; }
+img.shape { object-fit: contain; object-position: left center; }
+.hero .wordmark { margin: 0; }
+.hero .wordmark img { width: 100%; height: auto; }
+.hero .cover img.shape { object-position: center; }
+.foot-logo .wordmark-sm { height: auto; }
+.pillar .art img.shape, .day .icon img.shape { width: auto; max-width: none; }

@@ -196,7 +196,7 @@ section { position: relative; }
 .foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .foot .credit { justify-self: end; text-align: right; display: grid; gap: 10px; align-content: start; }
 .foot .credit a { text-decoration: underline; text-underline-offset: 3px; }
-.foot .big { font-size: clamp(120px, 31.5vw, 640px); margin: 8vh 0 -0.13em -.03em; white-space: nowrap; line-height: .76; }
+.foot .big { font-size: clamp(64px, 11vw, 200px); margin: 8vh 0 4vh; white-space: nowrap; line-height: .8; }   /* smaller: a signature, not a wall */
 @media (max-width: 760px) { .foot .cols { grid-template-columns: 1fr 1fr; } .foot .credit { grid-column: 1 / -1; justify-self: start; text-align: left; } }
 
 /* ------------- COLLECTIONS ------------- */
@@ -390,3 +390,6 @@ img, video, .frame, .blobpic .in, .thumb { border-radius: 0 !important; }
   .desk-links { display: grid; border-top: 1px solid rgba(179, 34, 23, .35); }
   .desk-links a { padding: 15px 0; border-bottom: 1px solid rgba(179, 34, 23, .35); font-family: 'Azeret Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .02em; color: #b32217; }
 }
+
+/* icons are plain white images now */
+img.icon { background: none !important; -webkit-mask: none !important; mask: none !important; height: auto; object-fit: contain; }

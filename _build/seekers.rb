@@ -5,7 +5,7 @@ SITE = ARGV[0] or abort 'site folder?'
 OUT = File.join(SITE, 'seekers')
 DOMAIN = 'https://okjess.com/seekers/'
 ARROW = %(<svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M0 5h21M17 1l4 4-4 4"/></svg>)
-def shape(k, cls = '') %(<span class="shape #{k} #{cls}" aria-hidden="true"></span>) end
+def shape(k, c = 'teal', cls = '') %(<img class="shape #{k} #{cls}" src="img/ic-#{k}-#{c}.png" alt="">) end   # plain pre-coloured images (masks don't show when opened from files)
 WAVE_UNUSED = %(<svg viewBox="0 0 800 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 Q25 1 50 13 T100 13 T150 13 T200 13 T250 13 T300 13 T350 13 T400 13 T450 13 T500 13 T550 13 T600 13 T650 13 T700 13 T750 13 T800 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>)
 
 def head(slug, title, desc, intro = false)
@@ -59,7 +59,7 @@ end
 FOOT = <<~H
   <footer class="foot">
     <div class="foot-top">
-      <a class="foot-logo" href="index.html" aria-label="Seekers home"><span class="mark wordmark-sm"></span></a>
+      <a class="foot-logo" href="index.html" aria-label="Seekers home"><img class="wordmark-sm" src="img/wordmark-white.png" alt="Seekers"></a>
       <div class="foot-cta"><p>Toronto, March 5&ndash;7, 2026</p><a class="btn white" href="register.html">Register #{ARROW}</a></div>
     </div>
     <div class="cols">
@@ -119,9 +119,9 @@ DAY_ICON = %w[plane ship gondola]
 page('index', 'Seekers | Ageless Adventure Expo, Toronto 2026', 'Seekers is a travel expo for adults 55+ who are adventurous and eager to explore. March 5–7, 2026 at Meridian Hall, Toronto.', 'home', <<~H, true)
   <section class="hero" id="top">
     <video src="img/forest.mp4" poster="img/forest-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
-    <div class="center"><h1 class="wordmark mark" role="img" aria-label="Seekers"></h1><span class="label">Ageless Adventure Expo</span></div>
+    <div class="center"><h1 class="wordmark"><img src="img/wordmark-white.png" alt="Seekers"></h1><span class="label">Ageless Adventure Expo</span></div>
     <div class="bar"><span class="label">March 5&ndash;7, 2026 &nbsp;/&nbsp; Meridian Hall, Toronto</span><a class="btn white" href="register.html">Register today #{ARROW}</a></div>
-    <div class="cover">#{shape('binos')}</div>
+    <div class="cover">#{shape('binos', 'white')}</div>
   </section>
   <button class="intro-skip label" type="button">Skip intro</button>
 
@@ -133,11 +133,11 @@ page('index', 'Seekers | Ageless Adventure Expo, Toronto 2026', 'Seekers is a tr
   <section class="about" id="about">
     <div class="pillar">
       <div class="pic rv-img"><img src="img/traveller-coast.jpg" alt="A traveller smiling on a sunny coast" loading="lazy"></div>
-      <div class="txt"><div class="art rv">#{shape('ship')}</div><span class="label rv">01</span><h2 class="head rv">Experience.</h2><p class="rv">Leisure-driven travel focused on comfort, culture, and connection&mdash;exploring the world at your own pace.</p></div>
+      <div class="txt"><div class="art rv">#{shape('ship', 'sea')}</div><span class="label rv">01</span><h2 class="head rv">Experience.</h2><p class="rv">Leisure-driven travel focused on comfort, culture, and connection&mdash;exploring the world at your own pace.</p></div>
     </div>
     <div class="pillar flip">
       <div class="pic rv-img"><img src="img/traveller-hiker.jpg" alt="A traveller on a forest trail" loading="lazy"></div>
-      <div class="txt"><div class="art rv">#{shape('gondola')}</div><span class="label rv">02</span><h2 class="head rv">Adventure.</h2><p class="rv">From bold expeditions to gentle firsts, Seekers celebrates every kind of adventure and every way to travel.</p></div>
+      <div class="txt"><div class="art rv">#{shape('gondola', 'sea')}</div><span class="label rv">02</span><h2 class="head rv">Adventure.</h2><p class="rv">From bold expeditions to gentle firsts, Seekers celebrates every kind of adventure and every way to travel.</p></div>
     </div>
   </section>
 
@@ -154,7 +154,7 @@ page('index', 'Seekers | Ageless Adventure Expo, Toronto 2026', 'Seekers is a tr
     <div class="days">
   #{DAYS.each_with_index.map { |sess, i| %(    <article class="day">
         <div class="top"><span class="label">#{DATES[i]}</span><h3>Day #{i + 1}: Toronto 2026</h3></div>
-        <div class="icon">#{shape(DAY_ICON[i])}</div>
+        <div class="icon">#{shape(DAY_ICON[i], i == 2 ? 'teal' : 'white')}</div>
         <div class="list">#{sess.map { |k, h, w, t| %(<div class="s"><span class="label">#{k}</span><span class="host">#{h}</span><span class="what">#{w}</span><span class="when label">#{t}</span></div>) }.join}</div>
         <div class="bottom"><span class="label">Seekers 2026</span><span class="big">#{format('%02d', i + 1)}</span></div>
       </article>) }.join("\n")}
@@ -176,7 +176,7 @@ page('register', 'Register | Seekers 2026', 'Register for Seekers 2026 in Toront
   <section class="passes">
     <div class="h"><h2 class="head rv">Pricing</h2><span class="label soft rv">Seekers 2026, Toronto ON</span></div>
     <div class="pass-row">
-  #{PASSES.each_with_index.map { |(n, p, perks), i| %(    <div class="pass rv"><div class="ico">#{shape(PASS_ICON[i])}</div><span class="label">#{n}</span><span class="price">#{p}</span><ul>#{perks.map { |x| "<li>#{x}</li>" }.join}</ul><button class="btn" type="button" data-signup>Sign up #{ARROW}</button></div>) }.join("\n")}
+  #{PASSES.each_with_index.map { |(n, p, perks), i| %(    <div class="pass rv"><div class="ico">#{shape(PASS_ICON[i], i == 0 ? 'teal' : 'white')}</div><span class="label">#{n}</span><span class="price">#{p}</span><ul>#{perks.map { |x| "<li>#{x}</li>" }.join}</ul><button class="btn" type="button" data-signup>Sign up #{ARROW}</button></div>) }.join("\n")}
     </div>
   </section>
   <section class="faq">

@@ -7,7 +7,7 @@ DOMAIN = 'https://okjess.com/corbeau/'
 ARROW = %(<svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 5h21M17 1l4 4-4 4"/></svg>)
 RING = %(<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M54 5 C 22 3, 3 17, 6 33 C 9 51, 41 58, 67 53 C 91 48, 99 33, 92 19 C 85 6, 60 2, 36 9"/></svg>)
 def circled(t) %(<span class="circled">#{t}#{RING}</span>) end
-CROW = %(<span class="mark crow" aria-hidden="true"></span>)
+CROW = %(<img class="crow" src="img/crow.png" alt="">)   # plain image (masks don't show when opened from files)
 ADDRESS = '70 Rue Saint-Paul, Montreal, QC H3Z 2R6'
 
 def head(slug, title, desc)
@@ -51,7 +51,7 @@ def nav(cur)
   <<~H
     <header class="nav">
       <div class="side">#{l['menu.html', 'Menu', 'menu']}#{l['about.html', 'About', 'about']}</div>
-      <a class="logo mark" href="index.html" aria-label="Corbeau, mocktail lounge"></a>
+      <a class="logo" href="index.html"><img src="img/logo-ink.png" alt="Corbeau, mocktail lounge"></a>
       <div class="side r">#{l['book-a-table.html', 'Book a table', 'book']}#{l['book-a-table.html#reserve', 'Reserve', 'reserve']}</div>
     </header>
   H

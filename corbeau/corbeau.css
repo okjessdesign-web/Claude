@@ -230,3 +230,8 @@ button, input, select { font: inherit; color: inherit; }
   .desk-links { display: grid; border-top: 1px solid rgba(179, 34, 23, .35); }
   .desk-links a { padding: 15px 0; border-bottom: 1px solid rgba(179, 34, 23, .35); font-family: 'Azeret Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .02em; color: #b32217; }
 }
+
+/* logo and crow are plain images now */
+img.crow { display: block; height: auto; background: none !important; -webkit-mask: none !important; mask: none !important; }
+.nav .logo { background: none !important; -webkit-mask: none !important; mask: none !important; aspect-ratio: auto; }
+.nav .logo img { width: 100%; height: auto; }
