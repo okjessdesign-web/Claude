@@ -49,7 +49,7 @@ def nav(cur)
   items = [['speakers.html', 'Speakers', 'speakers'], ['index.html#schedule', 'Schedule', 'schedule'], ['index.html#about', 'About', 'about']]
   <<~H
     <header class="nav">
-      <a class="home" href="index.html" aria-label="Seekers home">#{shape('binos')}<span class="label">Seekers</span></a>
+      <a class="home" href="index.html" aria-label="Seekers home">#{shape('binos')}</a>
       <button class="menu-btn label" type="button" aria-expanded="false">Menu</button>
       <ul class="links label">#{items.map { |h, t, k| %(<li><a href="#{h}"#{cur == k ? ' aria-current="page"' : ''}>#{t}</a></li>) }.join}<li><a class="btn" href="register.html"#{cur == 'register' ? ' aria-current="page"' : ''}>Register #{ARROW}</a></li></ul>
     </header>
