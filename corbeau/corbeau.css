@@ -292,3 +292,6 @@ body { font-weight: 400; font-size: 18px; }
 /* the stamps keep dark ink, even on the dark desk */
 .print { color: var(--ink); }
 .print .hand, .print .label { color: var(--ink); }
+
+/* the postmark sits on its own under the text on the right, clear of the stamps */
+.desk .note .postmark { position: static; display: block; width: 132px; margin-top: 26px; transform: rotate(-8deg); opacity: .8; }
