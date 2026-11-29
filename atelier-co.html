@@ -364,6 +364,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="apple-touch-icon.png" type="image/png" sizes="180x180">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try { if (localStorage.getItem('okjess-theme') === 'red') document.documentElement.setAttribute('data-theme', 'red'); } catch (e) {}</script>
 <link rel="canonical" href="https://okjess.com/atelier-co">
 <meta property="og:url" content="https://okjess.com/atelier-co">
 <meta property="og:site_name" content="Okjess">
@@ -1020,6 +1021,43 @@
     }
     navT = setTimeout(function () { if (!spinning) location.href = href; }, 380);
   }, true);
+})();
+</script>
+<style>
+  /* Colour swap: light text on the red background. The small icon by "Menu" switches it; the choice is remembered between pages. */
+  html[data-theme="red"] { --bg: #b32217; --fg: #f1efe9; --ink: #f1efe9; --logo: #f1efe9; }
+  html.theme-anim body, html.theme-anim body * { transition: background-color .45s ease, color .45s ease, border-color .45s ease !important; }
+  .theme-t { display: inline-grid; place-items: center; width: 14px; height: 14px; margin-right: 18px; padding: 0; border: 0; background: none; color: var(--fg); cursor: pointer; align-self: center; }
+  .theme-t svg { display: block; width: 14px; height: 14px; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
+  .theme-t:hover svg { transform: rotate(180deg); }
+  html[data-theme="red"] .theme-t svg { transform: rotate(180deg); }
+  html[data-theme="red"] .theme-t:hover svg { transform: rotate(360deg); }
+  .nav.on-img .theme-t { color: #f4f2ec; }
+  @media (prefers-reduced-motion: reduce) { .theme-t svg { transition: none; } html.theme-anim body, html.theme-anim body * { transition: none !important; } }
+</style>
+<script>
+(function () {
+  var root = document.documentElement, nav = document.getElementById('nav'), menu = nav && nav.querySelector('.nbtn');
+  if (!menu) return;
+  var b = document.createElement('button');
+  b.className = 'theme-t'; b.type = 'button';
+  b.innerHTML = '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 .75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor"/></svg>';
+  function sync() {
+    var on = root.getAttribute('data-theme') === 'red';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? 'Switch back to red text on grey' : 'Switch to light text on red');
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = on ? '#b32217' : '#dadada';
+  }
+  b.addEventListener('click', function () {
+    var on = root.getAttribute('data-theme') !== 'red';
+    root.classList.add('theme-anim');
+    if (on) root.setAttribute('data-theme', 'red'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('okjess-theme', on ? 'red' : 'grey'); } catch (e) {}
+    sync();
+    setTimeout(function () { root.classList.remove('theme-anim'); }, 500);
+  });
+  nav.insertBefore(b, menu);
+  sync();
 })();
 </script>
 <style>
