@@ -49,7 +49,7 @@ def nav(cur)
   links = l.map { |href, t| %(<a href="#{href.sub(/^index/, 'index.html').sub(/^(collections|about)$/, '\1.html')}"#{cur == href ? ' aria-current="page"' : ''}>#{t}</a>) }.join
   <<~H
     <header class="nav">
-      <a class="home glass" href="index.html" aria-label="Noko home"><img src="img/mark-dog.png" alt=""></a>
+      <a class="home glass" href="index.html" aria-label="Noko home"><img src="img/mark-dog-tight.png" alt=""></a>
       <nav class="links glass" aria-label="Main">#{links}</nav>
       <a class="btn glass shop" href="seaside.html">Shop Seaside #{ARROW}</a>
     </header>

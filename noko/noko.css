@@ -401,3 +401,8 @@ img.icon { background: none !important; -webkit-mask: none !important; mask: non
 .prog-list .thumb.fit { object-fit: contain; background: #3c7b78; }
 /* no lonely last words */
 p, h2, h3 { text-wrap: pretty; }
+
+/* nav logo a bit larger */
+.nav .home { width: 80px; height: 52px; }
+.nav .home img { width: 54px; }
+.nav .home img { width: 50px; height: auto; }
