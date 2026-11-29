@@ -25,14 +25,23 @@ def head(slug, title, desc, intro = false)
     <meta property="og:image" content="#{DOMAIN}img/forest-poster.jpg">
     <meta name="theme-color" content="#ffffff">
     <link rel="icon" href="img/logo-mark.png" type="image/png">
-    #{intro ? %(<script>try { if (!sessionStorage.getItem('seekers-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro'); } catch (e) {}</script>) : ''}
+    #{intro ? %(<script>try { if (!sessionStorage.getItem('seekers-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 500px)').matches) document.documentElement.classList.add('intro'); } catch (e) {}</script>) : ''}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Outfit:wght@300;400&family=Azeret+Mono:wght@500&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="preload" href="fonts/seitu.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="seekers.css">
     </head>
     <body>
+    <div class="desk-only" role="dialog" aria-modal="true" aria-labelledby="desk-t">
+      <a class="desk-logo" href="../" aria-label="Okjess home"><svg viewBox="-6 -6 102 102" aria-hidden="true"><g stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none"><line x1="45" y1="4" x2="45" y2="76"/><line x1="9" y1="40" x2="81" y2="40"/><line x1="30" y1="25" x2="60" y2="55"/><line x1="60" y1="25" x2="30" y2="55"/><line x1="30" y1="55" x2="8" y2="82"/></g></svg></a>
+      <div>
+        <p class="desk-k">Seekers &mdash; concept site</p>
+        <h1 id="desk-t">Please view on a desktop browser.</h1>
+        <p class="desk-s">This site is made for bigger screens. Open okjess.com/seekers on your computer to see it properly.</p>
+      </div>
+      <div class="desk-links"><a href="../collective-moments">See the Seekers case study &rarr;</a><a href="../">Back to Okjess &rarr;</a></div>
+    </div>
   H
 end
 
@@ -109,7 +118,7 @@ DAY_ICON = %w[plane ship gondola]
 # ------------------------------------------------------------------ home
 page('index', 'Seekers | Ageless Adventure Expo, Toronto 2026', 'Seekers is a travel expo for adults 55+ who are adventurous and eager to explore. March 5–7, 2026 at Meridian Hall, Toronto.', 'home', <<~H, true)
   <section class="hero" id="top">
-    <video src="img/forest.mp4" poster="img/forest-poster.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-hidden="true"></video>
+    <video src="img/forest.mp4" poster="img/forest-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
     <div class="center"><h1 class="wordmark mark" role="img" aria-label="Seekers"></h1><span class="label">Ageless Adventure Expo</span></div>
     <div class="bar"><span class="label">March 5&ndash;7, 2026 &nbsp;/&nbsp; Meridian Hall, Toronto</span><a class="btn white" href="register.html">Register today #{ARROW}</a></div>
     <div class="cover">#{shape('binos')}</div>
@@ -187,6 +196,6 @@ page('speakers', 'Speakers | Seekers 2026', 'Featured speakers at Seekers 2026: 
   #{SPEAKERS.each_with_index.map { |(n, org, k, bio), i| %(  <article class="speaker"><div class="pic rv-img"><img src="img/speaker-#{k}.jpg" alt="#{n}" loading="lazy"></div><div class="txt"><span class="label soft rv">#{format('%02d', i + 1)} &nbsp;/&nbsp; #{org}</span><h2 class="head rv">#{n}</h2><p class="rv">#{bio}</p></div></article>) }.join("\n")}
   </section>
   <section class="closer">
-    <div class="words"><p class="rv">Learn from those who&rsquo;ve gone before&mdash;then go your own way.</p><a class="btn white rv" href="register.html">Register now #{ARROW}</a></div>
+    <div class="words"><p class="rv">Learn from those who&rsquo;ve gone before, then go your own way.</p><a class="btn white rv" href="register.html">Register now #{ARROW}</a></div>
   </section>
 H

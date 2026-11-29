@@ -2,6 +2,7 @@
 (function () {
   var root = document.documentElement;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phoneMQ = window.matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 500px)');   // phones only see the desktop note, so videos never start there
 
   // phone menu
   var nav = document.querySelector('.nav'), mb = nav && nav.querySelector('.menu-btn');
@@ -23,7 +24,7 @@
   // videos play only while on screen (and a tap starts them if a phone held them back)
   var vids = [].slice.call(document.querySelectorAll('video[data-auto]'));
   var vio = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var v = e.target; v._on = e.isIntersecting; if (v._on && !still) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); });
+    es.forEach(function (e) { var v = e.target; v._on = e.isIntersecting && !phoneMQ.matches; if (v._on && !still) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); });
   });
   vids.forEach(function (v) { vio.observe(v); });
   ['touchend', 'click'].forEach(function (t) { document.addEventListener(t, function () { vids.forEach(function (v) { if (v._on && v.paused && !still) { var p = v.play(); if (p) p.catch(function () {}); } }); }, { passive: true, capture: true }); });
