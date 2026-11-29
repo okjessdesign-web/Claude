@@ -5,6 +5,8 @@ SITE = ARGV[0] or abort 'site folder?'
 OUT = File.join(SITE, 'seekers')
 DOMAIN = 'https://okjess.com/seekers/'
 ARROW = %(<svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M0 5h21M17 1l4 4-4 4"/></svg>)
+def shape(k, cls = '') %(<span class="shape #{k} #{cls}" aria-hidden="true"></span>) end
+WAVE = %(<svg viewBox="0 0 800 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 Q25 1 50 13 T100 13 T150 13 T200 13 T250 13 T300 13 T350 13 T400 13 T450 13 T500 13 T550 13 T600 13 T650 13 T700 13 T750 13 T800 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>)
 
 def head(slug, title, desc, intro = false)
   url = slug == 'index' ? DOMAIN : "#{DOMAIN}#{slug}"
@@ -35,11 +37,12 @@ def head(slug, title, desc, intro = false)
 end
 
 def nav(cur)
-  items = [['register.html', 'Register', 'register'], ['speakers.html', 'Speakers', 'speakers'], ['index.html#schedule', 'Schedule', 'schedule'], ['index.html#about', 'About', 'about']]
+  items = [['speakers.html', 'Speakers', 'speakers'], ['index.html#schedule', 'Schedule', 'schedule'], ['index.html#about', 'About', 'about']]
   <<~H
     <header class="nav">
-      <a class="home mark" href="index.html" aria-label="Seekers home"></a>
-      <nav aria-label="Main"><ul class="label">#{items.map { |h, t, k| %(<li><a href="#{h}"#{cur == k ? ' aria-current="page"' : ''}>#{t}</a></li>) }.join}</ul></nav>
+      <a class="home" href="index.html" aria-label="Seekers home">#{shape('binos')}<span class="label">Seekers</span></a>
+      <button class="menu-btn label" type="button" aria-expanded="false">Menu</button>
+      <ul class="links label">#{items.map { |h, t, k| %(<li><a href="#{h}"#{cur == k ? ' aria-current="page"' : ''}>#{t}</a></li>) }.join}<li><a class="btn" href="register.html"#{cur == 'register' ? ' aria-current="page"' : ''}>Register #{ARROW}</a></li></ul>
     </header>
   H
 end
@@ -87,81 +90,82 @@ DAYS = [
    ['Keynote Speaker', 'SunWing', 'Anna Kamski on leisure and kicking back', 'Theatre B: 3pm–4pm']],
 ]
 DATES = ['March 5', 'March 6', 'March 7']
-
-# ------------------------------------------------------------------ home
-page('index', 'Seekers | Ageless Adventure Expo, Toronto 2026', 'Seekers is a travel expo for adults 55+ who are adventurous and eager to explore. March 5–7, 2026 at Meridian Hall, Toronto.', 'home', <<~H, true)
-  <section class="hero" id="top">
-    <div class="hero-copy">
-      <h1 class="head">Looking for the<br>trip of a lifetime?</h1>
-      <p>You&rsquo;re in the right place.</p>
-      <div><a class="btn" href="register.html">Register today #{ARROW}</a></div>
-      <span class="label">March 5&ndash;7, 2026 &nbsp;/&nbsp; Meridian Hall, Toronto</span>
-    </div>
-    <div class="hero-face"><img src="img/traveller-hiker.jpg" alt="A smiling traveller on a forest trail"></div>
-    <div class="hero-scene">
-      <video src="img/forest.mp4" poster="img/forest-poster.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-hidden="true"></video>
-      <div class="logo mark" role="img" aria-label="Seekers"></div>
-      <span class="tag label">Ageless Adventure Expo</span>
-    </div>
-  </section>
-  <button class="intro-skip label" type="button">Skip intro</button>
-
-  <section class="about" id="about">
-    <p class="intro-line head rv">Seekers celebrates every kind of adventure and every way to travel.</p>
-    <div class="pillar">
-      <span class="num label rv">01</span>
-      <div class="txt rv"><h2 class="head">Experience.</h2><p>Leisure-driven travel focused on comfort, culture, and connection&mdash;exploring the world at your own pace.</p></div>
-      <div class="pic rv-img"><img src="img/traveller-coast.jpg" alt="A traveller smiling on a sunny coast" loading="lazy"></div>
-    </div>
-    <img class="icon rv" src="img/icon-plane.png" alt="" loading="lazy">
-    <div class="pillar flip">
-      <div class="pic rv-img"><img src="img/speaker-richard.jpg" alt="A traveller in the mountains" loading="lazy"></div>
-      <span class="num label rv">02</span>
-      <div class="txt rv"><h2 class="head">Adventure.</h2><p>From bold expeditions to gentle firsts, Seekers celebrates every kind of adventure and every way to travel.</p></div>
-    </div>
-  </section>
-
-  <section class="start">
-    <h2 class="head rv">Let&rsquo;s get you<br>started here</h2>
-    <a class="btn line rv" href="register.html">See the passes #{ARROW}</a>
-  </section>
-
-  <section class="sched" id="schedule">
-    <div class="sched-head">
-      <h2 class="head rv">Seekers<br>schedule</h2>
-      <div class="meta label rv"><span>March 5&ndash;7, 2026</span><span>Meridian Hall, Toronto ON</span></div>
-    </div>
-    <div class="days">
-  #{DAYS.each_with_index.map { |sess, i| %(    <article class="day">
-        <div class="top"><h3>Day #{i + 1}: Toronto 2026</h3><em>#{DATES[i]}</em></div>
-        <div class="list">#{sess.map { |k, h, w, t| %(<div class="s"><span class="kind label">#{k}</span><span class="host">#{h}</span><span class="what">#{w}</span><span class="when label">#{t}</span></div>) }.join}</div>
-        <div class="bottom"><span class="label">Seekers 2026</span><span class="big">#{format('%02d', i + 1)}</span></div>
-      </article>) }.join("\n")}
-    </div>
-    <p class="presented label rv">Presented by National Geographic, Lonely Planet, and ElderTreks</p>
-  </section>
-H
-
-# ------------------------------------------------------------------ register
 PASSES = [['Regular Pass', '$80', ['Full access to keynotes', 'Event and game access', 'Freebie lottery travel tickets']],
           ['Travel Pass', '$100', ['Special access to workshops', 'One on one Q&amp;A with speakers', 'Travel loot bag included']],
           ['Group Pass (5 people)', '$250', ['Experience Seekers as a group', 'Meet likeminded travelers', 'Travel pass included']]]
 FAQ = [['How does Seekers work?', 'Seekers is 55+ exposition that welcomes all kinds of adventure. You simply sign up here, meet us at Meridian Hall, Toronto, on your chosen date, and attend all the keynotes and activities you like!'],
        ['What is the group pass?', 'The group pass allows you to register as a group up to 5 people. With this pass, you also have the same perks as the travel pass.'],
        ['What pass should I choose?', 'The regular pass will allow you to experience Seekers at its core; keynotes, games, vendors, and panelists. The travel pass takes this up a notch, with special workshop access and one on one talks with select speakers.']]
+SPEAKERS = [['Ted Gibbons', 'Lonely Planet', 'ted', 'A longtime contributor to Lonely Planet, Ted Gibbons proves that curiosity doesn’t retire. He shares stories and practical insights on embracing adventure later in life; traveling with confidence, laughs, and a sense of fun at any age.'],
+            ['Nancy Desmond', 'National Geographic', 'nancy', 'A National Geographic photographer who has traveled extensively across the globe, Nancy Desmond brings a sharp eye and grounded perspective to travel. Her talks focus on navigating the world safely, respectfully, and thoughtfully—especially for older travelers exploring unfamiliar places.'],
+            ['Richard Wu', 'ElderTreks', 'richard', 'Featured on ElderTreks, Richard Wu specializes in designing meaningful adventures for mature travelers. He offers practical guidance on traveling smarter—maximizing value, staying comfortable, and choosing experiences that are both enriching and budget conscious.']]
+
+DAY_ICON = %w[plane ship gondola]
+
+# ------------------------------------------------------------------ home
+page('index', 'Seekers | Ageless Adventure Expo, Toronto 2026', 'Seekers is a travel expo for adults 55+ who are adventurous and eager to explore. March 5–7, 2026 at Meridian Hall, Toronto.', 'home', <<~H, true)
+  <section class="hero" id="top">
+    <video src="img/forest.mp4" poster="img/forest-poster.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-hidden="true"></video>
+    <div class="center"><h1 class="wordmark mark" role="img" aria-label="Seekers"></h1><span class="label">Ageless Adventure Expo</span></div>
+    <div class="bar"><span class="label">March 5&ndash;7, 2026 &nbsp;/&nbsp; Meridian Hall, Toronto</span><a class="btn white" href="register.html">Register today #{ARROW}</a></div>
+    <div class="cover">#{shape('binos')}</div>
+  </section>
+  <button class="intro-skip label" type="button">Skip intro</button>
+
+  <section class="lead">
+    <div><h2 class="head rv">Looking for the trip of a lifetime?</h2><p class="soft rv">You&rsquo;re in the right place.</p></div>
+    <div class="fly">#{shape('plane')}</div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="pillar">
+      <div class="pic rv-img"><img src="img/traveller-coast.jpg" alt="A traveller smiling on a sunny coast" loading="lazy"></div>
+      <div class="txt"><div class="art bob rv">#{shape('ship')}</div><span class="label rv">01</span><h2 class="head rv">Experience.</h2><p class="rv">Leisure-driven travel focused on comfort, culture, and connection&mdash;exploring the world at your own pace.</p></div>
+    </div>
+    <div class="pillar flip">
+      <div class="pic rv-img"><img src="img/traveller-hiker.jpg" alt="A traveller on a forest trail" loading="lazy"></div>
+      <div class="txt"><div class="art rv"><div class="sway">#{shape('gondola')}</div></div><span class="label rv">02</span><h2 class="head rv">Adventure.</h2><p class="rv">From bold expeditions to gentle firsts, Seekers celebrates every kind of adventure and every way to travel.</p></div>
+    </div>
+  </section>
+
+  <section class="start">
+    #{shape('binos')}
+    <h2 class="head rv">Let&rsquo;s get you<br>started here</h2>
+    <a class="btn white rv" href="register.html">See the passes #{ARROW}</a>
+  </section>
+
+  <section class="sched" id="schedule">
+    <div class="sched-head">
+      <h2 class="head rv">Seekers<br>schedule</h2>
+      <div class="meta label rv"><span>March 5&ndash;7, 2026</span><span class="soft">Meridian Hall, Toronto ON</span></div>
+    </div>
+    <div class="days">
+  #{DAYS.each_with_index.map { |sess, i| %(    <article class="day">
+        <div class="top"><span class="label">#{DATES[i]}</span><h3>Day #{i + 1}: Toronto 2026</h3></div>
+        <div class="icon">#{shape(DAY_ICON[i])}</div>
+        <div class="list">#{sess.map { |k, h, w, t| %(<div class="s"><span class="label">#{k}</span><span class="host">#{h}</span><span class="what">#{w}</span><span class="when label">#{t}</span></div>) }.join}</div>
+        <div class="bottom"><span class="label">Seekers 2026</span><span class="big">#{format('%02d', i + 1)}</span></div>
+      </article>) }.join("\n")}
+    </div>
+    <p class="presented label soft rv">Presented by National Geographic, Lonely Planet, and ElderTreks</p>
+  </section>
+H
+
+# ------------------------------------------------------------------ register
+PASS_ICON = %w[plane ship binos]
 page('register', 'Register | Seekers 2026', 'Register for Seekers 2026 in Toronto: Regular Pass $80, Travel Pass $100, Group Pass $250.', 'register', <<~H)
   <section class="page-top">
-    <h1 class="head rv">Register for<br>Seekers 2026</h1>
-    <p class="rv">We can&rsquo;t wait to have you!</p>
-    <img class="icon rv" src="img/icon-gondola.png" alt="">
+    <div><h1 class="head rv">Register for<br>Seekers 2026</h1><p class="soft rv">We can&rsquo;t wait to have you!</p></div>
+    <span class="cable" aria-hidden="true"></span>
+    <div class="art"><div class="hang">#{shape('gondola')}</div></div>
   </section>
   <section class="quote">
-    <blockquote class="rv">&ldquo;Seekers expanded my horizons, and inspired me to take charge on my travel goals. I&rsquo;ve never looked back since!&rdquo;<cite class="label">Kathy Duggal, Seekers 2025</cite></blockquote>
+    <blockquote class="rv">&ldquo;Seekers expanded my horizons, and inspired me to take charge on my travel goals. I&rsquo;ve never looked back since!&rdquo;<cite class="label soft">Kathy Duggal, Seekers 2025</cite></blockquote>
   </section>
   <section class="passes">
-    <div class="h"><h2 class="head rv">Pricing</h2><span class="label rv">Seekers 2026, Toronto ON</span></div>
+    <div class="h"><h2 class="head rv">Pricing</h2><span class="label soft rv">Seekers 2026, Toronto ON</span></div>
     <div class="pass-row">
-  #{PASSES.map { |n, p, perks| %(    <div class="pass rv"><span class="label">#{n}</span><span class="price">#{p}</span><ul>#{perks.map { |x| "<li>#{x}</li>" }.join}</ul><button class="btn" type="button" data-signup>Sign up #{ARROW}</button></div>) }.join("\n")}
+  #{PASSES.each_with_index.map { |(n, p, perks), i| %(    <div class="pass rv">#{shape(PASS_ICON[i])}<span class="label">#{n}</span><span class="price">#{p}</span><ul>#{perks.map { |x| "<li>#{x}</li>" }.join}</ul><button class="btn" type="button" data-signup>Sign up #{ARROW}</button></div>) }.join("\n")}
     </div>
   </section>
   <section class="faq">
@@ -172,20 +176,16 @@ page('register', 'Register | Seekers 2026', 'Register for Seekers 2026 in Toront
 H
 
 # ------------------------------------------------------------------ speakers
-SPEAKERS = [['Ted Gibbons', 'Lonely Planet', 'ted', 'A longtime contributor to Lonely Planet, Ted Gibbons proves that curiosity doesn’t retire. He shares stories and practical insights on embracing adventure later in life; traveling with confidence, laughs, and a sense of fun at any age.'],
-            ['Nancy Desmond', 'National Geographic', 'nancy', 'A National Geographic photographer who has traveled extensively across the globe, Nancy Desmond brings a sharp eye and grounded perspective to travel. Her talks focus on navigating the world safely, respectfully, and thoughtfully—especially for older travelers exploring unfamiliar places.'],
-            ['Richard Wu', 'ElderTreks', 'richard', 'Featured on ElderTreks, Richard Wu specializes in designing meaningful adventures for mature travelers. He offers practical guidance on traveling smarter—maximizing value, staying comfortable, and choosing experiences that are both enriching and budget conscious.']]
 page('speakers', 'Speakers | Seekers 2026', 'Featured speakers at Seekers 2026: Ted Gibbons of Lonely Planet, Nancy Desmond of National Geographic and Richard Wu of ElderTreks.', 'speakers', <<~H)
   <section class="page-top">
-    <h1 class="head rv">Featured<br>speakers</h1>
-    <p class="rv">All at Seekers 2026!</p>
-    <img class="icon rv" src="img/icon-ship.png" alt="">
+    <div><h1 class="head rv">Featured<br>speakers</h1><p class="soft rv">All at Seekers 2026!</p></div>
+    <div class="art bob">#{shape('ship')}<div class="sea-line">#{WAVE}</div></div>
   </section>
   <section class="speakers">
-  #{SPEAKERS.each_with_index.map { |(n, org, k, bio), i| %(  <article class="speaker"><div class="pic rv-img"><img src="img/speaker-#{k}.jpg" alt="#{n}" loading="lazy"></div><div class="txt"><span class="n label rv">#{format('%02d', i + 1)} &nbsp;/&nbsp; #{org}</span><h2 class="head rv">#{n}</h2><p class="rv">#{bio}</p></div></article>) }.join("\n")}
+  #{SPEAKERS.each_with_index.map { |(n, org, k, bio), i| %(  <article class="speaker"><div class="pic rv-img"><img src="img/speaker-#{k}.jpg" alt="#{n}" loading="lazy"></div><div class="txt"><span class="label soft rv">#{format('%02d', i + 1)} &nbsp;/&nbsp; #{org}</span><h2 class="head rv">#{n}</h2><p class="rv">#{bio}</p></div></article>) }.join("\n")}
   </section>
   <section class="closer">
-    <p class="rv">Learn from those who&rsquo;ve gone before&mdash;then go your own way.</p>
-    <a class="btn rv" href="register.html">Register now #{ARROW}</a>
+    <div class="words"><p class="rv">Learn from those who&rsquo;ve gone before&mdash;then go your own way.</p><a class="btn white rv" href="register.html">Register now #{ARROW}</a></div>
+    <div class="fly">#{shape('plane')}</div>
   </section>
 H
