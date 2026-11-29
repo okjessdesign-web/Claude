@@ -271,7 +271,7 @@ P = {
   },
   'corbeau-mocktail-lounge' => {
     title: 'Corbeau Lounge', thumb: 'images/corbeau-lounge.jpg', tags: %w[Branding Illustration Print], lab2: 'Visual identity',
-    link: 'https://familiar-balance-204707.framer.app/',
+    link: 'corbeau/index.html',   # the new Corbeau site on okjess.com
     about: "Corbeau is an alcohol free 18+ lounge designed as an alternative to traditional nightlife. This project includes branding, print, and web deliverables that support both the physical space and its online presence. Deliverables include the core brand identity, printed menus, signage, and supporting brand materials, along with a website that reflects the tone of the lounge. Together, these elements create a consistent experience across in person and digital touchpoints, clearly communicating what Corbeau is and who it is for.",
     ident: "The visual identity was designed to feel calm, simple, and welcoming. The hand drawn crow icon and watercolor style illustrations were chosen to give the brand a more human and approachable feel. Thin, all caps typography keeps the logo light and understated, while the script style tagline adds softness and personality. These choices were made to reflect the slower, more intentional atmosphere of the lounge and to distinguish Corbeau from louder, more overstimulating nightlife spaces.",
     process: 'Full menu',
