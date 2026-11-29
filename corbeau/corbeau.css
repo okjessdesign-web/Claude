@@ -304,3 +304,9 @@ body { font-weight: 400; font-size: 18px; }
 .desk .note .postmark { color: #4a4c3e; opacity: .75; }
 .stack { filter: drop-shadow(0 14px 18px rgba(60, 64, 40, .28)); }
 .stack-hint { color: #5b5d4f; }
+
+/* tables + reservation form: one serif throughout ("Opening Hours", "Event Details", "Reserve", and what you type) */
+.ticket .t-head, .ticket .t-head b { font-family: var(--serif); font-weight: 300; font-size: 28px; letter-spacing: .02em; text-transform: uppercase; }
+.ticket .t-cell input, .ticket .t-cell select { font-family: var(--serif); font-weight: 300; font-size: 22px; letter-spacing: .01em; padding-left: 0; }
+.ticket .t-cell input::placeholder { font-family: var(--serif); }
+.book .done { font-family: var(--serif); font-size: 22px; }

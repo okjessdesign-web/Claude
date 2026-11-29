@@ -41,3 +41,27 @@
     f.addEventListener('submit', function (e) { e.preventDefault(); f.classList.add('sent'); });
   });
 })();
+
+// A slower, smoother scroll for the mouse wheel and trackpad (touch and keyboard scroll as normal)
+(function () {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var target = window.scrollY, current = window.scrollY, moving = false;
+  var SPEED = 0.55, EASE = 0.075;                 // 55% of the usual distance per wheel step, gliding into place
+  function max() { return document.documentElement.scrollHeight - window.innerHeight; }
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;          // leave pinch-zoom and sideways scrolls alone
+    var el = e.target.closest && e.target.closest('select, textarea, [data-native-scroll]'); if (el) return;
+    e.preventDefault();
+    if (!moving) { target = current = window.scrollY; }
+    var d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+    target = Math.max(0, Math.min(max(), target + d * SPEED));
+    if (!moving) { moving = true; requestAnimationFrame(glide); }
+  }, { passive: false });
+  function glide() {
+    current += (target - current) * EASE;
+    if (Math.abs(target - current) < 0.5) { current = target; moving = false; }
+    window.scrollTo({ top: current, behavior: 'instant' });   // instant steps (the page also has CSS smooth scrolling for anchor links)
+    if (moving) requestAnimationFrame(glide);
+  }
+  window.addEventListener('scroll', function () { if (!moving) target = current = window.scrollY; }, { passive: true });   // keyboard, scrollbar, links
+})();
