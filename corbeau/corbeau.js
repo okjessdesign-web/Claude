@@ -1,0 +1,43 @@
+// CORBEAU — gentle motion: the stack of prints, slow reveals, hand-drawn circles, the reservation form.
+(function () {
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phone = window.matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 500px)');   // phones only see the desktop note
+
+  // things settle into place (and circles draw themselves) the first time you reach them
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  [].forEach.call(document.querySelectorAll('.rv, .circled, [data-in]'), function (el) { io.observe(el); });
+
+  // the lounge video plays only while on screen, never on phones
+  var vids = [].slice.call(document.querySelectorAll('video[data-auto]'));
+  var vio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; v._on = e.isIntersecting && !phone.matches; if (v._on && !still) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); });
+  });
+  vids.forEach(function (v) { vio.observe(v); });
+
+  // the stack of prints: the top one slides away and tucks in at the back, every few seconds or on a click
+  [].forEach.call(document.querySelectorAll('.stack'), function (stack) {
+    var busy = false, timer = null;
+    function next() {
+      if (busy) return; busy = true;
+      var top = stack.lastElementChild;
+      top.classList.add('leaving');
+      setTimeout(function () {
+        top.classList.remove('leaving'); top.style.transition = 'none';
+        stack.insertBefore(top, stack.firstElementChild);          // to the back of the pile
+        void top.offsetWidth; top.style.transition = '';
+        busy = false;
+      }, 1000);
+    }
+    function loop() { clearInterval(timer); if (!still) timer = setInterval(next, 3800); }
+    stack.addEventListener('click', function () { next(); loop(); });
+    stack.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); loop(); } });
+    loop();
+  });
+
+  // reservation form: a kind note (this is a concept lounge, nothing is booked)
+  [].forEach.call(document.querySelectorAll('form[data-reserve]'), function (f) {
+    f.addEventListener('submit', function (e) { e.preventDefault(); f.classList.add('sent'); });
+  });
+})();
