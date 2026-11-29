@@ -230,18 +230,63 @@ html.intro .hero .center, html.intro .hero .bar { opacity: 0; transform: transla
 .closer .fly .shape { width: 100%; max-width: 480px; margin-left: auto; color: #fff; }
 @media (max-width: 760px) { .closer { grid-template-columns: minmax(0, 1fr); } .closer .fly .shape { width: 70%; } }
 
-/* ---------- FOOTER ---------- */
-.foot { background: var(--paper); color: var(--teal); padding: 14vh var(--pad) 40px; border-top: 1px solid var(--line); }
-.foot .logo { width: min(460px, 70vw); aspect-ratio: 1275 / 808; color: var(--teal); --src: url('img/logo-wordmark.png'); margin-bottom: 12vh; }
-.foot .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 1.3fr; gap: 30px; padding-top: 30px; border-top: 1px solid var(--teal); }
-.foot h4 { margin: 0 0 16px; color: var(--sea); }
-.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.foot .credit { justify-self: end; text-align: right; display: grid; gap: 10px; align-content: start; }
-.foot .credit a { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 760px) { .foot .cols { grid-template-columns: 1fr 1fr; } .foot .credit { grid-column: 1 / -1; justify-self: start; text-align: left; } }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01s !important; animation: none !important; }
   .rv, .rv-img, .fly { opacity: 1; transform: none; clip-path: none; }
 }
+
+/* ======================================================================
+   Refined pass: calmer type scale, small steady icons, aligned cards, compact footer
+   ====================================================================== */
+.lead h2 { font-size: clamp(40px, 4.6vw, 84px); }
+.lead { padding: 18vh var(--pad) 16vh; align-items: end; }
+.pillar h2 { font-size: clamp(48px, 5.6vw, 104px); }
+.pillar .art { width: auto; height: 60px; }
+.pillar .art .shape { height: 60px; width: auto; }
+.start h2 { font-size: clamp(40px, 5.2vw, 96px); }
+.sched-head h2 { font-size: clamp(48px, 6vw, 112px); }
+.day .top h3 { font-size: clamp(26px, 2.4vw, 42px); }
+.day .icon { width: auto; height: 54px; }
+.day .icon .shape { height: 54px; width: auto; }
+.day .big { font-size: clamp(80px, 9vw, 170px); }
+.page-top { min-height: 0; padding: 18vh var(--pad) 12vh; align-items: end; }
+.page-top h1 { font-size: clamp(48px, 6vw, 112px); }
+.passes .h h2, .faq h2 { font-size: clamp(44px, 5vw, 96px); }
+.speaker h2 { font-size: clamp(40px, 4.4vw, 80px); }
+.closer { grid-template-columns: minmax(0, 1fr); }
+.closer p { font-size: clamp(34px, 3.8vw, 70px); }
+/* the icons stay still: they're accents now */
+.shape { animation: none !important; }
+.pillar .art .shape, .day .icon .shape, .pass .ico .shape { -webkit-mask-position: left center; mask-position: left center; }
+.shape.plane, .shape.ship, .shape.gondola, .shape.binos { justify-self: start; }
+
+/* key facts beside the headline (home, register, speakers) */
+.facts { margin: 0; display: grid; border-top: 1px solid var(--teal); align-self: end; }
+.facts > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--sea); padding-top: 3px; }
+.facts dd { margin: 0; font-size: 18px; }
+@media (max-width: 480px) { .facts > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* pricing: every card lines up, icon boxes all the same size */
+.pass { display: flex; flex-direction: column; gap: 0; padding: 36px 32px 34px; }
+.pass .ico { height: 56px; margin-bottom: 34px; display: flex; align-items: center; }
+.pass .ico .shape { height: 56px; width: 96px; flex: none; }
+.pass .ico .shape.binos { height: 56px; width: 96px; }
+.pass > .label { margin-bottom: 14px; min-height: 1.3em; }
+.pass .price { margin-bottom: 30px; font-size: clamp(56px, 5vw, 96px); }
+.pass ul { flex: 1; }
+.pass .btn { align-self: flex-start; margin-top: 34px; }
+
+/* footer: deep teal, compact, small logo */
+.foot { background: var(--teal); color: #fff; padding: 72px var(--pad) 28px; border: 0; }
+.foot-top { display: flex; justify-content: space-between; align-items: center; gap: 30px; flex-wrap: wrap; padding-bottom: 48px; border-bottom: 1px solid rgba(255, 255, 255, .22); }
+.foot-logo .wordmark-sm { display: block; width: 150px; aspect-ratio: 1275 / 808; color: #fff; --src: url('img/logo-wordmark.png'); }
+.foot-cta { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.foot-cta p { font-family: var(--head); font-size: 22px; letter-spacing: -.02em; }
+.foot .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; padding: 44px 0 56px; border: 0; }
+.foot h4 { margin: 0 0 14px; color: #bfe6e6; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; color: rgba(255, 255, 255, .88); }
+.foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot-base { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .22); color: rgba(255, 255, 255, .7); font-size: 11px; }
+.foot-base a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .foot .cols { grid-template-columns: 1fr 1fr; } }

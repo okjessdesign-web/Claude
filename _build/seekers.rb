@@ -6,7 +6,7 @@ OUT = File.join(SITE, 'seekers')
 DOMAIN = 'https://okjess.com/seekers/'
 ARROW = %(<svg viewBox="0 0 22 10" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M0 5h21M17 1l4 4-4 4"/></svg>)
 def shape(k, cls = '') %(<span class="shape #{k} #{cls}" aria-hidden="true"></span>) end
-WAVE = %(<svg viewBox="0 0 800 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 Q25 1 50 13 T100 13 T150 13 T200 13 T250 13 T300 13 T350 13 T400 13 T450 13 T500 13 T550 13 T600 13 T650 13 T700 13 T750 13 T800 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>)
+WAVE_UNUSED = %(<svg viewBox="0 0 800 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13 Q25 1 50 13 T100 13 T150 13 T200 13 T250 13 T300 13 T350 13 T400 13 T450 13 T500 13 T550 13 T600 13 T650 13 T700 13 T750 13 T800 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>)
 
 def head(slug, title, desc, intro = false)
   url = slug == 'index' ? DOMAIN : "#{DOMAIN}#{slug}"
@@ -49,13 +49,17 @@ end
 
 FOOT = <<~H
   <footer class="foot">
-    <div class="logo mark" role="img" aria-label="Seekers, Ageless Adventure Expo"></div>
+    <div class="foot-top">
+      <a class="foot-logo" href="index.html" aria-label="Seekers home"><span class="mark wordmark-sm"></span></a>
+      <div class="foot-cta"><p>Toronto, March 5&ndash;7, 2026</p><a class="btn white" href="register.html">Register #{ARROW}</a></div>
+    </div>
     <div class="cols">
       <div><h4 class="label">Register</h4><ul><li><a href="register.html">Toronto 2026</a></li><li>Vancouver 2027</li><li>Ottawa 2028</li></ul></div>
       <div><h4 class="label">Contact</h4><ul><li>Email</li><li>Phone</li><li>Address</li></ul></div>
       <div><h4 class="label">About Us</h4><ul><li>Socials</li><li>Testimonials</li><li>Founders</li></ul></div>
-      <div class="credit label"><span>Seekers is a concept event</span><a href="../collective-moments">Designed by Okjess</a></div>
+      <div><h4 class="label">Explore</h4><ul><li><a href="speakers.html">Speakers</a></li><li><a href="index.html#schedule">Schedule</a></li><li><a href="index.html#about">About</a></li></ul></div>
     </div>
+    <div class="foot-base label"><span>Seekers, Ageless Adventure Expo</span><a href="../collective-moments">A concept by Okjess</a></div>
   </footer>
   <script src="seekers.js" defer></script>
   </body>
@@ -114,22 +118,21 @@ page('index', 'Seekers | Ageless Adventure Expo, Toronto 2026', 'Seekers is a tr
 
   <section class="lead">
     <div><h2 class="head rv">Looking for the trip of a lifetime?</h2><p class="soft rv">You&rsquo;re in the right place.</p></div>
-    <div class="fly">#{shape('plane')}</div>
+    <dl class="facts rv"><div><dt class="label">Dates</dt><dd>March 5&ndash;7, 2026</dd></div><div><dt class="label">Venue</dt><dd>Meridian Hall, Toronto ON</dd></div><div><dt class="label">Presented by</dt><dd>National Geographic, Lonely Planet, and ElderTreks</dd></div><div><dt class="label">Coming next</dt><dd>Vancouver 2027 &nbsp;/&nbsp; Ottawa 2028</dd></div></dl>
   </section>
 
   <section class="about" id="about">
     <div class="pillar">
       <div class="pic rv-img"><img src="img/traveller-coast.jpg" alt="A traveller smiling on a sunny coast" loading="lazy"></div>
-      <div class="txt"><div class="art bob rv">#{shape('ship')}</div><span class="label rv">01</span><h2 class="head rv">Experience.</h2><p class="rv">Leisure-driven travel focused on comfort, culture, and connection&mdash;exploring the world at your own pace.</p></div>
+      <div class="txt"><div class="art rv">#{shape('ship')}</div><span class="label rv">01</span><h2 class="head rv">Experience.</h2><p class="rv">Leisure-driven travel focused on comfort, culture, and connection&mdash;exploring the world at your own pace.</p></div>
     </div>
     <div class="pillar flip">
       <div class="pic rv-img"><img src="img/traveller-hiker.jpg" alt="A traveller on a forest trail" loading="lazy"></div>
-      <div class="txt"><div class="art rv"><div class="sway">#{shape('gondola')}</div></div><span class="label rv">02</span><h2 class="head rv">Adventure.</h2><p class="rv">From bold expeditions to gentle firsts, Seekers celebrates every kind of adventure and every way to travel.</p></div>
+      <div class="txt"><div class="art rv">#{shape('gondola')}</div><span class="label rv">02</span><h2 class="head rv">Adventure.</h2><p class="rv">From bold expeditions to gentle firsts, Seekers celebrates every kind of adventure and every way to travel.</p></div>
     </div>
   </section>
 
   <section class="start">
-    #{shape('binos')}
     <h2 class="head rv">Let&rsquo;s get you<br>started here</h2>
     <a class="btn white rv" href="register.html">See the passes #{ARROW}</a>
   </section>
@@ -156,8 +159,7 @@ PASS_ICON = %w[plane ship binos]
 page('register', 'Register | Seekers 2026', 'Register for Seekers 2026 in Toronto: Regular Pass $80, Travel Pass $100, Group Pass $250.', 'register', <<~H)
   <section class="page-top">
     <div><h1 class="head rv">Register for<br>Seekers 2026</h1><p class="soft rv">We can&rsquo;t wait to have you!</p></div>
-    <span class="cable" aria-hidden="true"></span>
-    <div class="art"><div class="hang">#{shape('gondola')}</div></div>
+    <dl class="facts rv"><div><dt class="label">Dates</dt><dd>March 5&ndash;7, 2026</dd></div><div><dt class="label">Venue</dt><dd>Meridian Hall, Toronto ON</dd></div><div><dt class="label">Presented by</dt><dd>National Geographic, Lonely Planet, and ElderTreks</dd></div><div><dt class="label">Coming next</dt><dd>Vancouver 2027 &nbsp;/&nbsp; Ottawa 2028</dd></div></dl>
   </section>
   <section class="quote">
     <blockquote class="rv">&ldquo;Seekers expanded my horizons, and inspired me to take charge on my travel goals. I&rsquo;ve never looked back since!&rdquo;<cite class="label soft">Kathy Duggal, Seekers 2025</cite></blockquote>
@@ -165,7 +167,7 @@ page('register', 'Register | Seekers 2026', 'Register for Seekers 2026 in Toront
   <section class="passes">
     <div class="h"><h2 class="head rv">Pricing</h2><span class="label soft rv">Seekers 2026, Toronto ON</span></div>
     <div class="pass-row">
-  #{PASSES.each_with_index.map { |(n, p, perks), i| %(    <div class="pass rv">#{shape(PASS_ICON[i])}<span class="label">#{n}</span><span class="price">#{p}</span><ul>#{perks.map { |x| "<li>#{x}</li>" }.join}</ul><button class="btn" type="button" data-signup>Sign up #{ARROW}</button></div>) }.join("\n")}
+  #{PASSES.each_with_index.map { |(n, p, perks), i| %(    <div class="pass rv"><div class="ico">#{shape(PASS_ICON[i])}</div><span class="label">#{n}</span><span class="price">#{p}</span><ul>#{perks.map { |x| "<li>#{x}</li>" }.join}</ul><button class="btn" type="button" data-signup>Sign up #{ARROW}</button></div>) }.join("\n")}
     </div>
   </section>
   <section class="faq">
@@ -179,13 +181,12 @@ H
 page('speakers', 'Speakers | Seekers 2026', 'Featured speakers at Seekers 2026: Ted Gibbons of Lonely Planet, Nancy Desmond of National Geographic and Richard Wu of ElderTreks.', 'speakers', <<~H)
   <section class="page-top">
     <div><h1 class="head rv">Featured<br>speakers</h1><p class="soft rv">All at Seekers 2026!</p></div>
-    <div class="art bob">#{shape('ship')}<div class="sea-line">#{WAVE}</div></div>
+    <dl class="facts rv"><div><dt class="label">Lonely Planet</dt><dd>Ted Gibbons</dd></div><div><dt class="label">National Geographic</dt><dd>Nancy Desmond</dd></div><div><dt class="label">ElderTreks</dt><dd>Richard Wu</dd></div><div><dt class="label">Where</dt><dd>Theatre B, Meridian Hall</dd></div></dl>
   </section>
   <section class="speakers">
   #{SPEAKERS.each_with_index.map { |(n, org, k, bio), i| %(  <article class="speaker"><div class="pic rv-img"><img src="img/speaker-#{k}.jpg" alt="#{n}" loading="lazy"></div><div class="txt"><span class="label soft rv">#{format('%02d', i + 1)} &nbsp;/&nbsp; #{org}</span><h2 class="head rv">#{n}</h2><p class="rv">#{bio}</p></div></article>) }.join("\n")}
   </section>
   <section class="closer">
     <div class="words"><p class="rv">Learn from those who&rsquo;ve gone before&mdash;then go your own way.</p><a class="btn white rv" href="register.html">Register now #{ARROW}</a></div>
-    <div class="fly">#{shape('plane')}</div>
   </section>
 H
