@@ -133,7 +133,7 @@ page('index', 'NOKO | Art that gives back', 'NOKO is a blind box series of hand-
   <section class="prog" id="progress">
     <div class="prog-head"><span class="prog-n display ghost">10</span><h2 class="mono">&lt;Animals successfully rehabilitated&gt;</h2></div>
     <ul class="prog-list">
-  #{ANIMALS.each_with_index.map { |(n, img, w), i| %(    <li data-img="img/animal-#{img}.jpg"><span class="mono muted">#{format('%02d', i + 1)}</span><span class="nm">#{n}</span><img class="thumb" src="img/animal-#{img}.jpg" alt="" loading="lazy"></li>) }.join("\n")}
+  #{ANIMALS.each_with_index.map { |(n, img, w), i| %(    <li data-img="img/animal-#{img}.jpg"#{img == 'shark' ? ' data-fit="contain"' : ''}><span class="mono muted">#{format('%02d', i + 1)}</span><span class="nm">#{n}</span><img class="thumb#{img == 'shark' ? ' fit' : ''}" src="img/animal-#{img}.jpg" alt="" loading="lazy"></li>) }.join("\n")}
     </ul>
     <p class="note mono">*Individual animals under the care of NOKO keepers.</p>
     <div class="blobpic" aria-hidden="true"><div class="in"><img alt="" src="img/animal-cougar.jpg"></div></div>
@@ -150,7 +150,7 @@ page('collections', 'Collections | NOKO', 'Browse NOKO blind box collections: th
   <section class="colls">
   #{COLLS.each_with_index.map { |(n, k, now), i|
     tag = now ? %(<span class="tag mono">Current drop &rarr;</span>) : %(<span class="tag glass mono">Archived &rarr;</span>)
-    inner = %(<span class="num display ghost">#{format('%02d', i + 1)}</span><div class="stage"><img class="a" src="img/box-#{k}.png" alt="Noko blind box, #{n} Collection" data-liquid><img class="b" src="img/box-#{k}-2.png" alt=""></div><div class="meta"><h2 class="name display">#{n}<br><span class="mono muted">Collection</span></h2>#{tag}</div>)
+    inner = %(<span class="num display ghost">#{format('%02d', i + 1)}</span><div class="stage"><img class="a" src="img/box-#{k}.png" alt="Noko blind box, #{n} Collection" data-liquid></div><div class="meta"><h2 class="name display">#{n}<br><span class="mono muted">Collection</span></h2>#{tag}</div>)
     %(  <a class="coll#{now ? ' now' : ''}" href="#{k}.html">#{inner}</a>)
   }.join("\n")}
   </section>
@@ -218,7 +218,7 @@ COLL_PAGES.each_with_index do |(k, name, status, when_, desc, animals), i|
       </div>
       <div class="frame">#{media}</div>
       <div class="sea-info">
-        <p>#{desc}</p>
+        <p>#{desc.sub(/ (?=\S+\z)/, '&nbsp;')}</p>
         #{btn}
       </div>
     </section>

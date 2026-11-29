@@ -28,9 +28,9 @@
         stack.insertBefore(top, stack.firstElementChild);          // to the back of the pile
         void top.offsetWidth; top.style.transition = '';
         busy = false;
-      }, 1000);
+      }, 700);
     }
-    function loop() { clearInterval(timer); if (!still) timer = setInterval(next, 3800); }
+    function loop() { clearInterval(timer); if (!still) timer = setInterval(next, 2300); }
     stack.addEventListener('click', function () { next(); loop(); });
     stack.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); loop(); } });
     loop();

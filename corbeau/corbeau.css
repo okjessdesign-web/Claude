@@ -235,3 +235,60 @@ button, input, select { font: inherit; color: inherit; }
 img.crow { display: block; height: auto; background: none !important; -webkit-mask: none !important; mask: none !important; }
 .nav .logo { background: none !important; -webkit-mask: none !important; mask: none !important; aspect-ratio: auto; }
 .nav .logo img { width: 100%; height: auto; }
+
+/* menu: watercolours only, each with a small caption underneath */
+.course .art .wc { margin: 0; display: grid; justify-items: center; gap: 16px; }
+.course .art .wc img { width: min(100%, 360px); max-height: 62vh; object-fit: contain; }
+.course .art .wc.flip img { transform: scaleX(-1); }
+.course .art .wc figcaption { color: var(--grey); text-align: center; max-width: 30ch; padding-top: 10px; border-top: 1px solid var(--hair); }
+
+/* a watercolour scanned on white paper: let the cream page show through, like ink on card */
+.course .art .wc.paper img { mix-blend-mode: multiply; }
+
+/* ======================================================================
+   Refinement: Gyst for headings (the brand serif), stamps instead of prints, a pecking crow
+   ====================================================================== */
+:root { --serif: 'Gyst', 'Times New Roman', serif; }
+.serif, .verse .row span, .item .name, .item .price, .ticket .t-head, .stub .serif { font-family: var(--serif); font-weight: 300; letter-spacing: .02em; }
+
+/* the opening: dark olive desk, the photos as vintage postage stamps */
+.desk { position: relative; display: block; min-height: 0; padding: 0; background: #2e2c23; color: #efe6d2; margin-top: 26px; }
+.desk::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(90% 80% at 50% 40%, transparent 40%, rgba(0, 0, 0, .35)); }
+.desk-in { position: relative; min-height: calc(100vh - 150px); display: grid; grid-template-columns: 1fr minmax(300px, 32vw) 1fr; gap: 4vw; align-items: center; padding: 9vh var(--pad); }
+.desk .note .label, .desk .note p { color: rgba(239, 230, 210, .78); }
+.desk .note .hand { color: #efe6d2; }
+.desk .link { color: #efe6d2; }
+.stack { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .5)); }
+.prints { filter: drop-shadow(0 18px 24px rgba(60, 45, 25, .35)); }
+.print { --hole: 6px; --gap: 17px; background: #f2e8d5; padding: 7% 7% 19%; box-shadow: none !important;
+  -webkit-mask: radial-gradient(circle, #0000 var(--hole), #000 calc(var(--hole) + .6px)) calc(var(--gap) / -2) calc(var(--gap) / -2) / var(--gap) var(--gap) round, linear-gradient(#000 0 0) center / calc(100% - var(--gap)) calc(100% - var(--gap)) no-repeat;
+          mask: radial-gradient(circle, #0000 var(--hole), #000 calc(var(--hole) + .6px)) calc(var(--gap) / -2) calc(var(--gap) / -2) / var(--gap) var(--gap) round, linear-gradient(#000 0 0) center / calc(100% - var(--gap)) calc(100% - var(--gap)) no-repeat;
+  transition: transform .7s var(--slow), opacity .6s var(--slow); }
+.print::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .32  0 0 0 0 .2  0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.print img, .print video { filter: sepia(.42) saturate(.78) contrast(1.06) brightness(.94); }
+.print .cap { color: #2e2c23; }
+.print.card { background: #efe0c2; }
+.print.leaving { transform: translate(-18%, 8%) rotate(-16deg); }
+.postmark { position: absolute; z-index: 5; width: clamp(120px, 11vw, 190px); left: calc(50% + 10vw); top: 6vh; color: #efe6d2; opacity: .88; transform: rotate(14deg); pointer-events: none; }
+.stack-hint { color: rgba(239, 230, 210, .6); }
+@media (max-width: 900px) { .desk-in { grid-template-columns: 1fr; } .postmark { left: auto; right: 8vw; } }
+
+/* the crow pecks now and then, instead of flipping */
+.verse .coin { perspective: none; }
+.verse .coin .crow { animation: peck 5s ease-in-out infinite; transform-origin: 78% 100%; }
+@keyframes peck { 0%, 60%, 100% { transform: none; } 66% { transform: rotate(-13deg) translateY(2px); } 71% { transform: none; } 77% { transform: rotate(-13deg) translateY(2px); } 83% { transform: none; } }
+
+/* easier to read: body text a size up, in Gyst Regular instead of Light */
+body { font-weight: 400; font-size: 18px; }
+.desk .note { font-size: 17px; max-width: 290px; }
+.spec .blurb, .spec dd { font-size: 17px; }
+.spec .addr { font-size: 12px; }
+.item p { font-size: 16.5px; color: #3d3a34; }
+.scene .txt p, .details .say p { font-size: 20px; }
+.story .txt p { font-size: clamp(19px, 1.6vw, 23px); }
+.foot ul { font-size: 16px; }
+
+/* the stamps keep dark ink, even on the dark desk */
+.print { color: var(--ink); }
+.print .hand, .print .label { color: var(--ink); }

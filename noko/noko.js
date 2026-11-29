@@ -161,7 +161,7 @@
     [].forEach.call(list.querySelectorAll('li'), function (li) {
       li.addEventListener('pointerenter', function (e) {
         if (!live) { qx = px = e.clientX; qy = py = e.clientY; }
-        live = true; img.src = li.dataset.img; pic.classList.add('on');
+        live = true; img.src = li.dataset.img; img.style.objectFit = li.dataset.fit || ''; pic.querySelector('.in').style.background = li.dataset.fit ? '#3c7b78' : ''; pic.classList.add('on');
       });
     });
     list.addEventListener('pointerleave', function () { live = false; pic.classList.remove('on'); });

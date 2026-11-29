@@ -29,7 +29,7 @@ def head(slug, title, desc)
     <link rel="icon" href="img/crow.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Forum&family=Outfit:wght@300;400&family=Azeret+Mono:wght@500&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400&family=Azeret+Mono:wght@500&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="preload" href="fonts/lindsey-signature.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="corbeau.css">
     </head>
@@ -51,7 +51,7 @@ def nav(cur)
   <<~H
     <header class="nav">
       <div class="side">#{l['menu.html', 'Menu', 'menu']}#{l['about.html', 'About', 'about']}</div>
-      <a class="logo" href="index.html"><img src="img/logo-ink.png" alt="Corbeau, mocktail lounge"></a>
+      <a class="logo" href="index.html"><img src="img/logo-nav.png" alt="Corbeau, mocktail lounge"></a>
       <div class="side r">#{l['book-a-table.html', 'Book a table', 'book']}#{l['book-a-table.html#reserve', 'Reserve', 'reserve']}</div>
     </header>
   H
@@ -77,7 +77,7 @@ def page(slug, title, desc, cur, body)
 end
 
 MENU = [
-  ['Seasonal', '13.00', :photo, 'photo-cocktail', [
+  ['Seasonal', '13.00', :paper, 'art-morningbird', [
     ['Sundown', 'Peach juice, mango puree, vanilla, grapefruit, kombucha, pink salt.'],
     ['Knockout', 'Tart cherry juice, coconut water, nectarine, cinnamon, agave, kombucha.'],
     ['Morning Bird', 'Fig, lemon, honey, ginger juice, kombucha, elderberry puree, pineapple.'],
@@ -97,7 +97,7 @@ MENU = [
     ['Uptown', 'Tangerine juice, mandarin puree, blood orange, coconut milk, kombucha.']]],
   ['Bites', nil, :art, 'art-bruschetta', [
     ['Torched Brulee Sushi', 'Fresh salmon, avocado, spicy sriracha and cucumber, torched to crispy perfection.', '20.00'],
-    ['Peach Bruschetta', 'Artisan baguette topped with olive oil, prosciutto, burrata, nectarine, and finished with a drizzle of honey.', '18.00'],
+    ['Peach Bruschetta', 'Artisan baguette topped with olive oil, prosciutto, burrata, peach, and finished with a drizzle of honey.', '18.00'],
     ['French Charcuterie', 'A collection of our finest french cheeses and cured meats, with a scatter of seasonal fruits and herbs.', '25.00'],
     ['Honeyed Baba Ganoush', 'Eggplant spread with tahini, lemon juice and olive oil, served with fired pita.', '18.00'],
     ['Crispy Coconut Prawns', 'Atlantic prawns covered in a sweet and salty coconut coating, paired with our house made chili chutney.', '18.00']]],
@@ -132,8 +132,9 @@ end
 
 # ------------------------------------------------------------------ home
 page('index', 'Corbeau | Mocktail Lounge, Montreal', 'Corbeau is a buzz-free mocktail lounge in Montreal, since 2018. Delicious drinks, no buzz. 70 Rue Saint-Paul.', 'home', <<~H)
-  <section class="desk">
+  <section class="desk"><div class="desk-in">
     <div class="note l rv"><span class="label">/ Find us</span><p>70 Rue Saint-Paul<br>Montreal, QC<br>H3Z 2R6</p><span class="hand">Since 2018</span></div>
+    <svg class="postmark" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pmring" d="M60 60 m-41 0 a41 41 0 1 1 82 0 a41 41 0 1 1 -82 0"/></defs><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" fill="none" stroke="currentColor" stroke-width="1"/><text font-family="Outfit, sans-serif" font-size="9.4" letter-spacing="2.4" fill="currentColor"><textPath href="#pmring">CORBEAU &#183; MOCKTAIL LOUNGE &#183; MONTREAL &#183;</textPath></text><text x="60" y="58" text-anchor="middle" font-family="Gyst, serif" font-size="17" fill="currentColor">No. 18</text><text x="60" y="73" text-anchor="middle" font-family="Outfit, sans-serif" font-size="7.5" letter-spacing="2" fill="currentColor">SINCE 2018</text></svg>
     <div class="stack" role="button" tabindex="0" aria-label="Flip through the photos">
       <div class="print card"><div><p class="hand">Delicious drinks,<br>no buzz.</p><p class="label">Corbeau &nbsp;/&nbsp; Mocktail lounge</p></div></div>
       <div class="print"><img src="img/photo-lounge.jpg" alt="Guests at a table in the Corbeau lounge"><div class="cap"><span class="label">No. 03</span><span class="hand">the lounge</span></div></div>
@@ -141,7 +142,7 @@ page('index', 'Corbeau | Mocktail Lounge, Montreal', 'Corbeau is a buzz-free moc
       <div class="print"><img src="img/photo-cocktail.jpg" alt="A guest holding a pink mocktail"><div class="cap"><span class="label">No. 01</span><span class="hand">buzz-free</span></div></div>
     </div>
     <div class="note r rv"><p>Our buzz-free, gut-friendly creations blend wellness with sophistication; mocktails that are luxurious, refreshing, and unforgettable.</p><a class="link label" href="book-a-table.html#reserve">Reserve your spot #{ARROW}</a></div>
-  </section>
+  </div></section>
 
   <section class="verse">
     <div class="row"><span class="rv">A safe,</span><span></span><span class="rv">welcoming</span></div>
@@ -183,7 +184,8 @@ page('menu', 'Menu | Corbeau', 'The Corbeau menu: seasonal, favourite and origin
   <section class="page-head"><h1 class="serif rv">Food + drink</h1><p class="hand rv">delicious drinks, no buzz.</p></section>
   <section class="menu">
   #{MENU.map { |sec, price, kind, art, items|
-      pic = kind == :photo ? %(<div class="print"><img src="img/#{art}.jpg" alt="" loading="lazy"><div class="cap"><span class="label">#{sec}</span><span class="hand">#{sec.downcase}</span></div></div>) : %(<img src="img/#{art}.png" alt="" loading="lazy">)
+      cap = { 'Seasonal' => 'Morning Bird, fig and honey', 'Favourites' => 'Southside, raspberry and rosemary', 'Originals' => 'Blue Moon, blueberry and lavender', 'Bites' => 'Peach Bruschetta, peach and burrata' }[sec]
+      pic = %(<figure class="wc#{kind == :paper ? ' paper' : ''}"><img src="img/#{art}.png" alt="Watercolour: #{cap}" loading="lazy"><figcaption class="label">#{cap}</figcaption></figure>)
       rows = items.map { |n, d, p| %(<div class="item"><span class="name">#{n}</span><span class="price">#{p || price}</span><p>#{d}</p></div>) }.join
       %(  <div class="course"><div class="art rv">#{pic}</div><div class="list rv"><h2 class="hand">#{sec}#{price ? %( <span class="label">#{price} each</span>) : ''}</h2>#{rows}</div></div>) }.join("\n")}
   </section>
