@@ -5,11 +5,10 @@ OUT = File.join(SITE, 'noko')
 DOMAIN = 'https://okjess.com/noko/'
 
 ARROW = %(<svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg>)
-SPARK = %(<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C21 13 27 19 40 20 27 21 21 27 20 40 19 27 13 21 0 20 13 19 19 13 20 0Z" fill="currentColor"/></svg>)
-def spark(style) %(<span class="spark" style="#{style}">#{SPARK}</span>) end
-def bubbles(*specs) specs.map { |l, t, w, d| %(<span class="bubble glass refract" style="left:#{l}; top:#{t}; width:#{w}; --d:#{d}" aria-hidden="true"></span>) }.join end
-TICKER_ITEMS = ['Handmade by artists', '30% to endangered animals', 'Limited collections', 'Seaside drop: March–May 2026']
-def ticker(tilt = -3) row = TICKER_ITEMS.map { |t| %(<span>#{t}</span>#{SPARK}) }.join * 3; %(<div class="ticker" style="--tilt:#{tilt}deg" aria-hidden="true"><div class="run">#{row}#{row}</div></div>) end
+# faint animal icons scattered as accents (they replaced the sparkles); a fixed order so every build looks the same
+ICON_POOL = %w[manta puffin scorpion albatross camel seal hammerhead rhino octopus fox]
+$faint = 0
+def spark(style) k = ICON_POOL[($faint += 1) % ICON_POOL.size]; %(<span class="icon faint" style="--src:url('img/icon-#{k}.png');#{style}" aria-hidden="true"></span>) end
 def icon(name, cls = '') %(<span class="icon #{cls}" style="--src:url('img/icon-#{name}.png')" aria-hidden="true"></span>) end
 
 def head(slug, title, desc)
@@ -55,7 +54,7 @@ end
 DROP = <<~H
   <section class="drop" id="drop">
     <div class="glow" aria-hidden="true"></div>
-    #{bubbles(['44%', '12%', 'clamp(60px,7vw,120px)', '-2s'], ['92%', '60%', 'clamp(36px,4vw,70px)', '-5s'])}#{spark('left:38%;top:62%;--s:26px')}#{spark('right:6%;top:14%;--s:40px;--d:-1s')}
+    <div class="lens glass refract" aria-hidden="true"></div>
     <h2 class="thin ghost" data-rise>Never want to<br>miss a drop?</h2>
     <div class="side">
       <p>Keep updated on our socials, find us at your local NOKO pop-up, or order&nbsp;online.</p>
@@ -86,8 +85,8 @@ def page(slug, title, desc, cur, body)
   puts "noko/#{slug}.html  #{(html.bytesize / 1024.0).round} KB"
 end
 
-ANIMALS = [['Eastern Cougar', 'cougar', 'Forest'], ['Orca', 'orca', 'Seaside'], ['Black-footed Ferret', 'ferret', 'Desert'], ['Blanding’s Turtle', 'turtle', 'Forest'],
-           ['Pacific Great Blue Heron', 'heron', 'Seaside'], ['Bobolink', 'bobolink', 'Forest'], ['Peary Caribou', 'caribou', 'Caves'], ['Burrowing Owl', 'owl', 'Desert'],
+ANIMALS = [['Eastern Cougar', 'cougar', 'Forest'], ['Orca', 'orca', 'Seaside'], ['Black-footed Ferret', 'ferret', 'Caves'], ['Blanding’s Turtle', 'turtle', 'Forest'],
+           ['Pacific Great Blue Heron', 'heron', 'Seaside'], ['Bobolink', 'bobolink', 'Forest'], ['Peary Caribou', 'caribou', 'Forest'], ['Burrowing Owl', 'owl', 'Caves'],
            ['Porbeagle Shark', 'shark', 'Seaside'], ['Collared Pika', 'pika', 'Caves']]
 
 # ------------------------------------------------------------------ home
@@ -99,7 +98,7 @@ page('index', 'NOKO | Art that gives back', 'NOKO is a blind box series of hand-
     <p class="hero-intro mono"><b>(noun)</b>A small, curious &ldquo;child of nature.&rdquo; Hand-sculpted blind box figures for endangered animals.</p>
     <img class="hero-mark" src="img/mark-dog.png" alt="" data-speed=".25">
     <h1 class="hero-word display ghost" data-speed="-.12">Noko</h1>
-    #{bubbles(['58%', '14%', 'clamp(70px,9vw,150px)', '0s'], ['12%', '36%', 'clamp(40px,5vw,90px)', '-3s'], ['86%', '40%', 'clamp(30px,3.4vw,60px)', '-6s'])}
+    
     #{spark('left:46%;top:18%;--s:34px')}#{spark('left:8%;top:52%;--s:22px;--d:-1.2s')}#{spark('right:30%;top:58%;--s:28px;--d:-.6s')}
     <div class="hero-card glass refract card blobby">
       <ul><li>Handmade by artists.</li><li>30% of proceeds go to endangered animals.</li><li>Limited collections.</li></ul>
@@ -107,7 +106,6 @@ page('index', 'NOKO | Art that gives back', 'NOKO is a blind box series of hand-
     </div>
   </section>
 
-  #{ticker(-3)}
   <section class="def" data-track>
     <h2 class="def-word thin ghost" data-rise>Noko</h2>
     <p class="def-pron mono">Noko (のこ / noh-koh) &mdash; noun</p>
@@ -128,7 +126,6 @@ page('index', 'NOKO | Art that gives back', 'NOKO is a blind box series of hand-
     <div class="diff-row"><span class="n mono">(03)</span><h3 class="thin ghost" data-rise>Limited<br>collections.</h3><img class="box" src="img/box-caves.png" alt="Noko blind box, Caves Collection" data-speed=".2" data-liquid></div>
   </section>
 
-  #{ticker(2.5)}
   <section class="prog" id="progress">
     <div class="prog-head"><span class="prog-n display ghost">10</span><h2 class="mono">&lt;Animals successfully rehabilitated&gt;</h2></div>
     <ul class="prog-list">
@@ -146,12 +143,11 @@ page('collections', 'Collections | NOKO', 'Browse NOKO blind box collections: Ca
     <h1 class="thin ghost" data-rise>Browse by<br><span class="indent">collection</span></h1>
     <p class="aside mono">Drops are limited and released as collections, like the current Seaside Collection, while past ones are archived.</p>
   </section>
-  #{ticker(-2.5)}
   <section class="colls">
   #{COLLS.each_with_index.map { |(n, k, now), i|
-    tag = now ? %(<span class="tag mono">Current drop &rarr;</span>) : %(<span class="tag glass mono">Archived</span>)
+    tag = now ? %(<span class="tag mono">Current drop &rarr;</span>) : %(<span class="tag glass mono">Archived &rarr;</span>)
     inner = %(<span class="num display ghost">#{format('%02d', i + 1)}</span><div class="stage"><img class="a" src="img/box-#{k}.png" alt="Noko blind box, #{n} Collection" data-liquid><img class="b" src="img/box-#{k}-2.png" alt=""></div><div class="meta"><h2 class="name display">#{n}<br><span class="mono muted">Collection</span></h2>#{tag}</div>)
-    now ? %(  <a class="coll now" href="seaside.html">#{inner}</a>) : %(  <div class="coll">#{inner}</div>)
+    %(  <a class="coll#{now ? ' now' : ''}" href="#{k}.html">#{inner}</a>)
   }.join("\n")}
   </section>
 H
@@ -184,33 +180,58 @@ page('about', 'About | NOKO', 'NOKO is a blind box project rooted in care for en
   </section>
 H
 
-# ------------------------------------------------------------------ seaside
-SEA = [['Atlantic Puffin', 'puffin'], ['Hammerhead Shark', 'hammerhead'], ['Roughy Umbrella Octopus', 'octopus'], ['Waved Albatross', 'albatross'], ['Monk Seal', 'seal'], ['Manta Ray', 'manta']]
-page('seaside', 'Seaside Collection | NOKO', 'The NOKO Seaside Collection: six hand-sculpted coastal and marine animals. 30% of your purchase supports marine rehabilitation. Available March–May, 2026.', 'seaside', <<~H)
-  <section class="sea-hero">
-    <div class="sea-top">
-      <div class="sub mono"><span>(04) Current drop</span><span class="muted">Available March&ndash;May, 2026</span></div>
-      <h1 class="display ghost" data-rise>Seaside</h1>
-      <span class="mono muted">Collection</span>
-      #{spark('left:44%;top:-10%;--s:34px')}#{spark('right:14%;bottom:8%;--s:22px;--d:-.8s')}
-    </div>
-    <div class="frame"><video src="../media/Rrg2qJAJHJRopyiIjcKx4pVZ3Ik.mp4" poster="img/seaside-poster.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-hidden="true"></video></div>
-    <div class="sea-info">
-      <p>These coastal and marine animals face overfishing, pollution, and habitat loss. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports marine rehabilitation, protecting breeding grounds and cleaning coastlines for safer seas.</p>
-      <a class="btn solid" href="#drop">Purchase now #{ARROW}</a>
-    </div>
-  </section>
-  <section class="support">
-    <div class="head"><h2 class="thin ghost" data-rise>Animals<br>supported</h2><p class="mono muted">(06) in this collection</p></div>
-    <div class="grid">
-  #{SEA.map { |n, k| %(    <div class="tile">#{icon(k)}<p class="mono">#{n}</p></div>) }.join("\n")}
-    </div>
-  </section>
-  #{ticker(-2)}
-  <section class="boxes">
-    <div class="strip">
-  #{%w[a b c d].map { |k| %(    <figure><img src="img/box-seaside-#{k}.png" alt="Noko blind box, Seaside Collection" loading="lazy"></figure>) }.join("\n")}
-    </div>
-    <div class="promise"><p>Handmade by artists.</p><p>30% of proceeds go to endangered animals.</p><p>Limited collections.</p></div>
-  </section>
-H
+# ------------------------------------------------------------------ collection pages (same layout for all four)
+# animals: [name, icon or photo]. Seaside's copy and animals are from the Framer site; the three archived drops are drafts.
+COLL_PAGES = [
+  ['caves', 'Caves', 'Archived drop', 'Sold out',
+   'These burrowing and den-dwelling animals face habitat loss, disease, and disappearing grasslands and alpine slopes. Each figure is unique, handmade from clay, and hand-painted. 30% of every purchase supported the rehabilitation programs caring for them underground and above it.',
+   [['Black-footed Ferret', :photo, 'ferret'], ['Burrowing Owl', :photo, 'owl'], ['Collared Pika', :photo, 'pika']]],
+  ['desert', 'Desert', 'Archived drop', 'Sold out',
+   'These desert animals face drought, poaching, and shrinking ranges as their habitats heat up. Each figure is unique, handmade from clay, and hand-painted. 30% of every purchase supported desert rehabilitation, protecting water sources and safe corridors.',
+   [['Wild Bactrian Camel', :icon, 'camel'], ['Black Rhino', :icon, 'rhino'], ['Desert Scorpion', :icon, 'scorpion'], ['Desert Fox', :icon, 'fox']]],
+  ['forest', 'Forest', 'Archived drop', 'Sold out',
+   'These forest animals face logging, road traffic, and fragmented habitats. Each figure is unique, handmade from clay, and hand-painted. 30% of every purchase supported forest rehabilitation, restoring wetlands, meadows and the old growth they depend on.',
+   [['Eastern Cougar', :photo, 'cougar'], ['Blanding’s Turtle', :photo, 'turtle'], ['Bobolink', :photo, 'bobolink'], ['Wolverine', :photo, 'wolverine'], ['Peary Caribou', :photo, 'caribou']]],
+  ['seaside', 'Seaside', 'Current drop', 'Available March&ndash;May, 2026',
+   'These coastal and marine animals face overfishing, pollution, and habitat loss. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports marine rehabilitation, protecting breeding grounds and cleaning coastlines for safer seas.',
+   [['Atlantic Puffin', :icon, 'puffin'], ['Hammerhead Shark', :icon, 'hammerhead'], ['Roughy Umbrella Octopus', :icon, 'octopus'], ['Waved Albatross', :icon, 'albatross'], ['Monk Seal', :icon, 'seal'], ['Manta Ray', :icon, 'manta']]],
+]
+COLL_PAGES.each_with_index do |(k, name, status, when_, desc, animals), i|
+  now = k == 'seaside'
+  nk, nname = COLL_PAGES[(i + 1) % COLL_PAGES.size].values_at(0, 1)
+  media = now ? %(<video src="../media/Rrg2qJAJHJRopyiIjcKx4pVZ3Ik.mp4" poster="img/seaside-poster.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-hidden="true"></video>)
+              : %(<img src="img/box-#{k}.png" alt="Noko blind box, #{name} Collection" data-liquid><img src="img/box-#{k}-2.png" alt="" data-liquid>)
+  btn = now ? %(<a class="btn solid" href="#drop">Purchase now #{ARROW}</a>) : %(<a class="btn solid" href="seaside.html">Shop the current drop #{ARROW}</a>)
+  boxes = now ? %w[seaside-a seaside-b seaside-c seaside-d] : ["#{k}", "#{k}-2"]
+  tiles = animals.map { |n, kind, src|
+    pic = kind == :icon ? icon(src) : %(<img class="ph" src="img/animal-#{src}.jpg" alt="#{n}" loading="lazy">)
+    %(    <div class="tile #{kind}">#{pic}<p class="mono">#{n}</p></div>) }.join("\n")
+  page(k, "#{name} Collection | NOKO", "The NOKO #{name} Collection: hand-sculpted, hand-painted blind box figures. 30% of every purchase supports animal rehabilitation.", k, <<~H)
+    <section class="sea-hero" style="--c:var(--#{k})">
+      <div class="sea-top">
+        <div class="sub mono"><span>(#{format('%02d', i + 1)}) #{status}</span><span class="muted">#{when_}</span></div>
+        <h1 class="display ghost" data-rise>#{name}</h1>
+        <span class="mono muted">Collection</span>
+        #{spark('left:40%;top:-14%;--s:64px')}#{spark('right:12%;bottom:-6%;--s:48px')}
+      </div>
+      <div class="frame#{now ? '' : ' still'}">#{media}</div>
+      <div class="sea-info">
+        <p>#{desc}</p>
+        #{btn}
+      </div>
+    </section>
+    <section class="support">
+      <div class="head"><h2 class="thin ghost" data-rise>Animals<br>supported</h2><p class="mono muted">(#{format('%02d', animals.size)}) in this collection</p></div>
+      <div class="grid">
+    #{tiles}
+      </div>
+    </section>
+    <section class="boxes">
+      <div class="strip">
+    #{boxes.map { |b| %(    <figure><img src="img/box-#{b}.png" alt="Noko blind box, #{name} Collection" loading="lazy"></figure>) }.join("\n")}
+      </div>
+      <div class="promise"><p>Handmade by artists.</p><p>30% of proceeds go to endangered animals.</p><p>Limited collections.</p></div>
+    </section>
+    <section class="next"><a href="#{nk}.html"><span class="mono muted">Next collection</span><span class="display ghost">#{nname} &rarr;</span></a></section>
+  H
+end

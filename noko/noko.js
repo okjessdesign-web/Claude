@@ -133,6 +133,23 @@
     })();
   }
 
+  // ---- homepage: a glass lens bends the video wherever the pointer is (phones: it drifts slowly on its own)
+  var lens = document.querySelector('.lens'), heroEl = document.querySelector('.hero');
+  if (lens && heroEl && !still) {
+    var lx = 0, ly = 0, tx = 0, ty = 0, inHero = false, t0 = performance.now();
+    if (fine) {
+      heroEl.addEventListener('pointermove', function (e) { var r = heroEl.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; if (!inHero) { lx = tx; ly = ty; } inHero = true; lens.classList.add('on'); }, { passive: true });
+      heroEl.addEventListener('pointerleave', function () { inHero = false; lens.classList.remove('on'); });
+    } else lens.classList.add('on');
+    (function glide(now) {
+      var W = heroEl.offsetWidth, H = heroEl.offsetHeight, s = lens.offsetWidth;
+      if (!fine) { var u = (now - t0) / 1000; tx = W * (0.5 + 0.32 * Math.sin(u * 0.35)); ty = H * (0.36 + 0.16 * Math.sin(u * 0.53 + 1)); }
+      lx += (tx - lx) * (fine ? 0.14 : 0.05); ly += (ty - ly) * (fine ? 0.14 : 0.05);
+      lens.style.transform = 'translate(' + (lx - s / 2).toFixed(1) + 'px,' + (ly - s / 2).toFixed(1) + 'px)';
+      requestAnimationFrame(glide);
+    })(t0);
+  }
+
   // ---- animal names: a blob-shaped photo follows the pointer
   var pic = document.querySelector('.blobpic');
   if (pic && fine) {
