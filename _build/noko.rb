@@ -73,7 +73,7 @@ FOOT = <<~H
       <div><h4 class="mono">Contact us</h4><ul><li>Email</li><li>Phone</li><li>Address</li></ul></div>
       <div class="credit mono"><span>NOKO is a concept brand</span><a href="../noko-blind-box">Designed by Okjess</a></div>
     </div>
-    <p class="big display chrome" aria-hidden="true">Noko</p>
+    <p class="big display ghost" aria-hidden="true">Noko</p>
   </footer>
   <script src="noko.js" defer></script>
   </body>
@@ -98,7 +98,7 @@ page('index', 'NOKO | Art that gives back', 'NOKO is a blind box series of hand-
     <div class="hero-foot mono"><span>(01) Seaside collection</span><span>Available March&ndash;May, 2026</span></div>
     <p class="hero-intro mono"><b>(noun)</b>A small, curious &ldquo;child of nature.&rdquo; Hand-sculpted blind box figures for endangered animals.</p>
     <img class="hero-mark" src="img/mark-dog.png" alt="" data-speed=".25">
-    <h1 class="hero-word display chrome" data-speed="-.12">Noko</h1>
+    <h1 class="hero-word display ghost" data-speed="-.12">Noko</h1>
     #{bubbles(['58%', '14%', 'clamp(70px,9vw,150px)', '0s'], ['12%', '36%', 'clamp(40px,5vw,90px)', '-3s'], ['86%', '40%', 'clamp(30px,3.4vw,60px)', '-6s'])}
     #{spark('left:46%;top:18%;--s:34px')}#{spark('left:8%;top:52%;--s:22px;--d:-1.2s')}#{spark('right:30%;top:58%;--s:28px;--d:-.6s')}
     <div class="hero-card glass refract card blobby">
@@ -150,7 +150,7 @@ page('collections', 'Collections | NOKO', 'Browse NOKO blind box collections: Ca
   <section class="colls">
   #{COLLS.each_with_index.map { |(n, k, now), i|
     tag = now ? %(<span class="tag mono">Current drop &rarr;</span>) : %(<span class="tag glass mono">Archived</span>)
-    inner = %(<span class="num display ghost">#{format('%02d', i + 1)}</span><div class="stage"><div class="tint" style="--c:var(--#{k})"></div><img class="a" src="img/box-#{k}.png" alt="Noko blind box, #{n} Collection" data-liquid><img class="b" src="img/box-#{k}-2.png" alt=""></div><div class="meta"><h2 class="name display chrome">#{n}<br><span class="mono muted">Collection</span></h2>#{tag}</div>)
+    inner = %(<span class="num display ghost">#{format('%02d', i + 1)}</span><div class="stage"><img class="a" src="img/box-#{k}.png" alt="Noko blind box, #{n} Collection" data-liquid><img class="b" src="img/box-#{k}-2.png" alt=""></div><div class="meta"><h2 class="name display">#{n}<br><span class="mono muted">Collection</span></h2>#{tag}</div>)
     now ? %(  <a class="coll now" href="seaside.html">#{inner}</a>) : %(  <div class="coll">#{inner}</div>)
   }.join("\n")}
   </section>
@@ -169,7 +169,7 @@ page('about', 'About | NOKO', 'NOKO is a blind box project rooted in care for en
     </div>
   </section>
   <section class="care">
-    <h2 class="display chrome" data-rise>Real care,<br><span class="indent">real outcomes</span></h2>
+    <h2 class="display ghost" data-rise>Real care,<br><span class="indent">real outcomes</span></h2>
     <p class="lede">Through every Noko purchase, we&rsquo;re able to support hands-on rehabilitation efforts for endangered species. These are animals that have been protected, treated, and, when possible, successfully returned to their natural environments.</p>
     <div class="names glass refract blobby">
       <h3 class="mono">Animals Successfully Rehabilitated</h3>
@@ -188,11 +188,14 @@ H
 SEA = [['Atlantic Puffin', 'puffin'], ['Hammerhead Shark', 'hammerhead'], ['Roughy Umbrella Octopus', 'octopus'], ['Waved Albatross', 'albatross'], ['Monk Seal', 'seal'], ['Manta Ray', 'manta']]
 page('seaside', 'Seaside Collection | NOKO', 'The NOKO Seaside Collection: six hand-sculpted coastal and marine animals. 30% of your purchase supports marine rehabilitation. Available March–May, 2026.', 'seaside', <<~H)
   <section class="sea-hero">
-    <div class="sub mono"><span>(04) Current drop</span><span class="muted">Available March&ndash;May, 2026</span></div>
+    <div class="sea-top">
+      <div class="sub mono"><span>(04) Current drop</span><span class="muted">Available March&ndash;May, 2026</span></div>
+      <h1 class="display ghost" data-rise>Seaside</h1>
+      <span class="mono muted">Collection</span>
+      #{spark('left:44%;top:-10%;--s:34px')}#{spark('right:14%;bottom:8%;--s:22px;--d:-.8s')}
+    </div>
     <div class="frame"><video src="../media/Rrg2qJAJHJRopyiIjcKx4pVZ3Ik.mp4" poster="img/seaside-poster.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-hidden="true"></video></div>
-    <h1 class="display chrome" data-speed="-.06">Seaside</h1>
-    #{spark('left:62%;top:20%;--s:36px')}#{spark('left:28%;top:46%;--s:22px;--d:-.8s')}
-    <div class="card glass refract blobby">
+    <div class="sea-info">
       <p>These coastal and marine animals face overfishing, pollution, and habitat loss. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports marine rehabilitation, protecting breeding grounds and cleaning coastlines for safer seas.</p>
       <a class="btn solid" href="#drop">Purchase now #{ARROW}</a>
     </div>
