@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Collections | NOKO</title>
-<meta name="description" content="Browse NOKO blind box collections: Caves, Desert, Forest and the current Seaside Collection.">
+<meta name="description" content="Browse NOKO blind box collections: the current Seaside Collection, plus Forest, Desert and Caves.">
 <link rel="canonical" href="https://okjess.com/noko/collections">
 <meta property="og:title" content="Collections | NOKO">
-<meta property="og:description" content="Browse NOKO blind box collections: Caves, Desert, Forest and the current Seaside Collection.">
+<meta property="og:description" content="Browse NOKO blind box collections: the current Seaside Collection, plus Forest, Desert and Caves.">
 <meta property="og:url" content="https://okjess.com/noko/collections">
 <meta property="og:image" content="https://okjess.com/noko/img/logo-lockup.png">
 <meta name="theme-color" content="#050505">
@@ -15,11 +15,20 @@
 <script>try { if (sessionStorage.getItem('noko-melt')) document.documentElement.classList.add('melting'); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Azeret+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Azeret+Mono:wght@300;400;500&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="preload" href="fonts/poster-cut-neue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="noko.css">
 </head>
 <body>
+<div class="desk-only" role="dialog" aria-modal="true" aria-labelledby="desk-t">
+  <a class="desk-logo" href="../" aria-label="Okjess home"><svg viewBox="-6 -6 102 102" aria-hidden="true"><g stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none"><line x1="45" y1="4" x2="45" y2="76"/><line x1="9" y1="40" x2="81" y2="40"/><line x1="30" y1="25" x2="60" y2="55"/><line x1="60" y1="25" x2="30" y2="55"/><line x1="30" y1="55" x2="8" y2="82"/></g></svg></a>
+  <div>
+    <p class="desk-k">NOKO &mdash; concept site</p>
+    <h1 id="desk-t">Please view on a desktop browser.</h1>
+    <p class="desk-s">This site is made for bigger screens. Open okjess.com/noko on your computer to see it properly.</p>
+  </div>
+  <div class="desk-links"><a href="../noko-blind-box">See the Noko case study &rarr;</a><a href="../">Back to Okjess &rarr;</a></div>
+</div>
 <header class="nav">
   <a class="home glass" href="index.html" aria-label="Noko home"><img src="img/mark-dog.png" alt=""></a>
   <nav class="links glass" aria-label="Main"><a href="collections.html" aria-current="page">Collections</a><a href="about.html">About</a><a href="index.html#progress">Progress</a></nav>
@@ -31,10 +40,10 @@
   <p class="aside mono">Drops are limited and released as collections, like the current Seaside Collection, while past ones are archived.</p>
 </section>
 <section class="colls">
-  <a class="coll" href="caves.html"><span class="num display ghost">01</span><div class="stage"><img class="a" src="img/box-caves.png" alt="Noko blind box, Caves Collection" data-liquid><img class="b" src="img/box-caves-2.png" alt=""></div><div class="meta"><h2 class="name display">Caves<br><span class="mono muted">Collection</span></h2><span class="tag glass mono">Archived &rarr;</span></div></a>
-  <a class="coll" href="desert.html"><span class="num display ghost">02</span><div class="stage"><img class="a" src="img/box-desert.png" alt="Noko blind box, Desert Collection" data-liquid><img class="b" src="img/box-desert-2.png" alt=""></div><div class="meta"><h2 class="name display">Desert<br><span class="mono muted">Collection</span></h2><span class="tag glass mono">Archived &rarr;</span></div></a>
-  <a class="coll" href="forest.html"><span class="num display ghost">03</span><div class="stage"><img class="a" src="img/box-forest.png" alt="Noko blind box, Forest Collection" data-liquid><img class="b" src="img/box-forest-2.png" alt=""></div><div class="meta"><h2 class="name display">Forest<br><span class="mono muted">Collection</span></h2><span class="tag glass mono">Archived &rarr;</span></div></a>
-  <a class="coll now" href="seaside.html"><span class="num display ghost">04</span><div class="stage"><img class="a" src="img/box-seaside.png" alt="Noko blind box, Seaside Collection" data-liquid><img class="b" src="img/box-seaside-2.png" alt=""></div><div class="meta"><h2 class="name display">Seaside<br><span class="mono muted">Collection</span></h2><span class="tag mono">Current drop &rarr;</span></div></a>
+  <a class="coll now" href="seaside.html"><span class="num display ghost">01</span><div class="stage"><img class="a" src="img/box-seaside.png" alt="Noko blind box, Seaside Collection" data-liquid><img class="b" src="img/box-seaside-2.png" alt=""></div><div class="meta"><h2 class="name display">Seaside<br><span class="mono muted">Collection</span></h2><span class="tag mono">Current drop &rarr;</span></div></a>
+  <a class="coll" href="forest.html"><span class="num display ghost">02</span><div class="stage"><img class="a" src="img/box-forest.png" alt="Noko blind box, Forest Collection" data-liquid><img class="b" src="img/box-forest-2.png" alt=""></div><div class="meta"><h2 class="name display">Forest<br><span class="mono muted">Collection</span></h2><span class="tag glass mono">Archived &rarr;</span></div></a>
+  <a class="coll" href="desert.html"><span class="num display ghost">03</span><div class="stage"><img class="a" src="img/box-desert.png" alt="Noko blind box, Desert Collection" data-liquid><img class="b" src="img/box-desert-2.png" alt=""></div><div class="meta"><h2 class="name display">Desert<br><span class="mono muted">Collection</span></h2><span class="tag glass mono">Archived &rarr;</span></div></a>
+  <a class="coll" href="caves.html"><span class="num display ghost">04</span><div class="stage"><img class="a" src="img/box-caves.png" alt="Noko blind box, Caves Collection" data-liquid><img class="b" src="img/box-caves-2.png" alt=""></div><div class="meta"><h2 class="name display">Caves<br><span class="mono muted">Collection</span></h2><span class="tag glass mono">Archived &rarr;</span></div></a>
 </section>
 <section class="drop" id="drop">
   <div class="glow" aria-hidden="true"></div>

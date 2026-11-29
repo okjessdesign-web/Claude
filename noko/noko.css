@@ -372,3 +372,21 @@ img, video, .frame, .blobpic .in, .thumb { border-radius: 0 !important; }
 /* sharp corners everywhere (the cursor dot is the only round thing) */
 *, *::before, *::after { border-radius: 0 !important; }
 .drop-cursor { border-radius: 50% !important; }
+
+/* phones: NOKO is desktop only, so phones get a note in Okjess branding instead */
+.desk-only { display: none; }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+  html, body { overflow: hidden; height: 100%; }
+  body::after, body::before { display: none !important; }
+  body > *:not(.desk-only) { display: none !important; }
+  .desk-only { display: flex; position: fixed; inset: 0; z-index: 99999; flex-direction: column; justify-content: space-between; gap: 28px;
+    padding: max(18px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom)); background: #dadada; color: #b32217;
+    font-family: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif; overflow-y: auto; }
+  .desk-logo { width: 46px; height: 46px; color: #c13531; }
+  .desk-logo svg { width: 100%; height: 100%; display: block; }
+  .desk-k { font-family: 'Azeret Mono', ui-monospace, monospace; font-weight: 500; font-size: 11px; letter-spacing: .02em; text-transform: uppercase; margin-bottom: 16px; }
+  .desk-only h1 { font-weight: 700; font-size: clamp(40px, 12.4vw, 72px); line-height: .95; letter-spacing: -.05em; margin: 0 0 18px; text-wrap: balance; }
+  .desk-s { font-weight: 500; font-size: 17px; line-height: 1.35; max-width: 30ch; }
+  .desk-links { display: grid; border-top: 1px solid rgba(179, 34, 23, .35); }
+  .desk-links a { padding: 15px 0; border-bottom: 1px solid rgba(179, 34, 23, .35); font-family: 'Azeret Mono', ui-monospace, monospace; font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: .02em; color: #b32217; }
+}

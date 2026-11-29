@@ -4,6 +4,8 @@
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var SVGNS = 'http://www.w3.org/2000/svg';
+  // phones only see the "view on desktop" note, so videos never start there (they load only when played)
+  var phoneMQ = window.matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 500px)');
 
   // Chrome can bend the background behind the glass; Safari and Firefox get the plain frosted glass
   var chromium = !!(navigator.userAgentData && navigator.userAgentData.brands && navigator.userAgentData.brands.some(function (b) { return /Chromium/.test(b.brand); }));
@@ -173,7 +175,7 @@
   // ---- videos play only while you can see them (and a tap starts them if the phone held them back)
   var vids = [].slice.call(document.querySelectorAll('video[data-auto]'));
   var vio = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { var v = e.target; v._on = e.isIntersecting; if (v._on) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); });
+    es.forEach(function (e) { var v = e.target; v._on = e.isIntersecting && !phoneMQ.matches; if (v._on) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); });
   });
   vids.forEach(function (v) { vio.observe(v); });
   ['touchend', 'click'].forEach(function (t) { document.addEventListener(t, function () { vids.forEach(function (v) { if (v._on && v.paused) { var p = v.play(); if (p) p.catch(function () {}); } }); }, { passive: true, capture: true }); });

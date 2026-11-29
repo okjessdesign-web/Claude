@@ -5,10 +5,6 @@ OUT = File.join(SITE, 'noko')
 DOMAIN = 'https://okjess.com/noko/'
 
 ARROW = %(<svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg>)
-# faint animal icons scattered as accents (they replaced the sparkles); a fixed order so every build looks the same
-ICON_POOL = %w[manta puffin scorpion albatross camel seal hammerhead rhino octopus fox]
-$faint = 0
-def spark(style) k = ICON_POOL[($faint += 1) % ICON_POOL.size]; %(<span class="icon faint" style="--src:url('img/icon-#{k}.png');#{style}" aria-hidden="true"></span>) end
 def icon(name, cls = '') %(<span class="icon #{cls}" style="--src:url('img/icon-#{name}.png')" aria-hidden="true"></span>) end
 
 def head(slug, title, desc)
@@ -31,11 +27,20 @@ def head(slug, title, desc)
     <script>try { if (sessionStorage.getItem('noko-melt')) document.documentElement.classList.add('melting'); } catch (e) {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Azeret+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Azeret+Mono:wght@300;400;500&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="preload" href="fonts/poster-cut-neue.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="noko.css">
     </head>
     <body>
+    <div class="desk-only" role="dialog" aria-modal="true" aria-labelledby="desk-t">
+      <a class="desk-logo" href="../" aria-label="Okjess home"><svg viewBox="-6 -6 102 102" aria-hidden="true"><g stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none"><line x1="45" y1="4" x2="45" y2="76"/><line x1="9" y1="40" x2="81" y2="40"/><line x1="30" y1="25" x2="60" y2="55"/><line x1="60" y1="25" x2="30" y2="55"/><line x1="30" y1="55" x2="8" y2="82"/></g></svg></a>
+      <div>
+        <p class="desk-k">NOKO &mdash; concept site</p>
+        <h1 id="desk-t">Please view on a desktop browser.</h1>
+        <p class="desk-s">This site is made for bigger screens. Open okjess.com/noko on your computer to see it properly.</p>
+      </div>
+      <div class="desk-links"><a href="../noko-blind-box">See the Noko case study &rarr;</a><a href="../">Back to Okjess &rarr;</a></div>
+    </div>
   H
 end
 
@@ -92,14 +97,14 @@ ANIMALS = [['Eastern Cougar', 'cougar', 'Forest'], ['Orca', 'orca', 'Seaside'], 
 # ------------------------------------------------------------------ home
 page('index', 'NOKO | Art that gives back', 'NOKO is a blind box series of hand-sculpted, hand-painted figures. 30% of every purchase goes to endangered animals. Now dropping: the Seaside Collection.', 'index', <<~H)
   <section class="hero">
-    <video class="hero-vid" src="img/jellyfish.mp4" poster="img/jellyfish.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-hidden="true"></video>
+    <video class="hero-vid" src="img/jellyfish.mp4" poster="img/jellyfish.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>
     <div class="hero-shade"></div>
     <div class="hero-foot mono"><span>(01) Seaside collection</span><span>Available March&ndash;May, 2026</span></div>
     <p class="hero-intro mono"><b>(noun)</b>A small, curious &ldquo;child of nature.&rdquo; Hand-sculpted blind box figures for endangered animals.</p>
     <img class="hero-mark" src="img/mark-dog.png" alt="" data-speed=".25">
     <h1 class="hero-word display ghost" data-speed="-.12">Noko</h1>
-    
-    #{spark('left:46%;top:18%;--s:34px')}#{spark('left:8%;top:52%;--s:22px;--d:-1.2s')}#{spark('right:30%;top:58%;--s:28px;--d:-.6s')}
+
+
     <div class="hero-card glass refract card blobby">
       <ul><li>Handmade by artists.</li><li>30% of proceeds go to endangered animals.</li><li>Limited collections.</li></ul>
       <a class="btn glass" href="seaside.html">Shop Seaside Collection #{ARROW}</a>
@@ -137,8 +142,8 @@ page('index', 'NOKO | Art that gives back', 'NOKO is a blind box series of hand-
 H
 
 # ------------------------------------------------------------------ collections
-COLLS = [['Caves', 'caves', false], ['Desert', 'desert', false], ['Forest', 'forest', false], ['Seaside', 'seaside', true]]
-page('collections', 'Collections | NOKO', 'Browse NOKO blind box collections: Caves, Desert, Forest and the current Seaside Collection.', 'collections', <<~H)
+COLLS = [['Seaside', 'seaside', true], ['Forest', 'forest', false], ['Desert', 'desert', false], ['Caves', 'caves', false]]
+page('collections', 'Collections | NOKO', 'Browse NOKO blind box collections: the current Seaside Collection, plus Forest, Desert and Caves.', 'collections', <<~H)
   <section class="page-hero">
     <h1 class="thin ghost" data-rise>Browse by<br><span class="indent">collection</span></h1>
     <p class="aside mono">Drops are limited and released as collections, like the current Seaside Collection, while past ones are archived.</p>
@@ -183,24 +188,24 @@ H
 # ------------------------------------------------------------------ collection pages (same layout for all four)
 # copy, dates, animals, icons and videos all come from the Framer site's collection pages
 COLL_PAGES = [
-  ['caves', 'Caves', 'Archive', 'Available December&ndash;February 2026',
-   'These cave animals face habitat disturbance, pollution, and human impact. Each figure is handmade from clay and painted by hand. 30% of your purchase supports cave habitat protection, restoring clean water and safe underground spaces.',
-   [['Cave Wrinkled Ground Frog', 'caves-frog'], ['Beauty Rat Snake', 'caves-snake'], ['Townsend’s Big Eared Bat', 'caves-bat'], ['Brazilian Cave Scorpion', 'caves-scorpion'], ['Devils Hole Pupfish', 'caves-pupfish'], ['Jollyville Plateau Salamander', 'caves-salamander']]],
-  ['desert', 'Desert', 'Archive', 'Available August&ndash;November, 2025',
-   'These desert animals face poaching, habitat loss, and climate challenges. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports desert restoration, replenishing scarce water sources and protecting fragile arid habitats.',
-   [['Addax', 'desert-addax'], ['Bactrian Camel', 'desert-camel'], ['North African Ostrich', 'desert-ostrich'], ['Mojave Desert Tortoise', 'desert-tortoise'], ['Riverine Rabbit', 'desert-rabbit'], ['Black Rhino', 'desert-rhino']]],
-  ['forest', 'Forest', 'Archive', 'Available May&ndash;July, 2025',
-   'These forest animals face deforestation, fires, and illegal hunting. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports forest rehab centers, protecting habitats and helping these species thrive.',
-   [['Red Deer', 'forest-deer'], ['Sumatran Striped Rabbit', 'forest-rabbit'], ['Kakapo', 'forest-kakapo'], ['Gobi Bear', 'forest-bear'], ['Amur Leopard', 'forest-leopard'], ['Black Squirrel Monkey', 'forest-monkey']]],
   ['seaside', 'Seaside', 'Current drop', 'Available March&ndash;May, 2026',
    'These coastal and marine animals face overfishing, pollution, and habitat loss. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports marine rehabilitation, protecting breeding grounds and cleaning coastlines for safer seas.',
    [['Atlantic Puffin', 'puffin'], ['Hammerhead Shark', 'hammerhead'], ['Roughy Umbrella Octopus', 'octopus'], ['Waved Albatross', 'albatross'], ['Monk Seal', 'seal'], ['Manta Ray', 'manta']]],
+  ['forest', 'Forest', 'Archive', 'Available May&ndash;July, 2025',
+   'These forest animals face deforestation, fires, and illegal hunting. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports forest rehab centers, protecting habitats and helping these species thrive.',
+   [['Red Deer', 'forest-deer'], ['Sumatran Striped Rabbit', 'forest-rabbit'], ['Kakapo', 'forest-kakapo'], ['Gobi Bear', 'forest-bear'], ['Amur Leopard', 'forest-leopard'], ['Black Squirrel Monkey', 'forest-monkey']]],
+  ['desert', 'Desert', 'Archive', 'Available August&ndash;November, 2025',
+   'These desert animals face poaching, habitat loss, and climate challenges. Each figure is unique, handmade from clay, and hand-painted. 30% of your purchase supports desert restoration, replenishing scarce water sources and protecting fragile arid habitats.',
+   [['Addax', 'desert-addax'], ['Bactrian Camel', 'desert-camel'], ['North African Ostrich', 'desert-ostrich'], ['Mojave Desert Tortoise', 'desert-tortoise'], ['Riverine Rabbit', 'desert-rabbit'], ['Black Rhino', 'desert-rhino']]],
+  ['caves', 'Caves', 'Archive', 'Available December&ndash;February 2026',
+   'These cave animals face habitat disturbance, pollution, and human impact. Each figure is handmade from clay and painted by hand. 30% of your purchase supports cave habitat protection, restoring clean water and safe underground spaces.',
+   [['Cave Wrinkled Ground Frog', 'caves-frog'], ['Beauty Rat Snake', 'caves-snake'], ['Townsend’s Big Eared Bat', 'caves-bat'], ['Brazilian Cave Scorpion', 'caves-scorpion'], ['Devils Hole Pupfish', 'caves-pupfish'], ['Jollyville Plateau Salamander', 'caves-salamander']]],
 ]
 VIDEO = { 'seaside' => '../media/Rrg2qJAJHJRopyiIjcKx4pVZ3Ik.mp4', 'caves' => 'img/caves.mp4', 'desert' => 'img/desert.mp4', 'forest' => 'img/forest.mp4' }
 COLL_PAGES.each_with_index do |(k, name, status, when_, desc, animals), i|
   now = k == 'seaside'
   nk, nname = COLL_PAGES[(i + 1) % COLL_PAGES.size].values_at(0, 1)
-  media = %(<video src="#{VIDEO[k]}" poster="img/#{k}-poster.jpg" muted loop playsinline autoplay preload="auto" data-auto aria-hidden="true"></video>)
+  media = %(<video src="#{VIDEO[k]}" poster="img/#{k}-poster.jpg" muted loop playsinline preload="none" data-auto aria-hidden="true"></video>)
   btn = now ? %(<a class="btn solid" href="#drop">Purchase now #{ARROW}</a>) : %(<a class="btn solid" href="seaside.html">Shop the current drop #{ARROW}</a>)
   boxes = %w[seaside-a seaside-b seaside-c seaside-d]   # the same four box shots appear on every collection page on the Framer site
   tiles = animals.map { |n, src| %(    <div class="tile">#{icon(src)}<p class="mono">#{n}</p></div>) }.join("\n")
@@ -210,7 +215,7 @@ COLL_PAGES.each_with_index do |(k, name, status, when_, desc, animals), i|
         <div class="sub mono"><span>(#{format('%02d', i + 1)}) #{status}</span><span class="muted">#{when_}</span></div>
         <h1 class="display ghost" data-rise>#{name}</h1>
         <span class="mono muted">Collection</span>
-        #{spark('left:40%;top:-14%;--s:64px')}#{spark('right:12%;bottom:-6%;--s:48px')}
+
       </div>
       <div class="frame">#{media}</div>
       <div class="sea-info">
