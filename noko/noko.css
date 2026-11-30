@@ -406,3 +406,4 @@ p, h2, h3 { text-wrap: pretty; }
 .nav .home { width: 80px; height: 52px; }
 .nav .home img { width: 54px; }
 .nav .home img { width: 50px; height: auto; }
+.blobpic img[src*="shark"] { object-fit: cover !important; object-position: 10% 45%; }

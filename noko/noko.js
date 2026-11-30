@@ -161,7 +161,7 @@
     [].forEach.call(list.querySelectorAll('li'), function (li) {
       li.addEventListener('pointerenter', function (e) {
         if (!live) { qx = px = e.clientX; qy = py = e.clientY; }
-        live = true; img.src = li.dataset.img; img.style.objectPosition = li.dataset.pos || ''; pic.classList.add('on');
+        live = true; img.src = li.dataset.img; img.style.objectPosition = li.dataset.pos || (/shark/.test(li.dataset.img) ? '10% 45%' : ''); img.style.objectFit = 'cover'; pic.querySelector('.in').style.background = ''; pic.classList.add('on');
       });
     });
     list.addEventListener('pointerleave', function () { live = false; pic.classList.remove('on'); });
