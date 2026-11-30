@@ -3,6 +3,8 @@
 SITE = ARGV[0] or abort 'site folder?'
 OUT = File.join(SITE, 'noko')
 DOMAIN = 'https://okjess.com/noko/'
+require 'digest'
+V = Digest::MD5.hexdigest(%w[noko.css noko.js].map { |f| File.read(File.join(OUT, f)) }.join)[0, 8]   # cache-buster: changes whenever the css/js changes
 
 ARROW = %(<svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg>)
 def icon(name, cls = '') %(<img class="icon #{cls}" src="img/icon-#{name}.png" alt="">) end   # plain images (masks don't show when opened from files)
@@ -29,7 +31,7 @@ def head(slug, title, desc)
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Azeret+Mono:wght@300;400;500&family=Schibsted+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="preload" href="fonts/poster-cut-neue.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="noko.css">
+    <link rel="stylesheet" href="noko.css?v=#{V}">
     </head>
     <body>
     <div class="desk-only" role="dialog" aria-modal="true" aria-labelledby="desk-t">
@@ -79,7 +81,7 @@ FOOT = <<~H
     </div>
     <p class="big display ghost" aria-hidden="true">Noko</p>
   </footer>
-  <script src="noko.js" defer></script>
+  <script src="noko.js?v=#{V}" defer></script>
   </body>
   </html>
 H
