@@ -360,7 +360,7 @@
   @media (max-width: 760px) { .lb img { max-width: calc(100vw - 32px); max-height: calc(100vh - 160px); } .lb .pv, .lb .nx { top: auto; bottom: 8px; transform: none; } }
 
   /* ===== Recess ===== */
-  main { --in: max(var(--pad), 1.95vw); }   /* title, switch and pictures all start in line with the logo */
+  main { --in: max(var(--pad), 1.95vw); --half: clamp(45px, 6.5vw, 125px); }   /* title, switch and pictures all start in line with the logo */
   /* title on the left, categories on the right, on one line */
   .hero.pt { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 20px; padding: 122px var(--in) 0; }
   .hero.pt .wmbox { width: auto; flex: none; padding-right: .08em; }   /* room for the last letter, which the tight spacing would cut off */
@@ -373,11 +373,11 @@
   .rc-switch button:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }   /* keyboard only: an underline instead of a box */
   .rc-t:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 
-  .rc-desc { margin: clamp(90px, 13vw, 250px) var(--in) 0; transition: opacity .35s ease; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--fg); }   /* same type as the homepage intro */
+  .rc-desc { margin: var(--half) var(--in) 0; transition: opacity .35s ease; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--fg); }   /* same type as the homepage intro */
   .rc-desc.out { opacity: 0; }
   .rc-desc p[hidden] { display: none; }
   .rc-desc span { display: block; }
-  .rc-set { padding: 0 var(--in); margin: 5vw 0 9vw; transition: opacity .35s ease; }
+  .rc-set { padding: 5vw var(--in) 0; margin: 0 0 9vw; transition: opacity .35s ease; }
   .rc-set[hidden] { display: none; }
   .rc-set.out { opacity: 0; }
   .rc-soon { min-height: 38vh; font-family: var(--mono); font-size: 12px; line-height: 1.6; text-transform: uppercase; color: var(--ink); }
@@ -439,7 +439,7 @@
     .hero.pt { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 104px; }
     .rc-switch { gap: 12px 20px; }
     .rc-switch button { font-size: 12px; }
-    .rc-set { margin: 34px 0 72px; }
+    .rc-set { padding-top: 34px; margin-bottom: 72px; }
     .rc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 38px; --cell: 1; }
   }
 </style>
