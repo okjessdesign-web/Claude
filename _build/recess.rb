@@ -15,7 +15,7 @@ PICS = (%w[seekers/img/forest-poster.jpg corbeau/img/photo-cheers.jpg noko/img/a
 DESC = {
   'pics'          => ['Photos from trips, walks and', 'ordinary days. Taken for fun,', 'kept for good.'],
   'illustrations' => ['Personal drawings, from quick', 'sketches to finished pieces,', 'on paper and on screen.'],
-  'designs'       => ['Posters, type and ideas that', 'never needed a brief. Made', 'to see what happens.']
+  'designs'       => ['Posters, type and layouts', 'designed in my own time,', 'outside of client work.']
 }
 
 RECESS_CSS = <<CSS
