@@ -4,6 +4,7 @@
 # To add a photo: put the file in images/recess/ and add a line to PICS, in the order you want them seen:
 #   ['file.jpg', 'City, Country']                shape comes from the photo; an optional 3rd value ('4/5', '1/1', '3/2') crops it
 # The page lays them out by itself with LAYOUT, repeated for as many photos as there are.
+# Each one is a stack of sheets, set in SHEETS further down.
 # The city is spread across the polaroid (above the photo on odd numbers, below it on even ones); the country goes in the small print.
 PH = 'placeholder.jpg'
 PICS = %w[4/5 3/2 1/1 3/2 4/5 1/1 4/5 3/2 16/9 4/5].map { |shape| [PH, 'City, Country', shape] }
@@ -36,18 +37,25 @@ RECESS_CSS = <<CSS
   .rc-row + .rc-row { margin-top: clamp(48px, 5.6vw, 110px); }
   .rc-cell { position: relative; grid-column: span var(--c, 1); }
 
-  /* the polaroid: a sheet of tracing paper with a thin border, the place spread across it and small print underneath */
-  .rc-p { position: relative; display: block; width: 100%; container-type: inline-size; padding: clamp(5px, .42vw, 8px); border: 0; border-radius: 0; text-align: left; color: var(--ink); cursor: zoom-in; -webkit-tap-highlight-color: transparent;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .98 1.2 0 0 0 -.42'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .16 -.03'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23a)'/%3E%3Crect width='320' height='320' filter='url(%23b)'/%3E%3C/svg%3E"),
-      linear-gradient(160deg, rgba(251, 249, 241, .56), rgba(244, 241, 231, .4));
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 1px 2px rgba(60, 50, 30, .1), 0 16px 26px -20px rgba(60, 50, 30, .4); }
-  .rc-ph { display: block; overflow: hidden; background: #cbc7ba; }
-  .rc-ph img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; }
-  .rc-w { display: flex; justify-content: space-between; padding: .32em 0 .34em; font-family: var(--display); font-weight: 400; font-size: clamp(15px, 5.6cqw, 46px); line-height: 1; text-transform: uppercase; }
+  /* each photo is a small stack that doesn't quite line up: a back sheet, the photo sheet, and a see-through sheet over the lower part
+     with the type printed on it (a faint ghost of the same type shows from the sheet below). SHEETS sets how far each one is off */
+  .rc-p { --b: clamp(5px, .42vw, 8px); position: relative; display: block; width: 100%; container-type: inline-size; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; color: var(--ink); cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .rc-p::before, .rc-s1 { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .98 1.2 0 0 0 -.42'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .16 -.03'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23a)'/%3E%3Crect width='320' height='320' filter='url(%23b)'/%3E%3C/svg%3E"), var(--sheet); }
+  .rc-p::before { --sheet: rgba(240, 238, 230, .75); content: ""; position: absolute; inset: 0; transform: translate(var(--bx), var(--by)) rotate(var(--br)); box-shadow: 0 0 0 1px rgba(70, 62, 45, .1), 0 14px 24px -18px rgba(60, 50, 30, .45); }
+  .rc-s { display: block; padding: var(--b); }
+  .rc-s1 { --sheet: rgba(244, 242, 234, .82); position: relative; box-shadow: 0 0 0 1px rgba(70, 62, 45, .1); }
+  .rc-s2 { position: absolute; inset: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--dr)); }
+  .rc-s2::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .98 1.2 0 0 0 -.42'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .16 -.03'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23b)'/%3E%3C/svg%3E"), rgba(236, 234, 226, .56); content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; top: calc(var(--vt) * 100cqw / var(--r)); -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .45), 0 0 5px rgba(60, 50, 30, .16); }
+  .rc-ph { display: block; overflow: hidden; background: #cbc7ba; aspect-ratio: var(--r); }
+  .rc-s2 .rc-ph { background: none; }
+  .rc-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .rc-w { display: flex; justify-content: space-between; padding: .3em 0 .32em; font-family: var(--display); font-weight: 400; font-size: clamp(16px, 7cqw, 58px); line-height: 1; text-transform: uppercase; }
   .rc-w i { font-style: normal; }
-  .rc-l { display: flex; justify-content: space-between; gap: 5px; padding: 5px 0 clamp(12px, 4cqw, 26px); font-family: var(--display); font-weight: 400; font-size: clamp(10px, 1.75cqw, 13px); line-height: 1.35; }
-  .rc-w + .rc-l { padding-top: 0; }
+  .rc-l { display: flex; justify-content: space-between; gap: 5px; padding: clamp(18px, 12cqw, 84px) 0 3px; font-family: var(--display); font-weight: 400; font-size: clamp(10px, 1.9cqw, 13px); line-height: 1.3; }
   .rc-l span:last-child { text-align: right; white-space: nowrap; }
+  .rc-s1 .rc-w, .rc-s1 .rc-l { opacity: .3; }                   /* the ghost print */
+  .rc-top .rc-s1 .rc-w { opacity: 1; }                          /* name above the photo: printed on the photo sheet itself */
+  .rc-top .rc-s2 .rc-w { visibility: hidden; }
 
   /* photos develop once, the first time you reach them */
   .rc-dev .rc-set .rc-ph img { opacity: 0; filter: sepia(.7) brightness(1.5) contrast(.6); }
@@ -56,7 +64,9 @@ RECESS_CSS = <<CSS
 
   /* opened: the same polaroid, big */
   .lb { touch-action: none; }
-  .lb .rc-p { width: min(calc(100vw - 160px), calc((100vh - 190px) * var(--r)), 1500px); padding: 10px; cursor: zoom-out; }
+  .lb .rc-p { --b: 10px; --vt: 1.02; width: min(calc(100vw - 160px), calc((100vh - 250px) * var(--r)), 1500px); cursor: zoom-out; }   /* the see-through sheet drops below the photo, so the photo is clear */
+  .lb .rc-top .rc-s2::before { top: calc(var(--vt) * 100cqw / var(--r) + clamp(26px, 11.4cqw, 94px)); }   /* plus the height of the name above the photo */
+  .lb .rc-l { padding-top: 26px; }
   .lb .rc-ph img { max-width: none; max-height: none; transform: none; }
 
   @media (max-width: 760px) {
@@ -67,7 +77,7 @@ RECESS_CSS = <<CSS
     .rc-row { display: contents; }
     .rc-gap { display: none; }
     .rc-soon { grid-column: 1 / -1; }
-    .lb .rc-p { width: min(calc(100vw - 32px), calc((100vh - 240px) * var(--r))); padding: 7px; }
+    .lb .rc-p { width: min(calc(100vw - 32px), calc((100vh - 280px) * var(--r))); --b: 7px; }
   }
 CSS
 
@@ -110,7 +120,7 @@ RECESS_JS = <<'JS'
 
   // click a polaroid to see it big
   var lb = document.getElementById('lb'), big = lb.querySelector('.rc-p'), at = 0;
-  function show(i) { at = (i + cards.length) % cards.length; big.innerHTML = cards[at].innerHTML; big.style.setProperty('--r', cards[at].style.getPropertyValue('--r')); }
+  function show(i) { at = (i + cards.length) % cards.length; big.innerHTML = cards[at].innerHTML; big.setAttribute('style', cards[at].getAttribute('style').replace(/--vt:[^;]*;?/, '')); big.className = 'rc-p' + (cards[at].classList.contains('rc-top') ? ' rc-top' : ''); }
   function open(i) { show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lb.querySelector('.x').focus({ preventScroll: true }); }
   function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); cards[at].focus({ preventScroll: true }); }
   cards.forEach(function (c, i) { c.addEventListener('click', function () { open(i); }); });
@@ -126,6 +136,14 @@ RECESS_JS = <<'JS'
 </script>
 JS
 
+# How far off each stack is, used in turn. vt: where the see-through sheet starts (0 = top of the photo, 1 = bottom); dx dy dr: how far it's moved and tilted; bx by br: the same for the back sheet
+SHEETS = [
+  { vt: 0.62, dx: '7px',  dy: '9px',  dr: '.45deg',  bx: '-5px', by: '5px',  br: '-.7deg' },
+  { vt: 0.44, dx: '-8px', dy: '7px',  dr: '-.35deg', bx: '6px',  by: '-4px', br: '.6deg' },
+  { vt: 0.76, dx: '9px',  dy: '12px', dr: '-.5deg',  bx: '-4px', by: '-5px', br: '.5deg' },
+  { vt: 0.55, dx: '-6px', dy: '11px', dr: '.4deg',   bx: '7px',  by: '6px',  br: '-.4deg' },
+  { vt: 0.30, dx: '8px',  dy: '8px',  dr: '.3deg',   bx: '-7px', by: '3px',  br: '-.8deg' }
+]
 shape = lambda do |(file, _, crop)|
   next crop.split('/').map(&:to_f).reduce(:/) if crop
   pw, ph = `sips -g pixelWidth -g pixelHeight "#{File.join(SITE, 'images/recess', file)}"`.scan(/pixel(?:Width|Height): (\d+)/).flatten.map(&:to_f)
@@ -153,7 +171,10 @@ pic_rows = pic_rows.map do |row|
     word = %(<span class="rc-w" aria-hidden="true">#{city.chars.map { |ch| "<i>#{ch == ' ' ? '&nbsp;' : esc(ch)}</i>" }.join}</span>)
     photo = %(<span class="rc-ph"><img src="images/recess/#{file}?v=#{File.mtime(path).to_i.to_s(36)}" alt="Photo #{num}, #{esc(place)}" loading="lazy"></span>)
     small = %(<span class="rc-l"><span>[#{num}]<br>#{esc(country.to_s)}</span><span>Jessica Baker<br>okjess.com</span></span>)
-    %(        <div class="rc-cell" style="--c:#{span}"><button class="rc-p" type="button" style="--r:#{r.round(4)}" aria-haspopup="dialog">#{n.odd? ? word + photo : photo + word}#{small}</button></div>)
+    order = ->(pic) { n.odd? ? word + pic + small : pic + word + small }
+    sheets = %(<span class="rc-s rc-s1">#{order.(photo)}</span><span class="rc-s rc-s2" aria-hidden="true">#{order.('<span class="rc-ph"></span>')}</span>)
+    off = SHEETS[(n - 1) % SHEETS.size].map { |k, v| "--#{k}:#{v}" }.join(';')
+    %(        <div class="rc-cell" style="--c:#{span}"><button class="rc-p#{' rc-top' if n.odd?}" type="button" style="--r:#{r.round(4)};#{off}" aria-haspopup="dialog">#{sheets}</button></div>)
   end
   "      <div class=\"rc-row\">\n#{cells.join("\n")}\n      </div>"
 end.join("\n")
