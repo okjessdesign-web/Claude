@@ -34,10 +34,11 @@ RECESS_CSS = <<CSS
   .rc-switch button:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }   /* keyboard only: an underline instead of a box */
   .rc-t:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 
-  .rc-desc { min-height: clamp(210px, 25vw, 480px); margin: 20px var(--in) 0; transition: opacity .35s ease; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--fg); }   /* same type as the homepage intro; the height keeps the gap above the photos */
+  .rc-desc { display: flex; align-items: flex-end; min-height: clamp(210px, 25vw, 480px); margin: 20px var(--in) 0; transition: opacity .35s ease; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--fg); }   /* same type as the homepage intro; the height keeps the gap above the photos */
   .rc-desc.out { opacity: 0; }
+  .rc-desc p[hidden] { display: none; }
   .rc-desc span { display: block; }
-  .rc-set { padding: 0 var(--in); margin: 2.6vw 0 9vw; transition: opacity .35s ease; }
+  .rc-set { padding: 0 var(--in); margin: 4vw 0 9vw; transition: opacity .35s ease; }
   .rc-set[hidden] { display: none; }
   .rc-set.out { opacity: 0; }
   .rc-soon { min-height: 38vh; font-family: var(--mono); font-size: 12px; line-height: 1.6; text-transform: uppercase; color: var(--ink); }
@@ -52,15 +53,15 @@ RECESS_CSS = <<CSS
   .rc-dev .rc-t.in img { opacity: 1; filter: none; transition: opacity 1.1s ease, filter 2.2s ease .15s; }
   @media (prefers-reduced-motion: reduce) { .rc-dev .rc-t img { opacity: 1; filter: none; } .rc-dev .rc-t.in img, .rc-set { transition: none; } }
 
-  /* opened: an archive card with the photo as a polaroid. The page behind goes soft and shows faintly through the card */
+  /* opened: an archive card with the photo laid on it. The page behind goes soft and shows faintly through the card */
   .lb { touch-action: none; background: rgba(218, 218, 218, .92); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
-  .rc-card { --photo: min(calc(100vh - 220px), calc((100vw - 620px) / var(--r)), calc(1000px / var(--r)));   /* photo height */
+  .rc-card { --photo: min(calc(100vh - 176px), calc((100vw - 596px) / var(--r)), calc(1000px / var(--r)));   /* photo height */
     --line: 1px solid rgba(20, 18, 14, .78); position: relative; display: grid; grid-template-columns: 330px auto; gap: 22px; padding: 24px; color: #14120e; cursor: zoom-out;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .2 -.03'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23b)'/%3E%3C/svg%3E"), rgba(243, 240, 232, .8);
     box-shadow: 0 0 0 1px rgba(70, 62, 45, .14), 0 22px 40px -26px rgba(50, 42, 25, .5); }
   .rc-info { display: flex; flex-direction: column; min-width: 0; }
   .rc-head { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--display); }
-  .rc-head b { font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.06em; }
+  .rc-head b { font-size: 20px; font-weight: 700; line-height: 1; letter-spacing: -0.05em; }
   .rc-lab { font-family: var(--display); font-size: 9.5px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; }
   .rc-hand { font-family: "Reenie Beanie", cursive; font-size: 31px; line-height: .8; color: #2a1512; }
   .rc-table { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; border: var(--line); border-bottom: 0; }
@@ -69,31 +70,30 @@ RECESS_CSS = <<CSS
   .rc-table .rc-hand { position: relative; top: -3px; transform: rotate(var(--t, -1deg)); transform-origin: left bottom; }
   .rc-table > .note { min-height: 92px; align-items: flex-start; flex-wrap: wrap; align-content: flex-start; gap: 9px 12px; }
   .rc-table > .note .rc-hand { top: 0; width: 100%; line-height: .86; }
-  .rc-stamp { align-self: flex-end; width: 124px; height: 124px; margin: auto -4px -6px 0; transform: rotate(var(--s)); mix-blend-mode: multiply; opacity: .86; pointer-events: none; }
+  .rc-stamp { align-self: flex-end; width: 58px; height: 58px; margin: auto 4px 4px 0; transform: rotate(var(--s)); mix-blend-mode: multiply; opacity: .9; pointer-events: none; }
   .rc-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .rc-box { position: relative; display: grid; place-items: center; padding: 20px 26px 26px; border: var(--line); }
+  .rc-box { position: relative; display: grid; place-items: center; padding: 22px 22px 30px; border: var(--line); }
   .rc-box > .rc-lab { position: absolute; left: 6px; bottom: 6px; }
-  .rc-pol { padding: 12px 12px 44px; background: #fbfaf5; transform: rotate(var(--t)); box-shadow: 0 0 0 1px rgba(70, 62, 45, .1), 0 1px 3px rgba(50, 42, 25, .28), 0 10px 18px -12px rgba(50, 42, 25, .5); }
+  .rc-pol { transform: rotate(var(--t)); }
   .lb .rc-pol img { height: var(--photo); width: calc(var(--photo) * var(--r)); max-width: none; max-height: none; transform: none; background: #cbc7ba; }
 
   @media (max-width: 900px) and (orientation: portrait) {            /* tall screens: the card stacks, details on top */
-    .rc-card { --photo: min(calc(100vh - 392px), calc((100vw - 100px) / var(--r)), calc(560px / var(--r))); grid-template-columns: minmax(0, 1fr); gap: 10px; width: calc(100vw - 32px); max-width: 660px; padding: 14px; }
-    .rc-head b { font-size: 28px; }
+    .rc-card { --photo: min(calc(100vh - 352px), calc((100vw - 84px) / var(--r)), calc(560px / var(--r))); grid-template-columns: minmax(0, 1fr); gap: 10px; width: calc(100vw - 32px); max-width: 660px; padding: 14px; }
+    .rc-head b { font-size: 18px; }
     .rc-table { margin-top: 10px; }
     .rc-table > div { min-height: 31px; padding: 4px 5px 4px; }
     .rc-table > .note { min-height: 0; flex-wrap: nowrap; align-items: flex-end; }
     .rc-table > .note .rc-hand { top: -3px; }
     .rc-hand { font-size: 26px; }
     .rc-box { padding: 12px 10px 20px; }
-    .rc-pol { padding: 8px 8px 26px; }
-    .rc-stamp { position: absolute; z-index: 1; right: 8px; bottom: 6px; width: 84px; height: 84px; margin: 0; }
+    .rc-stamp { position: absolute; z-index: 1; right: 22px; top: 48px; width: 42px; height: 42px; margin: 0; }
   }
   @media (max-height: 520px) and (orientation: landscape) {         /* phones held sideways: a shorter card */
-    .rc-card { --photo: min(calc(100vh - 118px), calc((100vw - 480px) / var(--r))); grid-template-columns: 250px auto; gap: 12px; padding: 12px; }
-    .rc-head b { font-size: 24px; } .rc-table { margin-top: 8px; } .rc-hand { font-size: 24px; }
+    .rc-card { --photo: min(calc(100vh - 92px), calc((100vw - 468px) / var(--r))); grid-template-columns: 250px auto; gap: 12px; padding: 12px; }
+    .rc-head b { font-size: 16px; } .rc-table { margin-top: 8px; } .rc-hand { font-size: 24px; }
     .rc-table > div { min-height: 30px; padding: 4px 5px; } .rc-table > .note { min-height: 56px; }
-    .rc-stamp { width: 60px; height: 60px; }
-    .rc-box { padding: 10px 14px 18px; } .rc-pol { padding: 7px 7px 22px; }
+    .rc-stamp { width: 42px; height: 42px; }
+    .rc-box { padding: 10px 14px 18px; }
   }
   @media (max-width: 1024px) { .rc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
@@ -161,8 +161,8 @@ RECESS_JS = <<'JS'
 </script>
 JS
 
-# How crooked each card's polaroid (t) and stamp (s) are, used in turn
-TILTS = [['-1.1deg', '9deg'], ['.8deg', '-14deg'], ['-.5deg', '22deg'], ['1.3deg', '-6deg'], ['-1.6deg', '15deg']]
+# How crooked each card's photo (t) and stamp (s) are, used in turn
+TILTS = [['-.6deg', '9deg'], ['.5deg', '-14deg'], ['-.3deg', '12deg'], ['.7deg', '-6deg'], ['-.8deg', '15deg']]
 shapes = Hash.new do |h, path|
   pw, ph = `sips -g pixelWidth -g pixelHeight "#{path}"`.scan(/pixel(?:Width|Height): (\d+)/).flatten.map(&:to_f)
   h[path] = pw / ph
@@ -179,7 +179,7 @@ tiles = PICS.each_with_index.map do |(file, place, year, note), i|
   line = ->(label, text, cls = nil) { %(<div#{%( class="#{cls}") if cls}><span class="rc-lab">#{label}</span><span class="rc-hand">#{esc(text.to_s)}</span></div>) }
   card = %(<div class="rc-info"><div class="rc-head"><b>Recess</b><span class="rc-lab">Pics</span></div>) +
          %(<div class="rc-table">#{line.('Taken by', file.include?('/') ? 'Stand-in photo' : 'Jessica Baker')}#{line.('City', city)}#{line.('Country', country)}#{line.('Year', year, 'half')}#{line.('Photo N°', num, 'half')}#{line.('Notes', note, 'note')}</div>) +
-         %(<span class="rc-stamp" aria-hidden="true"><svg viewBox="-4 -4 98 98"><use href="#rc-mark"/></svg></span></div>) +
+         %(<span class="rc-stamp" aria-hidden="true"><svg viewBox="0 0 90 90"><use href="#rc-mark"/></svg></span></div>) +
          %(<div class="rc-box"><div class="rc-pol"><img src="#{url}" alt="Photo #{num}, #{esc(place)}"></div><span class="rc-lab">Reference image</span></div>)
   %(        <button class="rc-t" type="button" style="--r:#{r.round(4)};--t:#{tilt};--s:#{turn}" aria-haspopup="dialog"><img src="#{url}" alt="Photo #{num}, #{esc(place)}" loading="lazy"><template>#{card}</template></button>)
 end.join("\n")
@@ -217,9 +217,9 @@ recess = <<~HTML
     <section class="rc-set out" id="rc-designs" role="tabpanel" aria-label="Designs" hidden><p class="rc-soon">Coming soon.</p></section>
   </main>
 
-  <!-- the stamp on the cards: the logo in rough, patchy ink -->
+  <!-- the stamp on the cards: the logo, in slightly uneven ink -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-    <filter id="rc-inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" result="e"/><feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 5.7"/><feComposite in="e" operator="in"/></filter>
+    <filter id="rc-inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.6"/><feComposite in="SourceGraphic" operator="in"/></filter>
     <g id="rc-mark" filter="url(#rc-inkf)" stroke="#b32217" stroke-width="9" stroke-linecap="round" fill="none"><path d="M45 4V76M9 40H81M30 25L60 55M60 25L30 55M30 55L8 82"/></g>
   </defs></svg>
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" aria-hidden="true">
