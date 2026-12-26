@@ -31,7 +31,7 @@ RECESS_CSS = <<CSS
   .rc-switch button::after { content: ""; position: absolute; inset: -14px -10px; }   /* a bigger area to click */
   .rc-switch button:hover { opacity: .75; }
   .rc-switch button[aria-selected="true"] { color: var(--fg); opacity: 1; }
-  .rc-switch button:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }   /* keyboard only: an underline instead of a box */
+  .rc-switch button:focus-visible, .lb .x:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }   /* keyboard only: an underline instead of a box */
   .rc-t:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 
   .rc-desc { margin: var(--half) var(--in) 0; transition: opacity .35s ease; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--fg); }   /* same type as the homepage intro */
@@ -61,7 +61,7 @@ RECESS_CSS = <<CSS
     box-shadow: 0 0 0 1px rgba(70, 62, 45, .14), 0 22px 40px -26px rgba(50, 42, 25, .5); }
   .rc-info { display: flex; flex-direction: column; min-width: 0; }
   .rc-head { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--display); }
-  .rc-head b { font-size: 20px; font-weight: 700; line-height: 1; letter-spacing: -0.05em; }
+  .rc-head b { font-size: 20px; font-weight: 700; line-height: 1; letter-spacing: -0.075em; padding: 2px 4px 2px 0; filter: url(#rc-bleed); }   /* stamped: the ink bleeds a little into the paper */
   .rc-lab { font-family: var(--display); font-size: 9.5px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; }
   .rc-hand { font-family: "Reenie Beanie", cursive; font-size: 31px; line-height: .8; color: #2a1512; }
   .rc-table { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; border: var(--line); border-bottom: 0; }
@@ -220,6 +220,17 @@ recess = <<~HTML
   <!-- the stamp on the cards: the logo, in slightly uneven ink -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <filter id="rc-inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.6"/><feComposite in="SourceGraphic" operator="in"/></filter>
+    <filter id="rc-bleed" x="-8%" y="-25%" width="116%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale=".7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation=".32" result="b"/>
+      <feComponentTransfer in="b" result="core"><feFuncA type="linear" slope="2.4" intercept="-.6"/></feComponentTransfer>
+      <feGaussianBlur in="d" stdDeviation=".9" result="h"/>
+      <feComponentTransfer in="h" result="halo"><feFuncA type="linear" slope=".3"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 1.35" result="u"/>
+      <feComposite in="core" in2="u" operator="in" result="ink"/>
+      <feMerge><feMergeNode in="halo"/><feMergeNode in="ink"/></feMerge>
+    </filter>
     <g id="rc-mark" filter="url(#rc-inkf)" stroke="#b32217" stroke-width="9" stroke-linecap="round" fill="none"><path d="M45 4V76M9 40H81M30 25L60 55M60 25L30 55M30 55L8 82"/></g>
   </defs></svg>
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" aria-hidden="true">
