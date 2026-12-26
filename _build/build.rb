@@ -557,8 +557,8 @@ ROWS = [
   %w[powerade-tent cutwater-wristbands],
   ['welchs-mixed-fruit', 'whynot-pilot-cards', 0.3, 'cutwater-patches'],
   %w[liquid-iv-booth-render liquid-iv-kiosk],
-  ['good-company-halloween', 0.3, 'powerade-sign', 'libro'],
-  [0.55, 'saturn-character-sheet'],
+  ['good-company-halloween', 0.6, 'libro'],
+  ['saturn-character-sheet', 0.5, 'powerade-sign'],
   %w[tresemme ready-force],
 ]
 abort 'Agency gallery: ROWS and AGENCY list different pictures' unless ROWS.flatten.grep(String).sort == AGENCY.keys.sort
