@@ -61,7 +61,7 @@ RECESS_CSS = <<CSS
     box-shadow: 0 0 0 1px rgba(70, 62, 45, .14), 0 22px 40px -26px rgba(50, 42, 25, .5); }
   .rc-info { display: flex; flex-direction: column; min-width: 0; }
   .rc-head { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--display); }
-  .rc-head b { font-size: 20px; font-weight: 700; line-height: 1; letter-spacing: -0.075em; padding: 2px 4px 2px 0; filter: url(#rc-bleed); }   /* stamped: the ink bleeds a little into the paper */
+  .rc-head b { font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: -0.095em; padding: 2px 5px 2px 0; transform: rotate(-3.5deg); transform-origin: left bottom; filter: url(#rc-bleed); }   /* stamped: the ink bleeds a little into the paper */
   .rc-lab { font-family: var(--display); font-size: 9.5px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; }
   .rc-hand { font-family: "Reenie Beanie", cursive; font-size: 31px; line-height: .8; color: #2a1512; }
   .rc-table { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; border: var(--line); border-bottom: 0; }
@@ -79,7 +79,7 @@ RECESS_CSS = <<CSS
 
   @media (max-width: 900px) and (orientation: portrait) {            /* tall screens: the card stacks, details on top */
     .rc-card { --photo: min(calc(100vh - 352px), calc((100vw - 84px) / var(--r)), calc(560px / var(--r))); grid-template-columns: minmax(0, 1fr); gap: 10px; width: calc(100vw - 32px); max-width: 660px; padding: 14px; }
-    .rc-head b { font-size: 18px; }
+    .rc-head b { font-size: 23px; }
     .rc-table { margin-top: 10px; }
     .rc-table > div { min-height: 31px; padding: 4px 5px 4px; }
     .rc-table > .note { min-height: 0; flex-wrap: nowrap; align-items: flex-end; }
@@ -90,7 +90,7 @@ RECESS_CSS = <<CSS
   }
   @media (max-height: 520px) and (orientation: landscape) {         /* phones held sideways: a shorter card */
     .rc-card { --photo: min(calc(100vh - 92px), calc((100vw - 468px) / var(--r))); grid-template-columns: 250px auto; gap: 12px; padding: 12px; }
-    .rc-head b { font-size: 16px; } .rc-table { margin-top: 8px; } .rc-hand { font-size: 24px; }
+    .rc-head b { font-size: 20px; } .rc-table { margin-top: 8px; } .rc-hand { font-size: 24px; }
     .rc-table > div { min-height: 30px; padding: 4px 5px; } .rc-table > .note { min-height: 56px; }
     .rc-stamp { width: 42px; height: 42px; }
     .rc-box { padding: 10px 14px 18px; }
