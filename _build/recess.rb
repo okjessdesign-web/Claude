@@ -34,7 +34,8 @@ RECESS_CSS = <<CSS
   .rc-switch button:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }   /* keyboard only: an underline instead of a box */
   .rc-t:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 
-  .rc-desc { display: flex; align-items: flex-end; min-height: clamp(210px, 25vw, 480px); margin: 20px var(--in) 0; transition: opacity .35s ease; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--fg); }   /* same type as the homepage intro; the height keeps the gap above the photos */
+  .rc-first { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }   /* the first screen: title at the top, description at the bottom, photos below the fold */
+  .rc-desc { margin: auto var(--in) 0; padding: 40px 0 max(var(--pad), 1.95vw); transition: opacity .35s ease; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--fg); }   /* same type as the homepage intro */
   .rc-desc.out { opacity: 0; }
   .rc-desc p[hidden] { display: none; }
   .rc-desc span { display: block; }
@@ -196,6 +197,7 @@ recess = <<~HTML
   #{header}
 
   <main id="top">
+    <div class="rc-first">
     <section class="hero pt">
       #{wordmark('Recess', 'Agency + Client Work')}
       <div class="rc-switch" role="tablist" aria-label="Category">
@@ -206,6 +208,7 @@ recess = <<~HTML
     </section>
 
     <div class="rc-desc">#{DESC.map { |cat, lines| %(<p data-cat="#{cat}"#{" hidden" unless cat == "pics"}>#{lines.map { |l| "<span>#{esc(l)} </span>" }.join}</p>) }.join}</div>
+    </div>
 
     <!-- Photos are listed in PICS in _build/recess.rb -->
     <section class="rc-set" id="rc-pics" role="tabpanel" aria-label="Pics">
