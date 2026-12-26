@@ -28,7 +28,7 @@ PATCHES = [
    "      if (rd !== red) { red = rd; cursor.classList.toggle('red', rd); }\n" \
    "      tx = px; ty = py;\n" \
    "      var m = (!inWorks && el && el.closest) ? el.closest('a:not(.work), button, label, input, textarea, select') : null;\n" \
-   "      if (m && m.closest('.shot, .lb')) m = null;\n" \
+   "      if (m && m.closest('.shot, .lb, .ag-tile')) m = null;\n" \
    "      if (!m && mag && !inWorks && !mag.matches('label, input, textarea, select')) {   // sticky: stay locked until the pointer is clearly past the link\n" \
    "        var sr = mag.getBoundingClientRect(); if (px > sr.left - 10 && px < sr.right + 10 && py > sr.top - 10 && py < sr.bottom + 10) m = mag;\n" \
    "      }\n" \
@@ -510,100 +510,104 @@ ORDER.each do |slug|
   puts "#{slug}.html  #{html.bytesize / 1024} KB"
 end
 
-# ===== Agency + Client Work: one page of floating tiles (not clickable). Hover enlarges a tile and shows its title + description =====
-# [left %, top vw, width vw, aspect ratio (w/h), title, description]   Swap the placeholder text, and set a picture with --img in the style when ready.
-LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.'
-TILES = [
-  # [left %, top vw, width vw, picture (in images/agency), width px, height px, title, description, credit]
-  [ 4,   4, 35, 'powerade-tent.jpg',          1544, 1057, 'Powerade Power Water',
+# ===== Agency + Client Work: a tight, still gallery. Click a picture to see it large with its name, description and credit =====
+AGENCY = {
+  # picture (in images/agency) => [width px, height px, title, description, credit]
+  'powerade-tent' => [1544, 1057, 'Powerade Power Water',
     'Experiential design for the Powerade Power Water pop-up, launching its sugar-free electrolyte drinks. Included the full tent design, signage and staff uniforms.',
     'Salt XC, with Rob Simone and Graham Nhlamba (oversight)'],
-  [44,   8, 20, 'powerade-sign.jpg',           740,  720, 'Powerade Power Water',
+  'powerade-sign' => [740, 720, 'Powerade Power Water',
     'Signage for the Powerade Power Water pop-up.',
     'Salt XC'],
-  [67,   2, 31, 'cutwater-wristbands.jpg',    1564, 1134, 'Cutwater x Lollapalooza',
+  'cutwater-wristbands' => [1564, 1134, 'Cutwater x Lollapalooza',
     'Drink entry wristbands for Cutwater at Lollapalooza.',
     'Salt XC, independent work'],
-  [ 6,  34, 15, 'welchs-mixed-fruit.jpg',      580,  870, "Welch's PB&J",
+  'welchs-mixed-fruit' => [580, 870, "Welch's PB&J",
     "Hand-built more than 100 print and web ads for the launch of Welch's new PB&J sandwiches.",
     'Salt XC, with Graham Nhlamba'],
-  [27,  38, 18, 'cutwater-patches.jpg',       1105, 1423, 'Cutwater',
+  'cutwater-patches' => [1105, 1423, 'Cutwater',
     'Patches and icons for sleep masks, cowboy hats and drinkware, made for a Nashville retreat with the Kansas City Chiefs.',
     'Salt XC, with Randy Wescott'],
-  [50,  33, 20, 'whynot-pilot-cards.jpg',     1400, 1400, 'WHYNOT Run Club',
+  'whynot-pilot-cards' => [1400, 1400, 'WHYNOT Run Club',
     'Logo design for WHYNOT Run Club. Pictured: the WHYNOT x Pilot Coffee Roasters punch cards (cards not designed by me).',
     'Client work'],
-  [57,  73, 23, 'liquid-iv-kiosk.jpg',        1069,  973, 'Liquid I.V.',
+  'liquid-iv-kiosk' => [1069, 973, 'Liquid I.V.',
     'Experiential pop-up for Liquid I.V. at the FVDED in the Park music festival.',
     'Salt XC, with Emma Mikelberg and Rob Simone'],
-  [10,  68, 30, 'liquid-iv-booth-render.jpg', 1714, 1124, 'Liquid I.V.',
+  'liquid-iv-booth-render' => [1714, 1124, 'Liquid I.V.',
     'Experiential pop-up for Liquid I.V. at RBC Amphitheatre.',
     'Salt XC, with Emma Mikelberg and Rob Simone'],
-  [76,  30, 21, 'good-company-halloween.jpg',  920, 1654, 'Good Co Productions',
+  'good-company-halloween' => [920, 1654, 'Good Co Productions',
     "Poster for Good Co Productions' Halloween costume party and concert.",
     'Client work'],
-  [ 4,  98, 30, 'saturn-character-sheet.jpg', 2400, 1175, 'Saturn Studio',
+  'saturn-character-sheet' => [2400, 1175, 'Saturn Studio',
     'Character sheet for a sandbox-style audio game.',
     'Client work'],
-  [38, 104, 32, 'tresemme.jpg',               2000, 1127, 'TRESemmé',
+  'tresemme' => [2000, 1127, 'TRESemmé',
     'Shelf lips and signage for TRESemmé Rich Moisture shampoo and conditioner.',
     'Salt XC, with Rob Simone and Emma Mikelberg'],
-  [74, 108, 20, 'libro.jpg',                   938, 1174, 'Libro Credit Union + Kawartha',
+  'libro' => [938, 1174, 'Libro Credit Union + Kawartha',
     'Business campaign collateral: more than 100 animated and static ads for YouTube, Instagram, LinkedIn and Meta.'],
-  [10, 122, 24, 'ready-force.jpg',            1066,  888, 'Readyforce',
+  'ready-force' => [1066, 888, 'Readyforce',
     'Collateral spanning brochures, postcards, business cards, emails, animations, and animated intros and outros.',
     'TBK Creative, with Simon Dunford'],
+}
+# The layout, row by row. Every picture in a row is the same height and never cropped; a number is an empty space (bigger = wider).
+ROWS = [
+  %w[powerade-tent cutwater-wristbands],
+  ['welchs-mixed-fruit', 'whynot-pilot-cards', 0.3, 'cutwater-patches'],
+  %w[liquid-iv-booth-render liquid-iv-kiosk],
+  ['good-company-halloween', 0.3, 'powerade-sign', 'libro'],
+  [0.55, 'saturn-character-sheet'],
+  %w[tresemme ready-force],
 ]
-TONES = %w[#c4c4c4 #bdbdbd #c9c9c9 #b8b8b8]
-field_h = TILES.map { |l, t, w, _, pw, ph| t + w * ph.to_f / pw }.max + 12
+abort 'Agency gallery: ROWS and AGENCY list different pictures' unless ROWS.flatten.grep(String).sort == AGENCY.keys.sort
 
 ACW_CSS = <<CSS
 
-  /* ===== Agency + Client Work: floating tiles ===== */
-  .field { position: relative; transition: height .6s cubic-bezier(.2, .7, .2, 1); height: #{format('%.1f', field_h)}vw; margin: 4vw 0 8vw; }
-  .ft { position: absolute; left: var(--l); top: var(--t); width: var(--w); z-index: 1;
-        animation: drift var(--dur) ease-in-out var(--del) infinite alternate; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
-  .ft.on { z-index: 5; animation-play-state: paused; }   /* .on = hovered with a mouse, or tapped on a touch screen */
-  .ft .pic { aspect-ratio: var(--ar); background: var(--tone) center / cover no-repeat; display: grid; place-items: center;
-             transform-origin: var(--ox) 50%; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
-  .ft .pic > span { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: rgba(0, 0, 0, .4); }
-  .ft.on .pic { transform: scale(1.45); }
-  .ft { cursor: default; -webkit-tap-highlight-color: transparent; }
-  .ft .cap { position: absolute; left: calc(var(--w) * var(--cx)); top: calc(100% + var(--h) * .225 * var(--cy) + 14px); width: max(calc(var(--w) * 1.45), 260px);
-             opacity: 0; transform: translateY(-6px); transition: opacity .35s ease, transform .5s cubic-bezier(.2, .7, .2, 1); pointer-events: none;
-             padding: 6px 0; }   /* no box behind the caption */
-  .ft.on .cap { opacity: 1; transform: none; transition-delay: .15s; }
-  .ft .cap b { display: block; font-family: var(--label); font-weight: 500; text-transform: uppercase; font-size: 14px; color: var(--ink); }
-  .ft .cap p { margin-top: 4px; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--fg); text-wrap: pretty; }   /* no single word left alone on the last line */
-  .ft .cap p.cr { margin-top: 8px; font-size: 11px; color: var(--ink); text-transform: uppercase; letter-spacing: .02em; }   /* agency + collaborators */
-  .field.has-on .ft:not(.on) { opacity: .35; }
-  @keyframes drift { from { translate: 0 0; } to { translate: var(--dx) var(--dy); } }
-  @media (prefers-reduced-motion: reduce) { .ft { animation: none; } }
-  @media (max-width: 760px) {
-    .field { height: auto; display: flex; flex-direction: column; gap: 48px; padding: 0 var(--pad); }
-    .ft { position: relative; left: auto; top: auto; width: 72%; animation: none; }
-    .ft:nth-child(even) { align-self: flex-end; width: 58%; }
-    .ft { transition: opacity .5s ease, width .6s cubic-bezier(.2, .7, .2, 1); }
-    .field .ft.on { width: 100%; }                                         /* phones: the tapped project grows to full width */
-    .ft.on .pic { transform: none; }
-    .ft .cap { position: static; width: auto; transform: none; opacity: 0; max-height: 0; overflow: hidden; margin-top: 0; padding: 0;
-               transition: opacity .35s ease, max-height .6s cubic-bezier(.2, .7, .2, 1), margin-top .5s ease; }
-    .ft.on .cap { opacity: 1; max-height: 260px; margin-top: 12px; transition-delay: .1s; }
+  /* ===== Agency + Client Work: gallery rows ===== */
+  .ag-rows { --gap: 10px; padding: 0 var(--pad); margin: 2vw 0 8vw; display: flex; flex-direction: column; gap: var(--gap); }
+  .ag-row { display: flex; align-items: flex-start; gap: var(--gap); }
+  .ag-tile, .ag-row .ag-sp { flex: var(--r) 1 0; min-width: 0; }
+  .ag-tile { display: block; aspect-ratio: var(--r); padding: 0; border: 0; border-radius: 0; background: #c4c4c4; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .ag-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ag-tile:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  @media (max-width: 760px) {   /* phones: wide pictures fill the screen, narrow ones pair up */
+    .ag-rows { --gap: 8px; flex-flow: row wrap; margin: 0 0 64px; }
+    .ag-row { display: contents; }
+    .ag-row .ag-sp { display: none; }
+    .ag-tile { flex: var(--r) 1 calc(var(--r) * 170px); }
+  }
+  /* the opened picture, with its text beside it (under it on upright tablets and phones) */
+  .lb { touch-action: none; }
+  .lb figure { display: flex; align-items: flex-end; gap: 28px; }
+  .lb figure img { width: min(calc(100vw - 480px), calc((100vh - 120px) * var(--r)), var(--big)); max-width: none; max-height: none; height: auto; aspect-ratio: var(--r); }
+  .lb figcaption { width: 280px; flex: none; }
+  .lb figcaption b { display: block; font-family: var(--label); font-weight: 500; text-transform: uppercase; font-size: 14px; color: var(--ink); }
+  .lb figcaption p { margin-top: 6px; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--fg); text-wrap: pretty; }
+  .lb figcaption p.cr { margin-top: 10px; font-size: 11px; color: var(--ink); text-transform: uppercase; letter-spacing: .02em; }
+  .lb figcaption p:empty { display: none; }
+  @media (max-width: 1024px) and (orientation: portrait) {   /* tablets + phones held upright: text under the picture */
+    .lb figure { --side: 160px; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .lb figure img { width: min(calc(100vw - var(--side)), calc((100vh - 360px) * var(--r))); }
+    .lb figcaption { width: min(calc(100vw - var(--side)), 460px); }
+  }
+  @media (max-width: 760px) and (orientation: portrait) { .lb figure { --side: 32px; } }
+  @media (max-width: 960px) and (orientation: landscape) {   /* phones held sideways */
+    .lb figure { gap: 18px; }
+    .lb figure img { width: min(calc(100vw - 370px), calc((100vh - 100px) * var(--r))); }
+    .lb figcaption { width: 220px; }
   }
 CSS
 
-tiles = TILES.each_with_index.map do |(l, t, w, pic, pw, ph, title, desc, credit), i|
-  ar = pw.to_f / ph
-  right = l + w / 2 > 50                                       # captions on right-hand tiles line up with the tile's right edge
-  ox = l < 12 ? '0%' : (l + w > 88 ? '100%' : '50%')           # tiles near an edge grow inward so they stay on screen
-  style = format('--l:%d%%; --t:%gvw; --w:%gvw; --h:%.2fvw; --ar:%.3f; --tone:%s; --ox:%s; --cx:%s; --cy:1; --dur:%ds; --del:-%ds; --dx:%dpx; --dy:%dpx',
-                 l, t, w, w / ar, ar, TONES[i % 4], ox, {"0%" => "0", "50%" => "-.225", "100%" => "-.45"}[ox], 6 + (i * 7) % 5, (i * 3) % 7, [-8, 6, -5, 9][i % 4], [-14, 12, -10, 16][(i + 1) % 4])
-  <<~H.chomp
-        <div class="ft#{right ? ' r' : ''}" style="#{style}">
-          <div class="pic" style="background-image:url('images/agency/#{pic}?v=#{File.mtime(File.join(SITE, 'images/agency', pic)).to_i.to_s(36)}')" role="img" aria-label="#{esc(title)}"></div>
-          <div class="cap"><b>#{esc(title)}</b><p>#{esc(desc || LOREM).sub(/ (\S+)\z/, '&nbsp;\1')}</p>#{credit ? "<p class=\"cr\">#{esc(credit)}</p>" : ''}</div>
-        </div>
-  H
+rows = ROWS.map do |row|
+  cells = row.map do |c|
+    next %(        <span class="ag-sp" style="--r:#{c}"></span>) if c.is_a?(Numeric)
+    pw, ph, title, desc, credit = AGENCY[c]
+    v = File.mtime(File.join(SITE, 'images/agency', "#{c}.jpg")).to_i.to_s(36)
+    %(        <button class="ag-tile" type="button" style="--r:#{(pw.to_f / ph).round(4)}" data-big="#{(pw * 1.15).round}" data-t="#{esc(title)}" data-d="#{esc(desc)}" data-c="#{esc(credit || '')}" aria-label="#{esc(title)}: view larger"><img src="images/agency/#{c}.jpg?v=#{v}" width="#{pw}" height="#{ph}" alt="" loading="lazy"></button>)
+  end
+  "      <div class=\"ag-row\">\n#{cells.join("\n")}\n      </div>"
 end.join("\n")
 
 acw_title = 'Agency + Client Work | Okjess'
@@ -612,6 +616,7 @@ acw_head = head.sub(%r{<title>.*?</title>}, "<title>#{esc(acw_title)}</title>")
 acw = <<~HTML
   #{acw_head.rstrip}
   #{EXTRA_CSS.rstrip}
+  #{LIGHTBOX_CSS.rstrip}
   #{ACW_CSS.rstrip}
   </style>
   </head>
@@ -624,80 +629,44 @@ acw = <<~HTML
       #{wordmark('Agency + Client Work')}
     </section>
 
-    <!-- Floating tiles: positions and sizes are set in TILES in _build/build.rb -->
-    <div class="field">
-  #{tiles}
+    <!-- Gallery: pictures and their text are in AGENCY, the layout is in ROWS, both in _build/build.rb -->
+    <div class="ag-rows">
+  #{rows}
     </div>
-    <script>
-    // Hover push: tiles keep their spots; when one is hovered, any tile in the way of its enlarged picture
-    // or caption slides down (and anything that then bumps into, too). Everything slides back on leave.
-    (function () {
-      var field = document.querySelector('.field');
-      var tiles = [].slice.call(field.querySelectorAll('.ft'));
-      var M = 28, S = 1.45;                          // breathing room (also covers the gentle drift); hover scale
-      var top = [], baseH = 0;
-      var phone = window.matchMedia('(max-width: 760px)');
-      function box(i, dy) { var t = tiles[i], p = t.firstElementChild, y = top[i] + (dy || 0); return { l: t.offsetLeft, r: t.offsetLeft + p.offsetWidth, t: y, b: y + p.offsetHeight }; }
-      function hit(a, b) { return a.l < b.r + M && a.r > b.l - M && a.t < b.b + M && a.b > b.t - M; }
-      function big(i) {                              // the hovered picture at full size, plus its caption
-        var t = tiles[i], p = t.firstElementChild, c = t.querySelector('.cap'), a = box(i);
-        var w = p.offsetWidth, h = p.offsetHeight, ox = getComputedStyle(p).transformOrigin.split(' ')[0];
-        var o = parseFloat(ox) / w || 0, gw = w * (S - 1), gh = h * (S - 1) / 2;
-        var cl = t.offsetLeft + c.offsetLeft;
-        return { l: Math.min(a.l - gw * o, cl), r: Math.max(a.r + gw * (1 - o), cl + c.offsetWidth), t: a.t - gh, b: top[i] + c.offsetTop + c.offsetHeight };
-      }
-      function setOff(off) {
-        var bottom = baseH;
-        tiles.forEach(function (t, i) { t.style.transform = off[i] ? 'translateY(' + off[i] + 'px)' : ''; bottom = Math.max(bottom, box(i, off[i]).b + M * 2); });
-        field.style.height = bottom + 'px';
-      }
-      function base() {                              // starting layout: only make sure no two pictures touch
-        tiles.forEach(function (t) { t.style.top = ''; t.style.transform = ''; });
-        field.style.height = '';
-        if (phone.matches) return;
-        top = tiles.map(function (t) { return t.offsetTop; });
-        for (var pass = 0, moved = true; moved && pass < 60; pass++) {
-          moved = false;
-          for (var i = 0; i < tiles.length; i++) for (var j = 0; j < tiles.length; j++)
-            if (i !== j && top[j] >= top[i] && hit(box(i), box(j))) { top[j] = box(i).b + M + 1; moved = true; }
-        }
-        baseH = field.offsetHeight;
-        tiles.forEach(function (t, i) { t.style.top = top[i] + 'px'; baseH = Math.max(baseH, box(i).b + M * 2); });
-        field.style.height = baseH + 'px';
-      }
-      function hover(i) {
-        if (phone.matches) return;
-        var off = tiles.map(function () { return 0; }), z = big(i);
-        for (var j = 0; j < tiles.length; j++) if (j !== i && hit(z, box(j))) off[j] = z.b + M + 1 - top[j];
-        for (var pass = 0, moved = true; moved && pass < 60; pass++) {   // pushed tiles push whatever they land on
-          moved = false;
-          for (var a = 0; a < tiles.length; a++) for (var b = 0; b < tiles.length; b++) {
-            if (a === b || a === i || b === i) continue;
-            var A = box(a, off[a]), B = box(b, off[b]);
-            if (B.t >= A.t && hit(A, B)) { off[b] = A.b + M + 1 - top[b]; moved = true; }
-          }
-        }
-        setOff(off);
-      }
-      var leaveT, canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      function show(i) { tiles.forEach(function (t, j) { t.classList.toggle('on', j === i); }); field.classList.add('has-on'); hover(i); }
-      function hide() { tiles.forEach(function (t) { t.classList.remove('on'); }); field.classList.remove('has-on'); if (!phone.matches) setOff(tiles.map(function () { return 0; })); }
-      tiles.forEach(function (t, i) {
-        if (canHover) {                                   // mouse: hover opens a project
-          t.addEventListener('mouseenter', function () { clearTimeout(leaveT); show(i); });
-          t.addEventListener('mouseleave', function () { leaveT = setTimeout(hide, 60); });
-        } else {                                          // touch: tap opens it, tap again (or anywhere else) closes it
-          t.addEventListener('click', function (e) { e.stopPropagation(); if (t.classList.contains('on')) hide(); else show(i); });
-        }
-      });
-      if (!canHover) document.addEventListener('click', function () { if (field.classList.contains('has-on')) hide(); });
-      var timer;
-      window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(base, 150); });
-      (document.fonts ? document.fonts.ready : Promise.resolve()).then(base);
-      base();
-    })();
-    </script>
   </main>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project" aria-hidden="true">
+    <figure><img alt=""><figcaption><b></b><p class="ds"></p><p class="cr"></p></figcaption></figure>
+    <button class="x" type="button">Close</button>
+    <button class="pv" type="button" aria-label="Previous project">#{ARROW_SVG}</button>
+    <button class="nx" type="button" aria-label="Next project">#{ARROW_SVG}</button>
+  </div>
+  <script>
+  // Click a picture: it opens large with its name, description and credit. Arrows move between projects; Esc or a click closes.
+  (function () {
+    var lb = document.getElementById('lb'), im = lb.querySelector('img'), x = lb.querySelector('.x');
+    var tiles = [].slice.call(document.querySelectorAll('.ag-tile')), at = 0;
+    function put(sel, text) { lb.querySelector(sel).textContent = text; }
+    function show(i) {
+      at = (i + tiles.length) % tiles.length;
+      var t = tiles[at];
+      im.style.setProperty('--r', t.style.getPropertyValue('--r')); im.style.setProperty('--big', t.dataset.big + 'px');
+      im.src = t.querySelector('img').src; im.alt = t.dataset.t;
+      put('figcaption b', t.dataset.t); put('.ds', t.dataset.d); put('.cr', t.dataset.c);
+    }
+    function open(i) { show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); x.focus({ preventScroll: true }); }
+    function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); tiles[at].focus({ preventScroll: true }); }
+    tiles.forEach(function (t, i) { t.addEventListener('click', function () { open(i); }); });
+    lb.querySelector('.pv').addEventListener('click', function (e) { e.stopPropagation(); show(at - 1); });
+    lb.querySelector('.nx').addEventListener('click', function (e) { e.stopPropagation(); show(at + 1); });
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1);
+    });
+    window.addEventListener('wheel', function (e) { if (lb.classList.contains('open')) { e.stopImmediatePropagation(); e.preventDefault(); } }, { capture: true, passive: false });
+  })();
+  </script>
 
   #{tail}
 HTML
