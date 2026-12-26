@@ -510,7 +510,7 @@ ORDER.each do |slug|
   puts "#{slug}.html  #{html.bytesize / 1024} KB"
 end
 
-# ===== Agency + Client Work: a tight, still gallery. Click a picture to see it large with its name, description and credit =====
+# ===== Agency + Client Work: a still gallery in clean rows. (Earlier version without titles: git tag bookmark-agency-tight-gallery.) Click a picture to see it large with its name, description and credit =====
 AGENCY = {
   # picture (in images/agency) => [width px, height px, title, description, credit]
   'powerade-tent' => [1544, 1057, 'Powerade Power Water',
@@ -552,31 +552,51 @@ AGENCY = {
     'Collateral spanning brochures, postcards, business cards, emails, animations, and animated intros and outros.',
     'TBK Creative, with Simon Dunford'],
 }
-# The layout, row by row. Every picture in a row is the same height and never cropped; a number is an empty space (bigger = wider).
+# The layout, row by row. Every row fills the page and its pictures share one height, never cropped.
 ROWS = [
-  %w[powerade-tent cutwater-wristbands],
-  ['welchs-mixed-fruit', 'whynot-pilot-cards', 0.3, 'cutwater-patches'],
-  %w[liquid-iv-booth-render liquid-iv-kiosk],
-  ['good-company-halloween', 0.6, 'libro'],
-  ['saturn-character-sheet', 0.5, 'powerade-sign'],
-  %w[tresemme ready-force],
+  %w[powerade-tent powerade-sign],
+  %w[welchs-mixed-fruit whynot-pilot-cards liquid-iv-kiosk],
+  %w[cutwater-wristbands cutwater-patches],
+  %w[good-company-halloween liquid-iv-booth-render],
+  %w[saturn-character-sheet ready-force],
+  %w[tresemme libro],
 ]
-abort 'Agency gallery: ROWS and AGENCY list different pictures' unless ROWS.flatten.grep(String).sort == AGENCY.keys.sort
+# The same pictures on phones: one or two to a row
+PHONE_ROWS = [
+  %w[powerade-tent],
+  %w[welchs-mixed-fruit powerade-sign],
+  %w[cutwater-wristbands],
+  %w[whynot-pilot-cards liquid-iv-kiosk],
+  %w[good-company-halloween cutwater-patches],
+  %w[liquid-iv-booth-render],
+  %w[saturn-character-sheet],
+  %w[ready-force libro],
+  %w[tresemme],
+]
+# The small second line under each title
+KIND = {
+  'powerade-tent' => 'Pop-up', 'powerade-sign' => 'Signage', 'cutwater-wristbands' => 'Wristbands', 'welchs-mixed-fruit' => 'Print + Web Ads',
+  'cutwater-patches' => 'Patches + Icons', 'whynot-pilot-cards' => 'Logo', 'liquid-iv-kiosk' => 'Pop-up', 'liquid-iv-booth-render' => 'Pop-up',
+  'good-company-halloween' => 'Poster', 'saturn-character-sheet' => 'Character Sheet', 'tresemme' => 'Shelf Lips + Signage',
+  'libro' => 'Campaign Ads', 'ready-force' => 'Collateral',
+}
+[ROWS.flatten, PHONE_ROWS.flatten, KIND.keys].each { |l| abort 'Agency gallery: a list is missing a picture or has an extra one' unless l.sort == AGENCY.keys.sort }
 
 ACW_CSS = <<CSS
 
   /* ===== Agency + Client Work: gallery rows ===== */
-  .ag-rows { --gap: 10px; padding: 0 var(--pad); margin: 2vw 0 8vw; display: flex; flex-direction: column; gap: var(--gap); }
+  .ag-rows { --gap: 10px; padding: 0 var(--pad); margin: 2vw 0 8vw; display: flex; flex-direction: column; gap: 44px; }
   .ag-row { display: flex; align-items: flex-start; gap: var(--gap); }
-  .ag-tile, .ag-row .ag-sp { flex: var(--r) 1 0; min-width: 0; }
-  .ag-tile { display: block; aspect-ratio: var(--r); padding: 0; border: 0; border-radius: 0; background: #c4c4c4; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
-  .ag-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ag-tile { flex: var(--r) 1 0; min-width: 0; display: block; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; text-align: left; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .ag-tile img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; background: #c4c4c4; }
+  .ag-tile .nm { display: block; margin-top: 9px; font-family: var(--label); font-weight: 500; font-size: 14px; line-height: 1.3; color: var(--ink); }
+  .ag-tile .nm span { display: block; }
   .ag-tile:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-  @media (max-width: 760px) {   /* phones: wide pictures fill the screen, narrow ones pair up */
-    .ag-rows { --gap: 8px; flex-flow: row wrap; margin: 0 0 64px; }
+  @media (max-width: 760px) {   /* phones: PHONE_ROWS, one or two pictures to a row */
+    .ag-rows { --gap: 8px; flex-flow: row wrap; align-items: flex-start; gap: 26px var(--gap); margin: 0 0 64px; }
     .ag-row { display: contents; }
-    .ag-row .ag-sp { display: none; }
-    .ag-tile { flex: var(--r) 1 calc(var(--r) * 170px); }
+    .ag-tile { order: var(--o); flex: 0 0 calc((100% - var(--g) * var(--gap)) * var(--share)); }
+    .ag-tile .nm { margin-top: 7px; font-size: 13px; }
   }
   /* the opened picture, with its text beside it (under it on upright tablets and phones) */
   .lb { touch-action: none; }
@@ -602,10 +622,11 @@ CSS
 
 rows = ROWS.map do |row|
   cells = row.map do |c|
-    next %(        <span class="ag-sp" style="--r:#{c}"></span>) if c.is_a?(Numeric)
     pw, ph, title, desc, credit = AGENCY[c]
+    o = PHONE_ROWS.index { |r| r.include?(c) }; mates = PHONE_ROWS[o]
+    share = (pw.to_f / ph / mates.sum { |m| AGENCY[m][0].to_f / AGENCY[m][1] }).floor(4)
     v = File.mtime(File.join(SITE, 'images/agency', "#{c}.jpg")).to_i.to_s(36)
-    %(        <button class="ag-tile" type="button" style="--r:#{(pw.to_f / ph).round(4)}" data-big="#{(pw * 1.15).round}" data-t="#{esc(title)}" data-d="#{esc(desc)}" data-c="#{esc(credit || '')}" aria-label="#{esc(title)}: view larger"><img src="images/agency/#{c}.jpg?v=#{v}" width="#{pw}" height="#{ph}" alt="" loading="lazy"></button>)
+    %(        <button class="ag-tile" type="button" style="--r:#{(pw.to_f / ph).round(4)}; --o:#{o}; --g:#{mates.size - 1}; --share:#{share}" data-big="#{(pw * 1.15).round}" data-t="#{esc(title)}" data-d="#{esc(desc)}" data-c="#{esc(credit || '')}" aria-haspopup="dialog"><img src="images/agency/#{c}.jpg?v=#{v}" width="#{pw}" height="#{ph}" alt="" loading="lazy"><span class="nm">#{esc(title)}<span>#{esc(KIND[c])}</span></span></button>)
   end
   "      <div class=\"ag-row\">\n#{cells.join("\n")}\n      </div>"
 end.join("\n")
@@ -629,7 +650,7 @@ acw = <<~HTML
       #{wordmark('Agency + Client Work')}
     </section>
 
-    <!-- Gallery: pictures and their text are in AGENCY, the layout is in ROWS, both in _build/build.rb -->
+    <!-- Gallery: pictures and their text are in AGENCY, the layout is in ROWS and PHONE_ROWS, all in _build/build.rb -->
     <div class="ag-rows">
   #{rows}
     </div>
