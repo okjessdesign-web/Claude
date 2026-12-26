@@ -61,7 +61,8 @@ RECESS_CSS = <<CSS
     box-shadow: 0 0 0 1px rgba(70, 62, 45, .14), 0 22px 40px -26px rgba(50, 42, 25, .5); }
   .rc-info { display: flex; flex-direction: column; min-width: 0; }
   .rc-head { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--display); }
-  .rc-head b { font-size: 26px; font-weight: 700; line-height: 1; letter-spacing: -0.095em; padding: 2px 5px 2px 0; transform: rotate(-3.5deg); transform-origin: left bottom; filter: url(#rc-bleed); }   /* stamped: the ink bleeds a little into the paper */
+  .rc-head b { padding: 2px 5px 2px 0; font-size: 28px; font-weight: 700; line-height: 1; letter-spacing: -0.05em; opacity: .72; filter: url(#rc-bleed); }   /* printed: the ink bleeds a little into the paper */
+  .rc-head .rc-lab { font-size: 12.5px; }
   .rc-lab { font-family: var(--display); font-size: 9.5px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; }
   .rc-hand { font-family: "Reenie Beanie", cursive; font-size: 31px; line-height: .8; color: #2a1512; }
   .rc-table { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; border: var(--line); border-bottom: 0; }
@@ -79,7 +80,7 @@ RECESS_CSS = <<CSS
 
   @media (max-width: 900px) and (orientation: portrait) {            /* tall screens: the card stacks, details on top */
     .rc-card { --photo: min(calc(100vh - 352px), calc((100vw - 84px) / var(--r)), calc(560px / var(--r))); grid-template-columns: minmax(0, 1fr); gap: 10px; width: calc(100vw - 32px); max-width: 660px; padding: 14px; }
-    .rc-head b { font-size: 23px; }
+    .rc-head b { font-size: 25px; }
     .rc-table { margin-top: 10px; }
     .rc-table > div { min-height: 31px; padding: 4px 5px 4px; }
     .rc-table > .note { min-height: 0; flex-wrap: nowrap; align-items: flex-end; }
@@ -90,7 +91,7 @@ RECESS_CSS = <<CSS
   }
   @media (max-height: 520px) and (orientation: landscape) {         /* phones held sideways: a shorter card */
     .rc-card { --photo: min(calc(100vh - 92px), calc((100vw - 468px) / var(--r))); grid-template-columns: 250px auto; gap: 12px; padding: 12px; }
-    .rc-head b { font-size: 20px; } .rc-table { margin-top: 8px; } .rc-hand { font-size: 24px; }
+    .rc-head b { font-size: 22px; } .rc-table { margin-top: 8px; } .rc-hand { font-size: 24px; }
     .rc-table > div { min-height: 30px; padding: 4px 5px; } .rc-table > .note { min-height: 56px; }
     .rc-stamp { width: 42px; height: 42px; }
     .rc-box { padding: 10px 14px 18px; }
@@ -222,12 +223,12 @@ recess = <<~HTML
     <filter id="rc-inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.5 1.6"/><feComposite in="SourceGraphic" operator="in"/></filter>
     <filter id="rc-bleed" x="-8%" y="-25%" width="116%" height="150%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="5" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale=".7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale=".35" xChannelSelector="R" yChannelSelector="G" result="d"/>
       <feGaussianBlur in="d" stdDeviation=".32" result="b"/>
       <feComponentTransfer in="b" result="core"><feFuncA type="linear" slope="2.4" intercept="-.6"/></feComponentTransfer>
       <feGaussianBlur in="d" stdDeviation=".9" result="h"/>
-      <feComponentTransfer in="h" result="halo"><feFuncA type="linear" slope=".3"/></feComponentTransfer>
-      <feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.9 1.35" result="u"/>
+      <feComponentTransfer in="h" result="halo"><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.45 1.15" result="u"/>
       <feComposite in="core" in2="u" operator="in" result="ink"/>
       <feMerge><feMergeNode in="halo"/><feMergeNode in="ink"/></feMerge>
     </filter>
