@@ -2,14 +2,17 @@
 # Loaded by build.rb. Photos live in images/recess/.
 #
 # To add a photo: put the file in images/recess/ and add a line to PICS, in the order you want them seen:
-#   ['file.jpg', 'City, Country']                shape comes from the photo; an optional 3rd value ('4/5', '1/1', '3/2') crops it
-# The page lays them out by itself with LAYOUT, repeated for as many photos as there are.
-# Each one is a stack of sheets, set in SHEETS further down.
-# The city is spread across the polaroid (above the photo on odd numbers, below it on even ones); the country goes in the small print.
-PH = 'placeholder.jpg'
-PICS = %w[4/5 3/2 1/1 3/2 4/5 1/1 4/5 3/2 16/9 4/5].map { |shape| [PH, 'City, Country', shape] }
-# Rows of 4 columns: 1 = a photo, 2 = a wide spot (goes to the next landscape photo), 0 = left empty
-LAYOUT = [[1, 1, 0, 1], [0, 2, 1], [1, 1, 0, 1], [2, 0, 1]]
+#   ['file.jpg', 'City, Country', 'year', 'a short note']      year and note are optional; leave them out and that line stays blank
+# The grid lays itself out for as many photos as there are, uncropped. Clicking one opens it as an archive card with those details written in.
+# The earlier page, with every photo already on its stack, is the git tag "banana".
+#
+# Stand-ins from the other sites until the real photos are in (a name with a / is read from the site folder)
+PICS = (%w[seekers/img/forest-poster.jpg corbeau/img/photo-cheers.jpg noko/img/animal-owl.jpg seekers/img/traveller-coast.jpg noko/img/animal-shark.jpg images/control-room.jpg
+           corbeau/img/photo-cocktail.jpg noko/img/animal-orca.jpg corbeau/img/photo-lounge.jpg noko/img/animal-cougar.jpg seekers/img/traveller-hiker.jpg noko/img/animal-puffin.jpg
+           noko/img/animal-caribou.jpg noko/img/animal-turtle.jpg noko/img/animal-pika.jpg noko/img/animal-bobolink.jpg noko/img/animal-ferret.jpg] * 3).first(42).map { |file| [file, 'City, Country', 'Year', 'A note about this one'] }
+
+# The description under the title. Empty for now: the space is held for it
+DESC = ''
 
 RECESS_CSS = <<CSS
 
@@ -25,59 +28,74 @@ RECESS_CSS = <<CSS
   .rc-switch button:hover { opacity: .75; }
   .rc-switch button[aria-selected="true"] { color: var(--fg); opacity: 1; }
   .rc-switch button:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }   /* keyboard only: an underline instead of a box */
-  .rc-p:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+  .rc-t:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 
+  .rc-desc { min-height: clamp(210px, 25vw, 480px); max-width: 520px; margin: 20px var(--in) 0; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; text-transform: uppercase; color: var(--fg); }   /* keeps its space even while it's empty */
   .rc-set { padding: 0 var(--in); margin: 2.6vw 0 9vw; transition: opacity .35s ease; }
   .rc-set[hidden] { display: none; }
   .rc-set.out { opacity: 0; }
   .rc-soon { min-height: 38vh; font-family: var(--mono); font-size: 12px; line-height: 1.6; text-transform: uppercase; color: var(--ink); }
 
-  /* rows of four columns: everything hangs from the same top line */
-  .rc-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(22px, 3.2vw, 60px); align-items: start; }
-  .rc-row + .rc-row { margin-top: clamp(48px, 5.6vw, 110px); }
-  .rc-cell { position: relative; grid-column: span var(--c, 1); }
-
-  /* each photo is a small stack that doesn't quite line up: a back sheet, the photo sheet, and a see-through sheet over the lower part
-     with the type printed on it (a faint ghost of the same type shows from the sheet below). SHEETS sets how far each one is off */
-  .rc-p { --b: clamp(5px, .42vw, 8px); position: relative; display: block; width: 100%; container-type: inline-size; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; color: var(--ink); cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
-  .rc-p::before, .rc-s1 { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .98 1.2 0 0 0 -.42'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .16 -.03'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23a)'/%3E%3Crect width='320' height='320' filter='url(%23b)'/%3E%3C/svg%3E"), var(--sheet); }
-  .rc-p::before { --sheet: rgba(240, 238, 230, .75); content: ""; position: absolute; inset: 0; transform: translate(var(--bx), var(--by)) rotate(var(--br)); box-shadow: 0 0 0 1px rgba(70, 62, 45, .1), 0 14px 24px -18px rgba(60, 50, 30, .45); }
-  .rc-s { display: block; padding: var(--b); }
-  .rc-s1 { --sheet: rgba(244, 242, 234, .82); position: relative; box-shadow: 0 0 0 1px rgba(70, 62, 45, .1); }
-  .rc-s2 { position: absolute; inset: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--dr)); }
-  .rc-s2::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .98 1.2 0 0 0 -.42'/%3E%3C/filter%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .16 -.03'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23b)'/%3E%3C/svg%3E"), rgba(236, 234, 226, .56); content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; top: calc(var(--vt) * 100cqw / var(--r)); -webkit-backdrop-filter: blur(2.5px); backdrop-filter: blur(2.5px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .45), 0 0 5px rgba(60, 50, 30, .16); }
-  .rc-ph { display: block; overflow: hidden; background: #cbc7ba; aspect-ratio: var(--r); }
-  .rc-s2 .rc-ph { background: none; }
-  .rc-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .rc-w { display: flex; justify-content: space-between; padding: .3em 0 .32em; font-family: var(--display); font-weight: 400; font-size: clamp(16px, 7cqw, 58px); line-height: 1; text-transform: uppercase; }
-  .rc-w i { font-style: normal; }
-  .rc-l { display: flex; justify-content: space-between; gap: 5px; padding: clamp(18px, 12cqw, 84px) 0 3px; font-family: var(--display); font-weight: 400; font-size: clamp(10px, 1.9cqw, 13px); line-height: 1.3; }
-  .rc-l span:last-child { text-align: right; white-space: nowrap; }
-  .rc-s1 .rc-w, .rc-s1 .rc-l { opacity: .3; }                   /* the ghost print */
-  .rc-top .rc-s1 .rc-w { opacity: 1; }                          /* name above the photo: printed on the photo sheet itself */
-  .rc-top .rc-s2 .rc-w { visibility: hidden; }
+  /* the grid: small photos in their own shapes, all the same height, centred in even columns with a lot of room around them */
+  .rc-grid { --cell: 1.5; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(48px, 6.6vw, 130px) clamp(40px, 7.6vw, 150px); }
+  .rc-t { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: var(--cell); padding: 0; border: 0; border-radius: 0; background: none; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .rc-t img { display: block; flex: none; width: calc(min(1, var(--r) / var(--cell)) * 100%); max-width: none; height: auto; aspect-ratio: var(--r); }   /* as big as fits its space, never cropped or squashed */
 
   /* photos develop once, the first time you reach them */
-  .rc-dev .rc-set .rc-ph img { opacity: 0; filter: sepia(.7) brightness(1.5) contrast(.6); }
-  .rc-dev .rc-p.in .rc-ph img { opacity: 1; filter: none; transition: opacity 1.1s ease, filter 2.2s ease .15s; }
-  @media (prefers-reduced-motion: reduce) { .rc-dev .rc-set .rc-ph img { opacity: 1; filter: none; } .rc-dev .rc-p.in .rc-ph img, .rc-set { transition: none; } }
+  .rc-dev .rc-t img { opacity: 0; filter: sepia(.7) brightness(1.5) contrast(.6); }
+  .rc-dev .rc-t.in img { opacity: 1; filter: none; transition: opacity 1.1s ease, filter 2.2s ease .15s; }
+  @media (prefers-reduced-motion: reduce) { .rc-dev .rc-t img { opacity: 1; filter: none; } .rc-dev .rc-t.in img, .rc-set { transition: none; } }
 
-  /* opened: the same polaroid, big */
-  .lb { touch-action: none; }
-  .lb .rc-p { --b: 10px; --vt: 1.02; width: min(calc(100vw - 160px), calc((100vh - 250px) * var(--r)), 1500px); cursor: zoom-out; }   /* the see-through sheet drops below the photo, so the photo is clear */
-  .lb .rc-top .rc-s2::before { top: calc(var(--vt) * 100cqw / var(--r) + clamp(26px, 11.4cqw, 94px)); }   /* plus the height of the name above the photo */
-  .lb .rc-l { padding-top: 26px; }
-  .lb .rc-ph img { max-width: none; max-height: none; transform: none; }
+  /* opened: an archive card with the photo as a polaroid. The page behind goes soft and shows faintly through the card */
+  .lb { touch-action: none; background: rgba(218, 218, 218, .92); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+  .rc-card { --photo: min(calc(100vh - 220px), calc((100vw - 620px) / var(--r)), calc(1000px / var(--r)));   /* photo height */
+    --line: 1px solid rgba(20, 18, 14, .78); position: relative; display: grid; grid-template-columns: 330px auto; gap: 22px; padding: 24px; color: #14120e; cursor: zoom-out;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .2 -.03'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23b)'/%3E%3C/svg%3E"), rgba(243, 240, 232, .8);
+    box-shadow: 0 0 0 1px rgba(70, 62, 45, .14), 0 22px 40px -26px rgba(50, 42, 25, .5); }
+  .rc-info { display: flex; flex-direction: column; min-width: 0; }
+  .rc-head { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--display); }
+  .rc-head b { font-size: 34px; font-weight: 700; line-height: 1; letter-spacing: -0.06em; }
+  .rc-lab { font-family: var(--display); font-size: 9.5px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; }
+  .rc-hand { font-family: "Reenie Beanie", cursive; font-size: 31px; line-height: .8; color: #2a1512; }
+  .rc-table { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; border: var(--line); border-bottom: 0; }
+  .rc-table > div { display: flex; align-items: flex-end; gap: 12px; min-height: 40px; padding: 7px 6px 5px; border-bottom: var(--line); grid-column: 1 / -1; }
+  .rc-table > .half { grid-column: auto; } .rc-table > .half + .half { border-left: var(--line); }
+  .rc-table .rc-hand { position: relative; top: -3px; transform: rotate(var(--t, -1deg)); transform-origin: left bottom; }
+  .rc-table > .note { min-height: 92px; align-items: flex-start; flex-wrap: wrap; align-content: flex-start; gap: 9px 12px; }
+  .rc-table > .note .rc-hand { top: 0; width: 100%; line-height: .86; }
+  .rc-stamp { align-self: flex-end; width: 124px; height: 124px; margin: auto -4px -6px 0; transform: rotate(var(--s)); mix-blend-mode: multiply; opacity: .86; pointer-events: none; }
+  .rc-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .rc-box { position: relative; display: grid; place-items: center; padding: 20px 26px 26px; border: var(--line); }
+  .rc-box > .rc-lab { position: absolute; left: 6px; bottom: 6px; }
+  .rc-pol { padding: 12px 12px 44px; background: #fbfaf5; transform: rotate(var(--t)); box-shadow: 0 0 0 1px rgba(70, 62, 45, .1), 0 1px 3px rgba(50, 42, 25, .28), 0 10px 18px -12px rgba(50, 42, 25, .5); }
+  .lb .rc-pol img { height: var(--photo); width: calc(var(--photo) * var(--r)); max-width: none; max-height: none; transform: none; background: #cbc7ba; }
 
+  @media (max-width: 900px) and (orientation: portrait) {            /* tall screens: the card stacks, details on top */
+    .rc-card { --photo: min(calc(100vh - 392px), calc((100vw - 100px) / var(--r)), calc(560px / var(--r))); grid-template-columns: minmax(0, 1fr); gap: 10px; width: calc(100vw - 32px); max-width: 660px; padding: 14px; }
+    .rc-head b { font-size: 28px; }
+    .rc-table { margin-top: 10px; }
+    .rc-table > div { min-height: 31px; padding: 4px 5px 4px; }
+    .rc-table > .note { min-height: 0; flex-wrap: nowrap; align-items: flex-end; }
+    .rc-table > .note .rc-hand { top: -3px; }
+    .rc-hand { font-size: 26px; }
+    .rc-box { padding: 12px 10px 20px; }
+    .rc-pol { padding: 8px 8px 26px; }
+    .rc-stamp { position: absolute; z-index: 1; right: 8px; bottom: 6px; width: 84px; height: 84px; margin: 0; }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {         /* phones held sideways: a shorter card */
+    .rc-card { --photo: min(calc(100vh - 118px), calc((100vw - 480px) / var(--r))); grid-template-columns: 250px auto; gap: 12px; padding: 12px; }
+    .rc-head b { font-size: 24px; } .rc-table { margin-top: 8px; } .rc-hand { font-size: 24px; }
+    .rc-table > div { min-height: 30px; padding: 4px 5px; } .rc-table > .note { min-height: 56px; }
+    .rc-stamp { width: 60px; height: 60px; }
+    .rc-box { padding: 10px 14px 18px; } .rc-pol { padding: 7px 7px 22px; }
+  }
+  @media (max-width: 1024px) { .rc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
     .hero.pt { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 104px; }
     .rc-switch { gap: 12px 20px; }
     .rc-switch button { font-size: 12px; }
-    .rc-set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 20px; align-items: start; margin: 26px 0 72px; }
-    .rc-row { display: contents; }
-    .rc-gap { display: none; }
-    .rc-soon { grid-column: 1 / -1; }
-    .lb .rc-p { width: min(calc(100vw - 32px), calc((100vh - 280px) * var(--r))); --b: 7px; }
+    .rc-set { margin: 34px 0 72px; }
+    .rc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 38px; --cell: 1; }
   }
 CSS
 
@@ -89,7 +107,7 @@ RECESS_JS = <<'JS'
   var now = 'pics', busy;
 
   // photos develop when they first come into view
-  var cards = [].slice.call(document.querySelectorAll('.rc-set .rc-p'));
+  var cards = [].slice.call(document.querySelectorAll('.rc-t'));
   if ('IntersectionObserver' in window) {
     root.classList.add('rc-dev');
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
@@ -118,9 +136,9 @@ RECESS_JS = <<'JS'
   function fromHash() { pick(location.hash.slice(1), true); }
   window.addEventListener('hashchange', fromHash); fromHash();
 
-  // click a polaroid to see it big
-  var lb = document.getElementById('lb'), big = lb.querySelector('.rc-p'), at = 0;
-  function show(i) { at = (i + cards.length) % cards.length; big.innerHTML = cards[at].innerHTML; big.setAttribute('style', cards[at].getAttribute('style').replace(/--vt:[^;]*;?/, '')); big.className = 'rc-p' + (cards[at].classList.contains('rc-top') ? ' rc-top' : ''); }
+  // click a photo to see it big
+  var lb = document.getElementById('lb'), big = lb.querySelector('.rc-card'), at = 0;
+  function show(i) { at = (i + cards.length) % cards.length; big.innerHTML = cards[at].querySelector('template').innerHTML; big.setAttribute('style', cards[at].getAttribute('style')); }
   function open(i) { show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lb.querySelector('.x').focus({ preventScroll: true }); }
   function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); cards[at].focus({ preventScroll: true }); }
   cards.forEach(function (c, i) { c.addEventListener('click', function () { open(i); }); });
@@ -136,47 +154,27 @@ RECESS_JS = <<'JS'
 </script>
 JS
 
-# How far off each stack is, used in turn. vt: where the see-through sheet starts (0 = top of the photo, 1 = bottom); dx dy dr: how far it's moved and tilted; bx by br: the same for the back sheet
-SHEETS = [
-  { vt: 0.62, dx: '7px',  dy: '9px',  dr: '.45deg',  bx: '-5px', by: '5px',  br: '-.7deg' },
-  { vt: 0.44, dx: '-8px', dy: '7px',  dr: '-.35deg', bx: '6px',  by: '-4px', br: '.6deg' },
-  { vt: 0.76, dx: '9px',  dy: '12px', dr: '-.5deg',  bx: '-4px', by: '-5px', br: '.5deg' },
-  { vt: 0.55, dx: '-6px', dy: '11px', dr: '.4deg',   bx: '7px',  by: '6px',  br: '-.4deg' },
-  { vt: 0.30, dx: '8px',  dy: '8px',  dr: '.3deg',   bx: '-7px', by: '3px',  br: '-.8deg' }
-]
-shape = lambda do |(file, _, crop)|
-  next crop.split('/').map(&:to_f).reduce(:/) if crop
-  pw, ph = `sips -g pixelWidth -g pixelHeight "#{File.join(SITE, 'images/recess', file)}"`.scan(/pixel(?:Width|Height): (\d+)/).flatten.map(&:to_f)
-  pw / ph
+# How crooked each card's polaroid (t) and stamp (s) are, used in turn
+TILTS = [['-1.1deg', '9deg'], ['.8deg', '-14deg'], ['-.5deg', '22deg'], ['1.3deg', '-6deg'], ['-1.6deg', '15deg']]
+shapes = Hash.new do |h, path|
+  pw, ph = `sips -g pixelWidth -g pixelHeight "#{path}"`.scan(/pixel(?:Width|Height): (\d+)/).flatten.map(&:to_f)
+  h[path] = pw / ph
 end
-left = PICS.map { |p| p + [nil] * (3 - p.size) + [shape.(p)] }   # [file, place, crop, shape]
-pic_rows = []
-until left.empty?
-  pic_rows << LAYOUT[pic_rows.size % LAYOUT.size].flat_map do |spot|
-    next [nil] if spot.zero? || left.empty?
-    next [[left.shift, 1]] if spot == 1
-    wide = left.first(6).index { |p| p[3] > 1.2 }                 # a wide spot waits for a landscape photo; none close by = a normal one and a gap
-    wide ? [[left.delete_at(wide), 2]] : [[left.shift, 1], nil]
-  end
-end
-n = 0
-pic_rows = pic_rows.map do |row|
-  cells = row.map do |c|
-    next '        <div class="rc-cell rc-gap" aria-hidden="true"></div>' unless c
-    (file, place, _, r), span = c
-    path = File.join(SITE, 'images/recess', file)
-    n += 1
-    num = format('%02d', n)
-    city, country = place.split(/,\s*/, 2)
-    word = %(<span class="rc-w" aria-hidden="true">#{city.chars.map { |ch| "<i>#{ch == ' ' ? '&nbsp;' : esc(ch)}</i>" }.join}</span>)
-    photo = %(<span class="rc-ph"><img src="images/recess/#{file}?v=#{File.mtime(path).to_i.to_s(36)}" alt="Photo #{num}, #{esc(place)}" loading="lazy"></span>)
-    small = %(<span class="rc-l"><span>[#{num}]<br>#{esc(country.to_s)}</span><span>Jessica Baker<br>okjess.com</span></span>)
-    order = ->(pic) { n.odd? ? word + pic + small : pic + word + small }
-    sheets = %(<span class="rc-s rc-s1">#{order.(photo)}</span><span class="rc-s rc-s2" aria-hidden="true">#{order.('<span class="rc-ph"></span>')}</span>)
-    off = SHEETS[(n - 1) % SHEETS.size].map { |k, v| "--#{k}:#{v}" }.join(';')
-    %(        <div class="rc-cell" style="--c:#{span}"><button class="rc-p#{' rc-top' if n.odd?}" type="button" style="--r:#{r.round(4)};#{off}" aria-haspopup="dialog">#{sheets}</button></div>)
-  end
-  "      <div class=\"rc-row\">\n#{cells.join("\n")}\n      </div>"
+tiles = PICS.each_with_index.map do |(file, place, year, note), i|
+  src = file.include?('/') ? file : "images/recess/#{file}"
+  path = File.join(SITE, src)
+  r, n = shapes[path], i + 1
+  num = format('%02d', n)
+  city, country = place.split(/,\s*/, 2)
+  url = "#{src}?v=#{File.mtime(path).to_i.to_s(36)}"
+  tilt, turn = TILTS[i % TILTS.size]
+  tilt = "#{(tilt.to_f * 0.55).round(2)}deg" if r > 1.2   # wide photos tilt less, so they stay inside their box
+  line = ->(label, text, cls = nil) { %(<div#{%( class="#{cls}") if cls}><span class="rc-lab">#{label}</span><span class="rc-hand">#{esc(text.to_s)}</span></div>) }
+  card = %(<div class="rc-info"><div class="rc-head"><b>Recess</b><span class="rc-lab">Pics</span></div>) +
+         %(<div class="rc-table">#{line.('Taken by', file.include?('/') ? 'Stand-in photo' : 'Jessica Baker')}#{line.('City', city)}#{line.('Country', country)}#{line.('Year', year, 'half')}#{line.('Photo N°', num, 'half')}#{line.('Notes', note, 'note')}</div>) +
+         %(<span class="rc-stamp" aria-hidden="true"><svg viewBox="-4 -4 98 98"><use href="#rc-mark"/></svg></span></div>) +
+         %(<div class="rc-box"><div class="rc-pol"><img src="#{url}" alt="Photo #{num}, #{esc(place)}"></div><span class="rc-lab">Reference image</span></div>)
+  %(        <button class="rc-t" type="button" style="--r:#{r.round(4)};--t:#{tilt};--s:#{turn}" aria-haspopup="dialog"><img src="#{url}" alt="Photo #{num}, #{esc(place)}" loading="lazy"><template>#{card}</template></button>)
 end.join("\n")
 
 recess = <<~HTML
@@ -200,16 +198,25 @@ recess = <<~HTML
       </div>
     </section>
 
+    <div class="rc-desc">#{DESC}</div>
+
     <!-- Photos are listed in PICS in _build/recess.rb -->
     <section class="rc-set" id="rc-pics" role="tabpanel" aria-label="Pics">
-  #{pic_rows}
+      <div class="rc-grid">
+  #{tiles}
+      </div>
     </section>
     <section class="rc-set out" id="rc-illustrations" role="tabpanel" aria-label="Illustrations" hidden><p class="rc-soon">Coming soon.</p></section>
     <section class="rc-set out" id="rc-designs" role="tabpanel" aria-label="Designs" hidden><p class="rc-soon">Coming soon.</p></section>
   </main>
 
+  <!-- the stamp on the cards: the logo in rough, patchy ink -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <filter id="rc-inkf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.2" result="e"/><feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -8 5.7"/><feComposite in="e" operator="in"/></filter>
+    <g id="rc-mark" filter="url(#rc-inkf)" stroke="#b32217" stroke-width="9" stroke-linecap="round" fill="none"><path d="M45 4V76M9 40H81M30 25L60 55M60 25L30 55M30 55L8 82"/></g>
+  </defs></svg>
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo" aria-hidden="true">
-    <div class="rc-p"></div>
+    <div class="rc-card"></div>
     <button class="x" type="button">Close</button>
     <button class="pv" type="button" aria-label="Previous photo">#{ARROW_SVG}</button>
     <button class="nx" type="button" aria-label="Next photo">#{ARROW_SVG}</button>
@@ -217,6 +224,6 @@ recess = <<~HTML
   #{RECESS_JS}
   #{tail}
 HTML
-recess = title_in_margins(recess)
+recess = title_in_margins(recess).sub('&display=swap"', '&family=Reenie+Beanie&display=swap"').sub('.ag-tile, .rc-p', '.ag-tile, .rc-t')   # the cursor doesn't snap to the photos
 File.write(File.join(SITE, 'recess.html'), arrows(recess))
 puts "recess.html  #{recess.bytesize / 1024} KB"
