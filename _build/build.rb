@@ -88,8 +88,10 @@ ARROW_SVG = %(<svg class="arw" viewBox="0 0 34 20" fill="none" stroke="currentCo
 MOBILE_MENU = File.read(File.join(__dir__, 'mobilemenu.html'), encoding: 'UTF-8')   # phones + tablets: full-screen menu page
 SOUNDS_JS = File.read(File.join(__dir__, 'sounds.html'), encoding: 'UTF-8')   # soft hover ticks and click pops
 SPIN_JS = File.read(File.join(__dir__, 'spin.html'), encoding: 'UTF-8')   # cursor easter egg: circle the mouse and it becomes the spinning logo
-RECESS_LIVE = false   # true = Recess joins the menu and sitemap, and Google may list it. Off while it still has placeholder photos.
-MENU_LINK = %(\n        <li><a href="agency-client-work.html">Agency + Client</a></li>) + (RECESS_LIVE ? %(\n        <li><a href="recess.html">Recess</a></li>) : '')
+PLAY_NAME = 'Room'   # the name of the personal work page (was Recess): its title, photo cards, menu link and address all follow this
+PLAY_SLUG = PLAY_NAME.downcase.gsub(/[^a-z0-9]+/, '-')
+RECESS_LIVE = false   # true = this page joins the menu and sitemap, and Google may list it. Off while it still has placeholder photos.
+MENU_LINK = %(\n        <li><a href="agency-client-work.html">Agency + Client</a></li>) + (RECESS_LIVE ? %(\n        <li><a href="#{PLAY_SLUG}.html">#{PLAY_NAME}</a></li>) : '')
 ICONS = %(<link rel="icon" href="favicon.ico" sizes="48x48">\n<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="icon" href="apple-touch-icon.png" type="image/png" sizes="180x180">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n)   # tab icon = the asterisk logo
 def arrows(s)
   s = s.sub('</head>') { ICONS + '</head>' } unless s.include?('favicon.svg')
@@ -1013,7 +1015,7 @@ SEO = {
   'contact' => ["Contact | Okjess",
               "Get in touch with #{NAME}, an independent graphic designer in Toronto. Now booking projects for 2027.",
               'images/og-image.png'],
-  'recess' => ["Recess | Okjess", "Recess: photos, illustrations and designs #{NAME} makes for fun.", 'images/og-image.png'],
+  PLAY_SLUG => ["#{PLAY_NAME} | Okjess", "#{PLAY_NAME}: photos, illustrations and designs #{NAME} makes for fun.", 'images/og-image.png'],
   '404' => ['Page not found | Okjess', "#{NAME} (Okjess), graphic designer in Toronto.", 'images/og-image.png'],
 }
 P.each do |slug, p|
@@ -1030,7 +1032,7 @@ def seo_head(slug, title, desc, img)
           %(<meta property="og:image" content="#{img.start_with?("http") ? img : DOMAIN + img}">),
           %(<meta name="twitter:card" content="summary_large_image">),
           %(<meta name="author" content="#{NAME}">)]
-  tags << %(<meta name="robots" content="noindex">) if slug == '404' || (slug == 'recess' && !RECESS_LIVE)
+  tags << %(<meta name="robots" content="noindex">) if slug == '404' || (slug == PLAY_SLUG && !RECESS_LIVE)
   if slug == 'index'
     ld = { '@context' => 'https://schema.org', '@type' => 'Person', 'name' => NAME, 'alternateName' => 'Okjess',
            'jobTitle' => 'Graphic Designer', 'url' => DOMAIN, 'email' => 'mailto:hello@okjess.com',
@@ -1053,7 +1055,7 @@ SEO.each do |slug, (title, desc, img)|
   File.write(f, s)
 end
 
-pages = SEO.keys - ['404'] - (RECESS_LIVE ? [] : ['recess'])
+pages = SEO.keys - ['404'] - (RECESS_LIVE ? [] : [PLAY_SLUG])
 File.write(File.join(SITE, 'sitemap.xml'),
   %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n) +
   pages.map { |s| "  <url><loc>#{s == 'index' ? DOMAIN : "#{DOMAIN}#{s}"}</loc></url>" }.join("\n") + "\n</urlset>\n")

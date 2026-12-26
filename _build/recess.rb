@@ -20,7 +20,7 @@ DESC = {
 
 RECESS_CSS = <<CSS
 
-  /* ===== Recess ===== */
+  /* ===== Personal work ===== */
   main { --in: max(var(--pad), 1.95vw); --half: clamp(45px, 6.5vw, 125px); }   /* title, switch and pictures all start in line with the logo */
   /* title on the left, categories on the right, on one line */
   .hero.pt { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 20px; padding: 122px var(--in) 0; }
@@ -121,7 +121,7 @@ RECESS_JS = <<'JS'
     cards.forEach(function (c) { io.observe(c); });
   }
 
-  // the switch: this set clears off, the next one lands. The address remembers it (recess.html#designs)
+  // the switch: this set clears off, the next one lands. The address remembers it (#designs)
   function pick(cat, quick) {
     if (!sets[cat] || cat === now) return;
     var from = sets[now], to = sets[cat]; now = cat;
@@ -178,7 +178,7 @@ tiles = PICS.each_with_index.map do |(file, place, year, note), i|
   tilt, turn = TILTS[i % TILTS.size]
   tilt = "#{(tilt.to_f * 0.55).round(2)}deg" if r > 1.2   # wide photos tilt less, so they stay inside their box
   line = ->(label, text, cls = nil) { %(<div#{%( class="#{cls}") if cls}><span class="rc-lab">#{label}</span><span class="rc-hand">#{esc(text.to_s)}</span></div>) }
-  card = %(<div class="rc-info"><div class="rc-head"><b>Recess</b><span class="rc-lab">Pics</span></div>) +
+  card = %(<div class="rc-info"><div class="rc-head"><b>#{PLAY_NAME}</b><span class="rc-lab">Pics</span></div>) +
          %(<div class="rc-table">#{line.('Taken by', file.include?('/') ? 'Stand-in photo' : 'Jessica Baker')}#{line.('City', city)}#{line.('Country', country)}#{line.('Year', year, 'half')}#{line.('Photo N°', num, 'half')}#{line.('Notes', note, 'note')}</div>) +
          %(<span class="rc-stamp" aria-hidden="true"><svg viewBox="0 0 90 90"><use href="#rc-mark"/></svg></span></div>) +
          %(<div class="rc-box"><div class="rc-pol"><img src="#{url}" alt="Photo #{num}, #{esc(place)}"></div><span class="rc-lab">Reference image</span></div>)
@@ -186,7 +186,7 @@ tiles = PICS.each_with_index.map do |(file, place, year, note), i|
 end.join("\n")
 
 recess = <<~HTML
-  #{page_head('Recess | Okjess').rstrip}
+  #{page_head("#{PLAY_NAME} | Okjess").rstrip}
   #{EXTRA_CSS.rstrip}
   #{LIGHTBOX_CSS.rstrip}
   #{RECESS_CSS.rstrip}
@@ -198,7 +198,7 @@ recess = <<~HTML
 
   <main id="top">
     <section class="hero pt">
-      #{wordmark('Recess', 'Agency + Client Work')}
+      #{wordmark(PLAY_NAME, 'Agency + Client Work')}
       <div class="rc-switch" role="tablist" aria-label="Category">
         <button type="button" role="tab" data-cat="pics" aria-controls="rc-pics" aria-selected="true">Pics</button>
         <button type="button" role="tab" data-cat="illustrations" aria-controls="rc-illustrations" aria-selected="false" tabindex="-1">Illustrations</button>
@@ -208,7 +208,7 @@ recess = <<~HTML
 
     <div class="rc-desc">#{DESC.map { |cat, lines| %(<p data-cat="#{cat}"#{" hidden" unless cat == "pics"}>#{lines.map { |l| "<span>#{esc(l)} </span>" }.join}</p>) }.join}</div>
 
-    <!-- Photos are listed in PICS in _build/recess.rb -->
+    <!-- Photos are listed in PICS in the build folder -->
     <section class="rc-set" id="rc-pics" role="tabpanel" aria-label="Pics">
       <div class="rc-grid">
   #{tiles}
@@ -244,5 +244,5 @@ recess = <<~HTML
   #{tail}
 HTML
 recess = title_in_margins(recess).sub('&display=swap"', '&family=Reenie+Beanie&display=swap"').sub('.ag-tile, .rc-p', '.ag-tile, .rc-t')   # the cursor doesn't snap to the photos
-File.write(File.join(SITE, 'recess.html'), arrows(recess))
-puts "recess.html  #{recess.bytesize / 1024} KB"
+File.write(File.join(SITE, "#{PLAY_SLUG}.html"), arrows(recess))
+puts "#{PLAY_SLUG}.html  #{recess.bytesize / 1024} KB"
