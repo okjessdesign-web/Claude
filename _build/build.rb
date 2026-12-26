@@ -703,6 +703,7 @@ HTML
 # Titles that line up with the gallery below them: sized to the space inside the page margins instead of the whole screen (Agency + Client, Recess)
 def title_in_margins(html)
   [["var vw = document.documentElement.clientWidth;\n", "var vw = document.documentElement.clientWidth, sec = box.closest('.hero.pt');\n      if (sec) { var pc = getComputedStyle(sec); vw = sec.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight); }\n"],
+   ["      var capM = ", "      if (sec) size = Math.max(size * 0.52, Math.min(size, 54));   // about half the full width, so the work comes first; phones keep their size\n      var capM = "],
    ["(capped ? 16 : 0)", "(capped && !sec ? 16 : 0)"]].reduce(html) { |h, (a, b)| h.include?(a) ? h.sub(a) { b } : abort("title_in_margins: #{a}") }
 end
 acw = title_in_margins(acw)
