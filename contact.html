@@ -344,6 +344,7 @@
   }
 
   /* ===== Contact page: built from the same parts as the work pages ===== */
+  .hero.pt { padding: 122px max(var(--pad), 1.95vw) 0; }   /* same title size and place as Agency + Client and Recess, in line with the text below */
   .ct-sec { border-top: var(--hair); }
   .ct-head { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.4vw, 58px); letter-spacing: -0.05em; line-height: 1; color: var(--fg); max-width: 13em; text-wrap: balance; }
   .ct-sub { margin-top: 18px; color: var(--ink); }
@@ -377,6 +378,7 @@
   .ct-err a { text-decoration: underline; }
   @media (max-width: 760px) {
     .ct-form { grid-template-columns: 1fr; gap: 30px; }
+    .hero.pt { padding-top: 104px; }
     .ct-head { font-size: 26px; }
   }
 </style>
@@ -504,13 +506,15 @@
       var first = ctx.measureText(ch[0].textContent), last = ctx.measureText(ch[ch.length - 1].textContent);
       var span = ch[ch.length - 1].getBoundingClientRect().left - ch[0].getBoundingClientRect().left;
       var ink = span + last.actualBoundingBoxRight + first.actualBoundingBoxLeft;   // width of the ink at 100px
-      var vw = document.documentElement.clientWidth;
+      var vw = document.documentElement.clientWidth, sec = box.closest('.hero.pt');
+      if (sec) { var pc = getComputedStyle(sec); vw = sec.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight); }
       var size = vw * (parseFloat(box.getAttribute('data-w')) || 1) * 100 / ink;   // data-w: share of the screen width the name should span
       var ref = box.getAttribute('data-ref');                                    // data-ref: size the title as if it read this text (Contact matches Agency + Client Work)
       if (ref) { var rf = ctx.measureText(ref[0]), rl = ctx.measureText(ref[ref.length - 1]); size = vw * 100 / (ctx.measureText(ref.slice(0, -1)).width - 6 * (ref.length - 1) + rl.actualBoundingBoxRight + rf.actualBoundingBoxLeft); }
+      if (sec) size = Math.max(size * 0.52, Math.min(size, 54));   // about half the full width, so the work comes first; phones keep their size
       var capM = parseFloat(box.getAttribute('data-max-m'));                      // data-max-m: largest size on phones, so page titles stay modest there
       var capped = capM && vw <= 760 && size > capM; if (capped) size = capM;
-      var pad = box.hasAttribute('data-pad') ? vw * 0.0195 : (capped ? 16 : 0);                  // data-pad: line up with the page margin instead of the very edge
+      var pad = box.hasAttribute('data-pad') ? vw * 0.0195 : (capped && !sec ? 16 : 0);                  // data-pad: line up with the page margin instead of the very edge
       box.style.fontSize = size + 'px';
       word.style.marginLeft = (first.actualBoundingBoxLeft * size / 100 + pad) + 'px';
       var base = word.querySelector('.bl').getBoundingClientRect().top - word.getBoundingClientRect().top;

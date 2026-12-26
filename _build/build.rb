@@ -780,6 +780,7 @@ end
 CONTACT_CSS = <<CSS
 
   /* ===== Contact page: built from the same parts as the work pages ===== */
+  .hero.pt { padding: 122px max(var(--pad), 1.95vw) 0; }   /* same title size and place as Agency + Client and Recess, in line with the text below */
   .ct-sec { border-top: var(--hair); }
   .ct-head { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.4vw, 58px); letter-spacing: -0.05em; line-height: 1; color: var(--fg); max-width: 13em; text-wrap: balance; }
   .ct-sub { margin-top: 18px; color: var(--ink); }
@@ -813,6 +814,7 @@ CONTACT_CSS = <<CSS
   .ct-err a { text-decoration: underline; }
   @media (max-width: 760px) {
     .ct-form { grid-template-columns: 1fr; gap: 30px; }
+    .hero.pt { padding-top: 104px; }
     .ct-head { font-size: 26px; }
   }
 CSS
@@ -906,6 +908,7 @@ contact = <<~HTML
 
   #{PAGE_TAIL.sub(%r{  <div class="f-mid">.*?\n  </div>\n(?=    <div class="wmbox")}m, '').sub('</body>') { CONTACT_JS + '</body>' }}
 HTML
+contact = title_in_margins(contact)
 File.write(File.join(SITE, 'contact.html'), arrows(contact))
 puts "contact.html  #{contact.bytesize / 1024} KB"
 
