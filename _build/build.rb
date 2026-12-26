@@ -585,18 +585,24 @@ KIND = {
 ACW_CSS = <<CSS
 
   /* ===== Agency + Client Work: gallery rows ===== */
-  .ag-rows { --gap: 10px; padding: 0 var(--pad); margin: 2vw 0 8vw; display: flex; flex-direction: column; gap: 44px; }
+  .ag-rows { --gap: 14px; padding: 0 var(--pad); margin: 2vw 0 8vw; display: flex; flex-direction: column; gap: 44px; }
   .ag-row { display: flex; align-items: flex-start; gap: var(--gap); }
   .ag-tile { flex: var(--r) 1 0; min-width: 0; display: block; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; text-align: left; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
   .ag-tile img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; background: #c4c4c4; }
-  .ag-tile .nm { display: block; margin-top: 9px; font-family: var(--label); font-weight: 500; font-size: 14px; line-height: 1.3; color: var(--ink); }
-  .ag-tile .nm span { display: block; }
+  /* number on the left, title + type on the right, in the same type as the homepage project titles and tags */
+  .ag-tile .nm { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 12px;
+                 font-family: var(--label); font-weight: 500; font-size: 14px; line-height: 1.3; text-transform: uppercase; color: var(--ink); }
+  .ag-tile .nm::before { content: attr(data-n); color: var(--fg); }
+  .ag-tile .nm > span { text-align: right; text-wrap: balance; }
+  .ag-tile .nm small { display: block; margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--fg); }
   .ag-tile:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
   @media (max-width: 760px) {   /* phones: PHONE_ROWS, one or two pictures to a row */
-    .ag-rows { --gap: 8px; flex-flow: row wrap; align-items: flex-start; gap: 26px var(--gap); margin: 0 0 64px; }
+    .ag-rows { --gap: 12px; flex-flow: row wrap; align-items: flex-start; gap: 26px var(--gap); margin: 0 0 64px; }
     .ag-row { display: contents; }
     .ag-tile { order: var(--o); flex: 0 0 calc((100% - var(--g) * var(--gap)) * var(--share)); }
-    .ag-tile .nm { margin-top: 7px; font-size: 13px; }
+    .ag-tile .nm { align-items: flex-start; gap: 8px; margin-top: 9px; font-size: 12px; }
+    .ag-tile .nm::before { content: attr(data-m); }   /* phones run in their own order, so they get their own numbers */
+    .ag-tile .nm small { margin-top: 2px; font-size: 11px; }
   }
   /* the opened picture, with its text beside it (under it on upright tablets and phones) */
   .lb { touch-action: none; }
@@ -620,13 +626,14 @@ ACW_CSS = <<CSS
   }
 CSS
 
+num = ->(list, c) { format('%02d', list.flatten.index(c) + 1) }   # 01, 02, 03... in reading order
 rows = ROWS.map do |row|
   cells = row.map do |c|
     pw, ph, title, desc, credit = AGENCY[c]
     o = PHONE_ROWS.index { |r| r.include?(c) }; mates = PHONE_ROWS[o]
     share = (pw.to_f / ph / mates.sum { |m| AGENCY[m][0].to_f / AGENCY[m][1] }).floor(4)
     v = File.mtime(File.join(SITE, 'images/agency', "#{c}.jpg")).to_i.to_s(36)
-    %(        <button class="ag-tile" type="button" style="--r:#{(pw.to_f / ph).round(4)}; --o:#{o}; --g:#{mates.size - 1}; --share:#{share}" data-big="#{(pw * 1.15).round}" data-t="#{esc(title)}" data-d="#{esc(desc)}" data-c="#{esc(credit || '')}" aria-haspopup="dialog"><img src="images/agency/#{c}.jpg?v=#{v}" width="#{pw}" height="#{ph}" alt="" loading="lazy"><span class="nm">#{esc(title)}<span>#{esc(KIND[c])}</span></span></button>)
+    %(        <button class="ag-tile" type="button" style="--r:#{(pw.to_f / ph).round(4)}; --o:#{PHONE_ROWS.flatten.index(c)}; --g:#{mates.size - 1}; --share:#{share}" data-big="#{(pw * 1.15).round}" data-t="#{esc(title)}" data-d="#{esc(desc)}" data-c="#{esc(credit || '')}" aria-haspopup="dialog"><img src="images/agency/#{c}.jpg?v=#{v}" width="#{pw}" height="#{ph}" alt="" loading="lazy"><span class="nm" data-n="#{num.(ROWS, c)}" data-m="#{num.(PHONE_ROWS, c)}"><span>#{esc(title)}<small>#{esc(KIND[c])}</small></span></span></button>)
   end
   "      <div class=\"ag-row\">\n#{cells.join("\n")}\n      </div>"
 end.join("\n")
