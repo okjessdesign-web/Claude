@@ -553,13 +553,12 @@ AGENCY = {
     'TBK Creative, with Simon Dunford'],
 }
 # The layout, row by row. Every row fills the page and its pictures share one height, never cropped.
-ROWS = [
-  %w[powerade-tent powerade-sign],
-  %w[welchs-mixed-fruit whynot-pilot-cards liquid-iv-kiosk],
-  %w[cutwater-wristbands cutwater-patches],
-  %w[good-company-halloween liquid-iv-booth-render],
-  %w[saturn-character-sheet ready-force],
-  %w[tresemme libro],
+ROWS = [   # more pictures in a row = a thinner row
+  %w[powerade-tent powerade-sign welchs-mixed-fruit],
+  %w[tresemme ready-force],
+  %w[good-company-halloween whynot-pilot-cards liquid-iv-kiosk],
+  %w[saturn-character-sheet cutwater-wristbands],
+  %w[liquid-iv-booth-render cutwater-patches libro],
 ]
 # The same pictures on phones: one or two to a row
 PHONE_ROWS = [
