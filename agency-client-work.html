@@ -360,7 +360,8 @@
   @media (max-width: 760px) { .lb img { max-width: calc(100vw - 32px); max-height: calc(100vh - 160px); } .lb .pv, .lb .nx { top: auto; bottom: 8px; transform: none; } }
 
   /* ===== Agency + Client Work: gallery rows ===== */
-  .ag-rows { --gap: 14px; padding: 0 var(--pad); margin: 2vw 0 8vw; display: flex; flex-direction: column; gap: 44px; }
+  .hero.pt { padding: 122px var(--pad) 0; }   /* snug under the header, like the work pages */
+  .ag-rows { --gap: 14px; padding: 0 var(--pad); margin: 1.8vw 0 8vw; display: flex; flex-direction: column; gap: 44px; }
   .ag-row { display: flex; align-items: flex-start; gap: var(--gap); }
   .ag-tile { flex: var(--r) 1 0; min-width: 0; display: block; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; text-align: left; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
   .ag-tile img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; background: #c4c4c4; }
@@ -372,7 +373,8 @@
   .ag-tile .nm small { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.4; color: var(--fg); }
   .ag-tile:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
   @media (max-width: 760px) {   /* phones: PHONE_ROWS, one or two pictures to a row */
-    .ag-rows { --gap: 12px; flex-flow: row wrap; align-items: flex-start; gap: 26px var(--gap); margin: 0 0 64px; }
+    .ag-rows { --gap: 12px; flex-flow: row wrap; align-items: flex-start; gap: 26px var(--gap); margin: 18px 0 64px; }
+    .hero.pt { padding-top: 104px; }
     .ag-row { display: contents; }
     .ag-tile { order: var(--o); flex: 0 0 calc((100% - var(--g) * var(--gap)) * var(--share)); }
     .ag-tile .nm { align-items: flex-start; gap: 8px; margin-top: 9px; font-size: 11px; }
@@ -568,13 +570,14 @@
       var first = ctx.measureText(ch[0].textContent), last = ctx.measureText(ch[ch.length - 1].textContent);
       var span = ch[ch.length - 1].getBoundingClientRect().left - ch[0].getBoundingClientRect().left;
       var ink = span + last.actualBoundingBoxRight + first.actualBoundingBoxLeft;   // width of the ink at 100px
-      var vw = document.documentElement.clientWidth;
+      var vw = document.documentElement.clientWidth, sec = box.closest('.hero.pt');
+      if (sec) { var pc = getComputedStyle(sec); vw = sec.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight); }
       var size = vw * (parseFloat(box.getAttribute('data-w')) || 1) * 100 / ink;   // data-w: share of the screen width the name should span
       var ref = box.getAttribute('data-ref');                                    // data-ref: size the title as if it read this text (Contact matches Agency + Client Work)
       if (ref) { var rf = ctx.measureText(ref[0]), rl = ctx.measureText(ref[ref.length - 1]); size = vw * 100 / (ctx.measureText(ref.slice(0, -1)).width - 6 * (ref.length - 1) + rl.actualBoundingBoxRight + rf.actualBoundingBoxLeft); }
       var capM = parseFloat(box.getAttribute('data-max-m'));                      // data-max-m: largest size on phones, so page titles stay modest there
       var capped = capM && vw <= 760 && size > capM; if (capped) size = capM;
-      var pad = box.hasAttribute('data-pad') ? vw * 0.0195 : (capped ? 16 : 0);                  // data-pad: line up with the page margin instead of the very edge
+      var pad = box.hasAttribute('data-pad') ? vw * 0.0195 : (capped && !sec ? 16 : 0);                  // data-pad: line up with the page margin instead of the very edge
       box.style.fontSize = size + 'px';
       word.style.marginLeft = (first.actualBoundingBoxLeft * size / 100 + pad) + 'px';
       var base = word.querySelector('.bl').getBoundingClientRect().top - word.getBoundingClientRect().top;

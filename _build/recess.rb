@@ -14,15 +14,17 @@ RECESS_CSS = <<CSS
 
   /* ===== Recess ===== */
   main { --in: max(var(--pad), 1.95vw); }   /* title, switch and pictures all start in line with the logo */
-  .hero.pt { padding-left: var(--in); padding-right: var(--in); }
-  .rc-switch { display: flex; flex-wrap: wrap; gap: 4px 26px; padding: 0 var(--in); margin: 1vw 0 5vw; }
+  /* title on the left, categories on the right, on one line */
+  .hero.pt { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 20px; padding: 122px var(--in) 0; }
+  .hero.pt .wmbox { width: auto; flex: none; padding-right: .08em; }   /* room for the last letter, which the tight spacing would cut off */
+  .rc-switch { display: flex; flex-wrap: wrap; gap: 4px 26px; }
   .rc-switch button { padding: 4px 0; border: 0; background: none; color: var(--ink); opacity: .38; cursor: pointer; transition: opacity .3s ease, color .3s ease;
                       font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2.3vw, 38px); line-height: 1.1; letter-spacing: -0.015em; }
   .rc-switch button:hover { opacity: .75; }
   .rc-switch button[aria-selected="true"] { color: var(--fg); opacity: 1; }
   .rc-switch button:focus-visible, .rc-p:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 
-  .rc-set { padding: 0 var(--in); margin-bottom: 9vw; transition: opacity .35s ease; }
+  .rc-set { padding: 0 var(--in); margin: 2.6vw 0 9vw; transition: opacity .35s ease; }
   .rc-set[hidden] { display: none; }
   .rc-set.out { opacity: 0; }
   .rc-soon { min-height: 38vh; font-family: var(--mono); font-size: 12px; line-height: 1.6; text-transform: uppercase; color: var(--ink); }
@@ -56,8 +58,9 @@ RECESS_CSS = <<CSS
   .lb .rc-ph img { max-width: none; max-height: none; transform: none; }
 
   @media (max-width: 760px) {
-    .rc-switch { gap: 2px 18px; margin: 0 0 36px; }
-    .rc-set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 20px; align-items: start; margin-bottom: 72px; }
+    .hero.pt { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 104px; }
+    .rc-switch { gap: 2px 18px; }
+    .rc-set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 20px; align-items: start; margin: 26px 0 72px; }
     .rc-row { display: contents; }
     .rc-gap { display: none; }
     .rc-soon { grid-column: 1 / -1; }
@@ -166,13 +169,12 @@ recess = <<~HTML
   <main id="top">
     <section class="hero pt">
       #{wordmark('Recess', 'Agency + Client Work')}
+      <div class="rc-switch" role="tablist" aria-label="Category">
+        <button type="button" role="tab" data-cat="pics" aria-controls="rc-pics" aria-selected="true">Pics</button>
+        <button type="button" role="tab" data-cat="illustrations" aria-controls="rc-illustrations" aria-selected="false" tabindex="-1">Illustrations</button>
+        <button type="button" role="tab" data-cat="designs" aria-controls="rc-designs" aria-selected="false" tabindex="-1">Designs</button>
+      </div>
     </section>
-
-    <div class="rc-switch" role="tablist" aria-label="Category">
-      <button type="button" role="tab" data-cat="pics" aria-controls="rc-pics" aria-selected="true">Pics</button>
-      <button type="button" role="tab" data-cat="illustrations" aria-controls="rc-illustrations" aria-selected="false" tabindex="-1">Illustrations</button>
-      <button type="button" role="tab" data-cat="designs" aria-controls="rc-designs" aria-selected="false" tabindex="-1">Designs</button>
-    </div>
 
     <!-- Photos are listed in PICS in _build/recess.rb -->
     <section class="rc-set" id="rc-pics" role="tabpanel" aria-label="Pics">
@@ -191,5 +193,6 @@ recess = <<~HTML
   #{RECESS_JS}
   #{tail}
 HTML
+recess = title_in_margins(recess)
 File.write(File.join(SITE, 'recess.html'), arrows(recess))
 puts "recess.html  #{recess.bytesize / 1024} KB"

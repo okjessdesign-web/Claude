@@ -585,7 +585,8 @@ KIND = {
 ACW_CSS = <<CSS
 
   /* ===== Agency + Client Work: gallery rows ===== */
-  .ag-rows { --gap: 14px; padding: 0 var(--pad); margin: 2vw 0 8vw; display: flex; flex-direction: column; gap: 44px; }
+  .hero.pt { padding: 122px var(--pad) 0; }   /* snug under the header, like the work pages */
+  .ag-rows { --gap: 14px; padding: 0 var(--pad); margin: 1.8vw 0 8vw; display: flex; flex-direction: column; gap: 44px; }
   .ag-row { display: flex; align-items: flex-start; gap: var(--gap); }
   .ag-tile { flex: var(--r) 1 0; min-width: 0; display: block; padding: 0; border: 0; border-radius: 0; background: none; font: inherit; text-align: left; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
   .ag-tile img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: cover; background: #c4c4c4; }
@@ -597,7 +598,8 @@ ACW_CSS = <<CSS
   .ag-tile .nm small { display: block; margin-top: 2px; font-size: 10.5px; line-height: 1.4; color: var(--fg); }
   .ag-tile:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
   @media (max-width: 760px) {   /* phones: PHONE_ROWS, one or two pictures to a row */
-    .ag-rows { --gap: 12px; flex-flow: row wrap; align-items: flex-start; gap: 26px var(--gap); margin: 0 0 64px; }
+    .ag-rows { --gap: 12px; flex-flow: row wrap; align-items: flex-start; gap: 26px var(--gap); margin: 18px 0 64px; }
+    .hero.pt { padding-top: 104px; }
     .ag-row { display: contents; }
     .ag-tile { order: var(--o); flex: 0 0 calc((100% - var(--g) * var(--gap)) * var(--share)); }
     .ag-tile .nm { align-items: flex-start; gap: 8px; margin-top: 9px; font-size: 11px; }
@@ -698,6 +700,12 @@ acw = <<~HTML
 
   #{tail}
 HTML
+# Titles that line up with the gallery below them: sized to the space inside the page margins instead of the whole screen (Agency + Client, Recess)
+def title_in_margins(html)
+  [["var vw = document.documentElement.clientWidth;\n", "var vw = document.documentElement.clientWidth, sec = box.closest('.hero.pt');\n      if (sec) { var pc = getComputedStyle(sec); vw = sec.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight); }\n"],
+   ["(capped ? 16 : 0)", "(capped && !sec ? 16 : 0)"]].reduce(html) { |h, (a, b)| h.include?(a) ? h.sub(a) { b } : abort("title_in_margins: #{a}") }
+end
+acw = title_in_margins(acw)
 File.write(File.join(SITE, 'agency-client-work.html'), arrows(acw))
 puts "agency-client-work.html  #{acw.bytesize / 1024} KB"
 
