@@ -13,7 +13,7 @@ PICS = (%w[seekers/img/forest-poster.jpg corbeau/img/photo-cheers.jpg noko/img/a
 
 # The description under the title, one per category. Three lines each; keep a line under about 36 letters so it fits on a phone
 DESC = {
-  'pics'          => ['Photos from trips, walks and', 'ordinary days. Taken for fun,', 'kept because I like them.'],
+  'pics'          => ['Photos from trips, walks and', 'ordinary days. Taken for fun,', 'kept for good.'],
   'illustrations' => ['Drawings with no client and no', 'deadline. Just me, a blank page', 'and whatever is on my mind.'],
   'designs'       => ['Posters and other things I made', 'for myself. No brief, no rounds of', 'feedback, just play.']
 }
