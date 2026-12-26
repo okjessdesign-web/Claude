@@ -11,8 +11,12 @@ PICS = (%w[seekers/img/forest-poster.jpg corbeau/img/photo-cheers.jpg noko/img/a
            corbeau/img/photo-cocktail.jpg noko/img/animal-orca.jpg corbeau/img/photo-lounge.jpg noko/img/animal-cougar.jpg seekers/img/traveller-hiker.jpg noko/img/animal-puffin.jpg
            noko/img/animal-caribou.jpg noko/img/animal-turtle.jpg noko/img/animal-pika.jpg noko/img/animal-bobolink.jpg noko/img/animal-ferret.jpg] * 3).first(42).map { |file| [file, 'City, Country', 'Year', 'A note about this one'] }
 
-# The description under the title. Empty for now: the space is held for it
-DESC = ''
+# The description under the title, one per category. Three lines each; keep a line under about 36 letters so it fits on a phone
+DESC = {
+  'pics'          => ['Photos from trips, walks and', 'ordinary days. Taken for fun,', 'kept because I like them.'],
+  'illustrations' => ['Drawings with no client and no', 'deadline. Just me, a blank page', 'and whatever is on my mind.'],
+  'designs'       => ['Posters and other things I made', 'for myself. No brief, no rounds of', 'feedback, just play.']
+}
 
 RECESS_CSS = <<CSS
 
@@ -30,7 +34,9 @@ RECESS_CSS = <<CSS
   .rc-switch button:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }   /* keyboard only: an underline instead of a box */
   .rc-t:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
 
-  .rc-desc { min-height: clamp(210px, 25vw, 480px); max-width: 520px; margin: 20px var(--in) 0; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; text-transform: uppercase; color: var(--fg); }   /* keeps its space even while it's empty */
+  .rc-desc { min-height: clamp(210px, 25vw, 480px); margin: 20px var(--in) 0; transition: opacity .35s ease; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--fg); }   /* same type as the homepage intro; the height keeps the gap above the photos */
+  .rc-desc.out { opacity: 0; }
+  .rc-desc span { display: block; }
   .rc-set { padding: 0 var(--in); margin: 2.6vw 0 9vw; transition: opacity .35s ease; }
   .rc-set[hidden] { display: none; }
   .rc-set.out { opacity: 0; }
@@ -104,7 +110,7 @@ RECESS_JS = <<'JS'
 (function () {
   var root = document.documentElement, tabs = [].slice.call(document.querySelectorAll('.rc-switch button'));
   var sets = {}; tabs.forEach(function (t) { sets[t.dataset.cat] = document.getElementById('rc-' + t.dataset.cat); });
-  var now = 'pics', busy;
+  var now = 'pics', busy, desc = document.querySelector('.rc-desc');
 
   // photos develop when they first come into view
   var cards = [].slice.call(document.querySelectorAll('.rc-t'));
@@ -119,11 +125,12 @@ RECESS_JS = <<'JS'
     if (!sets[cat] || cat === now) return;
     var from = sets[now], to = sets[cat]; now = cat;
     tabs.forEach(function (t) { var on = t.dataset.cat === cat; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-    from.classList.add('out');
+    from.classList.add('out'); desc.classList.add('out');
     clearTimeout(busy);
     busy = setTimeout(function () {
       for (var k in sets) { sets[k].hidden = sets[k] !== to; sets[k].classList.toggle('out', true); }
-      void to.offsetWidth; to.classList.remove('out');
+      [].forEach.call(desc.children, function (p) { p.hidden = p.dataset.cat !== cat; });
+      void to.offsetWidth; to.classList.remove('out'); desc.classList.remove('out');
     }, quick ? 0 : 350);
   }
   tabs.forEach(function (t, i) {
@@ -198,7 +205,7 @@ recess = <<~HTML
       </div>
     </section>
 
-    <div class="rc-desc">#{DESC}</div>
+    <div class="rc-desc">#{DESC.map { |cat, lines| %(<p data-cat="#{cat}"#{" hidden" unless cat == "pics"}>#{lines.map { |l| "<span>#{esc(l)} </span>" }.join}</p>) }.join}</div>
 
     <!-- Photos are listed in PICS in _build/recess.rb -->
     <section class="rc-set" id="rc-pics" role="tabpanel" aria-label="Pics">
