@@ -28,7 +28,7 @@ PATCHES = [
    "      if (rd !== red) { red = rd; cursor.classList.toggle('red', rd); }\n" \
    "      tx = px; ty = py;\n" \
    "      var m = (!inWorks && el && el.closest) ? el.closest('a:not(.work), button, label, input, textarea, select') : null;\n" \
-   "      if (m && m.closest('.shot, .lb, .ag-tile')) m = null;\n" \
+   "      if (m && m.closest('.shot, .lb, .ag-tile, .rc-p')) m = null;\n" \
    "      if (!m && mag && !inWorks && !mag.matches('label, input, textarea, select')) {   // sticky: stay locked until the pointer is clearly past the link\n" \
    "        var sr = mag.getBoundingClientRect(); if (px > sr.left - 10 && px < sr.right + 10 && py > sr.top - 10 && py < sr.bottom + 10) m = mag;\n" \
    "      }\n" \
@@ -88,7 +88,8 @@ ARROW_SVG = %(<svg class="arw" viewBox="0 0 34 20" fill="none" stroke="currentCo
 MOBILE_MENU = File.read(File.join(__dir__, 'mobilemenu.html'), encoding: 'UTF-8')   # phones + tablets: full-screen menu page
 SOUNDS_JS = File.read(File.join(__dir__, 'sounds.html'), encoding: 'UTF-8')   # soft hover ticks and click pops
 SPIN_JS = File.read(File.join(__dir__, 'spin.html'), encoding: 'UTF-8')   # cursor easter egg: circle the mouse and it becomes the spinning logo
-MENU_LINK = %(\n        <li><a href="agency-client-work.html">Agency + Client</a></li>)
+RECESS_LIVE = false   # true = Recess joins the menu and sitemap, and Google may list it. Off while it still has placeholder photos.
+MENU_LINK = %(\n        <li><a href="agency-client-work.html">Agency + Client</a></li>) + (RECESS_LIVE ? %(\n        <li><a href="recess.html">Recess</a></li>) : '')
 ICONS = %(<link rel="icon" href="favicon.ico" sizes="48x48">\n<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="icon" href="apple-touch-icon.png" type="image/png" sizes="180x180">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n)   # tab icon = the asterisk logo
 def arrows(s)
   s = s.sub('</head>') { ICONS + '</head>' } unless s.include?('favicon.svg')
@@ -985,6 +986,8 @@ HTML
 File.write(File.join(SITE, '404.html'), arrows(nf))
 puts "404.html  #{nf.bytesize / 1024} KB"
 
+eval(File.read(File.join(__dir__, 'recess.rb'), encoding: 'UTF-8'), binding, '_build/recess.rb')   # the Recess page
+
 # ===== SEO: a title, description, link preview and canonical address for each page; plus sitemap.xml and robots.txt =====
 DOMAIN = 'https://okjess.com/'
 NAME = 'Jessica Baker'
@@ -998,6 +1001,7 @@ SEO = {
   'contact' => ["Contact | Okjess",
               "Get in touch with #{NAME}, an independent graphic designer in Toronto. Now booking projects for 2027.",
               'images/og-image.png'],
+  'recess' => ["Recess | Okjess", "Recess: photos, illustrations and designs #{NAME} makes for fun.", 'images/og-image.png'],
   '404' => ['Page not found | Okjess', "#{NAME} (Okjess), graphic designer in Toronto.", 'images/og-image.png'],
 }
 P.each do |slug, p|
@@ -1014,7 +1018,7 @@ def seo_head(slug, title, desc, img)
           %(<meta property="og:image" content="#{img.start_with?("http") ? img : DOMAIN + img}">),
           %(<meta name="twitter:card" content="summary_large_image">),
           %(<meta name="author" content="#{NAME}">)]
-  tags << %(<meta name="robots" content="noindex">) if slug == '404'
+  tags << %(<meta name="robots" content="noindex">) if slug == '404' || (slug == 'recess' && !RECESS_LIVE)
   if slug == 'index'
     ld = { '@context' => 'https://schema.org', '@type' => 'Person', 'name' => NAME, 'alternateName' => 'Okjess',
            'jobTitle' => 'Graphic Designer', 'url' => DOMAIN, 'email' => 'mailto:hello@okjess.com',
@@ -1037,7 +1041,7 @@ SEO.each do |slug, (title, desc, img)|
   File.write(f, s)
 end
 
-pages = SEO.keys - ['404']
+pages = SEO.keys - ['404'] - (RECESS_LIVE ? [] : ['recess'])
 File.write(File.join(SITE, 'sitemap.xml'),
   %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n) +
   pages.map { |s| "  <url><loc>#{s == 'index' ? DOMAIN : "#{DOMAIN}#{s}"}</loc></url>" }.join("\n") + "\n</urlset>\n")

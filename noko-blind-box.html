@@ -720,7 +720,7 @@
       if (rd !== red) { red = rd; cursor.classList.toggle('red', rd); }
       tx = px; ty = py;
       var m = (!inWorks && el && el.closest) ? el.closest('a:not(.work), button, label, input, textarea, select') : null;
-      if (m && m.closest('.shot, .lb, .ag-tile')) m = null;
+      if (m && m.closest('.shot, .lb, .ag-tile, .rc-p')) m = null;
       if (!m && mag && !inWorks && !mag.matches('label, input, textarea, select')) {   // sticky: stay locked until the pointer is clearly past the link
         var sr = mag.getBoundingClientRect(); if (px > sr.left - 10 && px < sr.right + 10 && py > sr.top - 10 && py < sr.bottom + 10) m = mag;
       }
