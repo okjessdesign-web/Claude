@@ -13,9 +13,9 @@ PICS = (%w[seekers/img/forest-poster.jpg corbeau/img/photo-cheers.jpg noko/img/a
 
 # The description under the title, one per category. Three lines each; keep a line under about 36 letters so it fits on a phone
 DESC = {
-  'pics'          => ["A collection of photos I've", 'taken on trips, on walks', 'and on ordinary days.'],
-  'illustrations' => ['Drawings I make for myself.', 'Some are quick sketches and', 'some are finished pieces.'],
-  'designs'       => ['Posters and other personal', 'projects I design outside', 'of my client work.']
+  'pics'          => ['A collection', "of photos I've", 'taken on trips.'],
+  'illustrations' => ['Drawings', 'I make', 'for myself.'],
+  'designs'       => ['Posters and', 'other personal', 'projects.']
 }
 
 RECESS_CSS = <<CSS
