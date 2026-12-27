@@ -87,7 +87,7 @@ PICS = [
   ['porto-03.jpg', 'Porto', 'Portugal', '2026', "Framed by Justin", 'Handed off'],   # DSCF0465
   ['porto-24.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0526
   ['porto-25.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0527
-  ['porto-35.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0540
+  ['porto-35.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0540, trimmed on the left and bottom to lose an elbow
   ['porto-28.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0557
   ['porto-05.jpg', 'Porto', 'Portugal', '2026', "Layers into Porto. No people, just hanging laundry"],   # DSCF0583
   ['porto-06.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0586
