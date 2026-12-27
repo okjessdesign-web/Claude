@@ -114,6 +114,32 @@ DESC = {
   'designs'       => ['Posters, packaging,', 'and other small', 'personal projects.']
 }
 
+# The drawings, cut out and stuck to the wall. Pictures are in images/illustrations/, their scissor lines in _build/illustrations.json (made with _build/cut/).
+# One line each, in the order they hang:  ['name', 'what it is', size, tilt in degrees, tape or pin, where along the top it is stuck (0 left to 1 right)]
+ART = [
+  ['fish', 'Blue fish', 1.05, 3, :tape, [0.3]],
+  ['tiger', 'Pencil sketch of a tiger', 1.3, 2, :tape, [0.45]],
+  ['blueberries', 'Three blueberries', 0.8, 4, :pin, [0.68]],
+  ['papaya-blue', 'Papaya with a blue skin', 0.88, 3, :tape, [0.5]],
+  ['crocodile', 'Pencil sketch of a crocodile eating berries', 1.3, -1.5, :tape, [0.52]],
+  ['dragonfruit', 'Dragon fruit', 0.95, 4, :tape, [0.6]],
+  ['cat', 'Black and white cat', 1.0, 2, :pin, [0.89]],
+  ['banana', 'Banana', 0.9, -3, :pin, [0.45]],
+  ['dragonfruit-small', 'Small dragon fruit cut in half', 0.8, 3, :pin, [0.62]],
+  ['sackboy', 'Sackboy running', 1.15, 1.5, :tape, [0.42]],
+  ['papaya', 'Papaya cut in half', 0.88, -5, :tape, [0.45]],
+  ['lemur', 'Pencil sketch of a lemur holding up a fruit', 1.3, -1, :tape, [0.12, 0.86]],
+  ['wolf', 'Kid in a wolf hood', 1.25, -1.5, :tape, [0.5]],
+  ['papaya-small', 'Small papaya cut in half', 0.78, 5, :tape, [0.5]],
+  ['crocodile-walking', 'Pencil sketch of a crocodile walking', 1.2, -2, :tape, [0.38]],
+  ['pomegranate', 'Pomegranates in ink and watercolour', 1.05, 2.5, :tape, [0.12, 0.9]],
+  ['fox', 'Small fox', 0.8, -4, :pin, [0.5]],
+  ['squid', 'Ink drawing of a squid', 1.3, 1.5, :tape, [0.27, 0.86]],
+  ['plums', 'Plums in ink and watercolour', 1.05, -2, :tape, [0.5]],
+  ['toucan', 'Toucan with a fish in its beak', 1.25, -2, :tape, [0.22, 0.86]],
+  ['dragonfruit-cut', 'Dragon fruit cut in half', 0.95, -4, :pin, [0.62]]
+]
+
 RECESS_CSS = <<CSS
 
   /* ===== Personal work ===== */
@@ -148,6 +174,19 @@ RECESS_CSS = <<CSS
   .rc-dev .rc-t img { opacity: 0; filter: sepia(.7) brightness(1.5) contrast(.6); }
   .rc-dev .rc-t.in img { opacity: 1; filter: none; transition: opacity 1.1s ease, filter 2.2s ease .15s; }
   @media (prefers-reduced-motion: reduce) { .rc-dev .rc-t img { opacity: 1; filter: none; } .rc-dev .rc-t.in img, .rc-set { transition: none; } }
+
+  /* the drawings: cut out with scissors, then taped or pinned up. Size follows area, so a long fish and a tall cat look equally big */
+  .rc-wall { --u: clamp(120px, 12.8vw, 250px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: clamp(48px, 5vw, 96px) 3vw; }
+  .rc-i { position: relative; flex: none; width: calc(var(--u) * var(--k)); aspect-ratio: var(--r); padding: 0; border: 0; background: none; cursor: zoom-in; transform: rotate(var(--t)); filter: drop-shadow(0 1px 1px rgba(40, 34, 20, .28)) drop-shadow(0 5px 6px rgba(40, 34, 20, .16)); -webkit-tap-highlight-color: transparent; }
+  .rc-i img, .rc-art img { display: block; width: 100%; height: 100%; clip-path: var(--c); }
+  .rc-i:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; }
+  .rc-tape { position: absolute; left: var(--x); top: var(--y); width: 58px; height: 19px; margin: -9px 0 0 -29px; transform: rotate(var(--a)); background: linear-gradient(90deg, rgba(255, 255, 255, .22), transparent 12% 88%, rgba(255, 255, 255, .22)), rgba(226, 210, 164, .86);
+    clip-path: polygon(0 0, 100% 0, 97% 14%, 100% 30%, 97.5% 46%, 100% 62%, 97% 80%, 100% 100%, 0 100%, 3% 84%, 0 68%, 2.5% 52%, 0 36%, 3% 18%); }
+  .rc-pin { position: absolute; left: var(--x); top: var(--y); width: 13px; height: 13px; margin: 3px 0 0 -6px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #e8665a 0 12%, #c62a1e 34%, #9c1a11 100%); box-shadow: 1px 3px 3px rgba(40, 20, 10, .45); }
+
+  /* a drawing opened: just the drawing, big */
+  .rc-art { --w: min(calc(100vw - 180px), calc((100vh - 110px) * var(--r)), 1150px); width: var(--w); aspect-ratio: var(--r); cursor: zoom-out; filter: drop-shadow(0 2px 2px rgba(40, 34, 20, .25)) drop-shadow(0 14px 18px rgba(40, 34, 20, .18)); }
+  .lb .rc-art img { max-width: none; max-height: none; object-fit: fill; }
 
   /* opened: an archive card with the photo laid on it. The page behind goes soft and shows faintly through the card */
   .lb { touch-action: none; background: rgba(218, 218, 218, .92); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
@@ -195,6 +234,8 @@ RECESS_CSS = <<CSS
   }
   @media (max-width: 1024px) { .rc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
+    .rc-wall { --u: 31vw; gap: 48px 4vw; } .rc-tape { width: 44px; height: 15px; margin: -7px 0 0 -22px; } .rc-pin { width: 11px; height: 11px; }
+    .rc-art { --w: min(calc(100vw - 32px), calc((100vh - 170px) * var(--r))); }
     .hero.pt { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 104px; }
     .rc-switch { gap: 12px 20px; }
     .rc-switch button { font-size: 12px; }
@@ -241,12 +282,12 @@ RECESS_JS = <<'JS'
   function fromHash() { pick(location.hash.slice(1), true); }
   window.addEventListener('hashchange', fromHash); fromHash();
 
-  // click a photo to see it big
-  var lb = document.getElementById('lb'), big = lb.querySelector('.rc-card'), at = 0;
-  function show(i) { at = (i + cards.length) % cards.length; big.innerHTML = cards[at].querySelector('template').innerHTML; big.setAttribute('style', cards[at].getAttribute('style')); }
-  function open(i) { show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lb.querySelector('.x').focus({ preventScroll: true }); }
-  function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); cards[at].focus({ preventScroll: true }); }
-  cards.forEach(function (c, i) { c.addEventListener('click', function () { open(i); }); });
+  // click a photo or a drawing to see it big. The arrows stay within the set you opened
+  var lb = document.getElementById('lb'), big = lb.querySelector('.rc-card'), at = 0, list = cards, art = [].slice.call(document.querySelectorAll('.rc-i'));
+  function show(i) { at = (i + list.length) % list.length; big.className = list === art ? 'rc-art' : 'rc-card'; big.innerHTML = list[at].querySelector('template').innerHTML; big.setAttribute('style', list[at].getAttribute('style')); }
+  function open(i, from) { list = from; lb.setAttribute('aria-label', from === art ? 'Illustration' : 'Photo'); show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lb.querySelector('.x').focus({ preventScroll: true }); }
+  function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); list[at].focus({ preventScroll: true }); }
+  [cards, art].forEach(function (set) { set.forEach(function (c, i) { c.addEventListener('click', function () { open(i, set); }); }); });
   lb.querySelector('.pv').addEventListener('click', function (e) { e.stopPropagation(); show(at - 1); });
   lb.querySelector('.nx').addEventListener('click', function (e) { e.stopPropagation(); show(at + 1); });
   lb.addEventListener('click', close);
@@ -284,6 +325,19 @@ tiles = PICS.each_with_index.map do |(file, city, country, year, note, by), i|
   %(        <button class="rc-t" type="button" style="--r:#{r.round(4)};--t:#{tilt};--s:#{turn}" aria-haspopup="dialog"><img src="#{small}?v=#{File.mtime(path).to_i.to_s(36)}" alt="#{alt}" loading="lazy"><template>#{card}</template></button>)
 end.join("\n")
 
+require 'json'
+cuts = JSON.parse(File.read(File.join(__dir__, 'illustrations.json')))
+wall = ART.each_with_index.map do |(name, what, size, tilt, stuck, spots), i|
+  c = cuts.fetch(name); src = "images/illustrations/#{name}"; ver = File.mtime(File.join(SITE, "#{src}.jpg")).to_i.to_s(36)
+  r = c['w'] / c['h'].to_f
+  # the drawing's own top edge at x, so the tape sits on paper and not on air
+  top = ->(x) { c['d'].each_cons(2).to_a.push([c['d'].last, c['d'].first]).map { |a, b| lo, hi = [a, b].sort_by(&:first); next unless x.between?(lo[0], hi[0]) && hi[0] > lo[0]; lo[1] + (hi[1] - lo[1]) * (x - lo[0]) / (hi[0] - lo[0]) }.compact.min }
+  fix = spots.each_with_index.map { |x, j| x *= 100; y = top[x]; a = spots.size > 1 ? [-34, 32][j] : [-4, 5, -7][i % 3]
+    %(<span class="rc-#{stuck}" style="--x:#{x.round(1)}%;--y:#{y.round(1)}%;--a:#{a}deg" aria-hidden="true"></span>) }.join
+  poly = c['d'].map { |x, y| "#{x}% #{y}%" }.join(',')
+  %(        <button class="rc-i" type="button" style="--r:#{r.round(4)};--k:#{(Math.sqrt(r) * size).round(3)};--t:#{tilt}deg;--c:polygon(#{poly})" aria-haspopup="dialog"><img src="#{src}-s.jpg?v=#{ver}" alt="#{esc(what)}" loading="lazy">#{fix}<template><img src="#{src}.jpg?v=#{ver}" alt="#{esc(what)}"></template></button>)
+end.join("\n")
+
 recess = <<~HTML
   #{page_head("#{PLAY_NAME} | Okjess").rstrip}
   #{EXTRA_CSS.rstrip}
@@ -313,7 +367,11 @@ recess = <<~HTML
   #{tiles}
       </div>
     </section>
-    <section class="rc-set out" id="rc-illustrations" role="tabpanel" aria-label="Illustrations" hidden><p class="rc-soon">Coming soon.</p></section>
+    <section class="rc-set out" id="rc-illustrations" role="tabpanel" aria-label="Illustrations" hidden>
+      <div class="rc-wall">
+  #{wall}
+      </div>
+    </section>
     <section class="rc-set out" id="rc-designs" role="tabpanel" aria-label="Designs" hidden><p class="rc-soon">Coming soon.</p></section>
   </main>
 
@@ -342,6 +400,6 @@ recess = <<~HTML
   #{RECESS_JS}
   #{tail}
 HTML
-recess = title_in_margins(recess).sub('&display=swap"', '&family=Reenie+Beanie&display=swap"').sub('.ag-tile, .rc-p', '.ag-tile, .rc-t')   # the cursor doesn't snap to the photos
+recess = title_in_margins(recess).sub('&display=swap"', '&family=Reenie+Beanie&display=swap"').sub('.ag-tile, .rc-p', '.ag-tile, .rc-t, .rc-i')   # the cursor doesn't snap to the photos
 File.write(File.join(SITE, "#{PLAY_SLUG}.html"), arrows(recess))
 puts "#{PLAY_SLUG}.html  #{recess.bytesize / 1024} KB"
