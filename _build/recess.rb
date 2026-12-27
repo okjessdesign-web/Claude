@@ -31,7 +31,7 @@ PICS = [
   ['dominican-republic-03.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1156
   ['dominican-republic-04.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1160
   ['dominican-republic-06.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1162
-  ['dominican-republic-07.jpg', 'Puerto Plata', 'Dominican Republic', '2026', "Framed by Justin", 'Handed off'],   # DSCF1173
+  ['dominican-republic-07.jpg', 'Puerto Plata', 'Dominican Republic', '2026', "Maybe the most underwhelming jump shot ever lol\nFramed by Justin", 'Handed off'],   # DSCF1173
   ['dominican-republic-08.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1199
   ['dominican-republic-09.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1200
   ['dominican-republic-10.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1208
@@ -166,7 +166,7 @@ RECESS_CSS = <<CSS
   .rc-table > .half { grid-column: auto; } .rc-table > .half + .half { border-left: var(--line); }
   .rc-table .rc-hand { position: relative; top: -3px; transform: rotate(var(--t, -1deg)); transform-origin: left bottom; }
   .rc-table > .note { min-height: 92px; align-items: flex-start; flex-wrap: wrap; align-content: flex-start; gap: 9px 12px; }
-  .rc-table > .note .rc-hand { top: 0; width: 100%; line-height: .86; }
+  .rc-table > .note .rc-hand { top: 0; width: 100%; line-height: .86; white-space: pre-line; }
   .rc-stamp { align-self: flex-end; width: 58px; height: 58px; margin: auto 4px 4px 0; transform: rotate(var(--s)); mix-blend-mode: multiply; opacity: .9; pointer-events: none; }
   .rc-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .rc-box { position: relative; display: grid; place-items: center; padding: 22px; border: var(--line); }
