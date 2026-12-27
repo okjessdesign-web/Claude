@@ -1,10 +1,10 @@
 # ===== The personal work page. One page, three categories (pics, illustrations, designs) picked at the top =====
 # Loaded by build.rb. Its name is PLAY_NAME there. Photos live in images/pics/, each in two sizes: name.jpg for the card and name-s.jpg for the grid.
 #
-# One line per photo, in the order they are seen:  ['file.jpg', 'City', 'Country', 'year', 'a short note']
-# nil or a missing note leaves that line of the card blank. The comment is the camera's own file name.
+# One line per photo, in the order they are seen:  ['file.jpg', 'City', 'Country', 'year', 'a short note', 'who took it']
+# nil or a missing note leaves that line of the card blank. Who took it is Jessica Baker unless it says otherwise. The comment is the camera's own file name.
 PICS = [
-  ['miami-beach-01.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1331
+  ['miami-beach-01.jpg', 'Miami Beach', 'USA', '2026', "GTA 6 ads made Miami feel like Vice City?"],   # DSCF1331
   ['miami-beach-02.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1339
   ['miami-beach-04.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1347
   ['miami-beach-05.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1356
@@ -22,8 +22,8 @@ PICS = [
   ['virgin-gorda-03.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1245
   ['virgin-gorda-04.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1248
   ['virgin-gorda-06.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1255
-  ['virgin-gorda-07.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1275
-  ['virgin-gorda-08.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1279
+  ['virgin-gorda-07.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026', "Framed by Justin", 'Handed off'],   # DSCF1275
+  ['virgin-gorda-08.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026', "Framed by Justin", 'Handed off'],   # DSCF1279
   ['at-sea-01.jpg', 'At sea', nil, '2026'],   # DSCF1213
   ['dominican-republic-11.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1139
   ['dominican-republic-01.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1149
@@ -31,7 +31,7 @@ PICS = [
   ['dominican-republic-03.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1156
   ['dominican-republic-04.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1160
   ['dominican-republic-06.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1162
-  ['dominican-republic-07.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1173
+  ['dominican-republic-07.jpg', 'Puerto Plata', 'Dominican Republic', '2026', "Framed by Justin", 'Handed off'],   # DSCF1173
   ['dominican-republic-08.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1199
   ['dominican-republic-09.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1200
   ['dominican-republic-10.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1208
@@ -76,7 +76,7 @@ PICS = [
   ['braga-20.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0867
   ['braga-21.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0882
   ['braga-22.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0899
-  ['lisbon-01.jpg', 'Lisbon', 'Portugal', '2026'],   # DSCF0670
+  ['lisbon-01.jpg', 'Lisbon', 'Portugal', '2026', "Framed by Justin", 'Handed off'],   # DSCF0670
   ['lisbon-03.jpg', 'Lisbon', 'Portugal', '2026'],   # DSCF0693
   ['lisbon-02.jpg', 'Lisbon', 'Portugal', '2026'],   # DSCF0717
   ['porto-17.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0304
@@ -84,7 +84,7 @@ PICS = [
   ['porto-18.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0343
   ['porto-19.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0345
   ['porto-02.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0379
-  ['porto-03.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0465
+  ['porto-03.jpg', 'Porto', 'Portugal', '2026', "Framed by Justin", 'Handed off'],   # DSCF0465
   ['porto-24.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0526
   ['porto-25.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0527
   ['porto-35.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0540
@@ -97,9 +97,9 @@ PICS = [
   ['porto-07.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0744
   ['porto-08.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0754
   ['porto-10.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0756
-  ['porto-11.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0914
-  ['porto-13.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0927
-  ['porto-14.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0935
+  ['porto-11.jpg', 'Porto', 'Portugal', '2026', "Free roaming chickens in Porto"],   # DSCF0914
+  ['porto-13.jpg', 'Porto', 'Portugal', '2026', "Fun fact, every place I go in the world, I always make sure to grab a pic of the pigeons"],   # DSCF0927
+  ['porto-14.jpg', 'Porto', 'Portugal', '2026', "Free roaming chickens in Porto"],   # DSCF0935
   ['toronto-01.jpg', 'Toronto', 'Canada', '2026', "CNE"],   # DSCF0097
   ['toronto-02.jpg', 'Toronto', 'Canada', '2026', "CNE"],   # DSCF0105
   ['aquarium-01.jpg', 'Toronto', 'Canada', '2026', "Ripley's Aquarium"],   # DSCF0167
@@ -174,12 +174,14 @@ RECESS_CSS = <<CSS
   .lb .rc-pol img { height: var(--photo); width: calc(var(--photo) * var(--r)); max-width: none; max-height: none; transform: none; background: #cbc7ba; }
 
   @media (max-width: 900px) and (orientation: portrait) {            /* tall screens: the card stacks, details on top */
-    .rc-card { --photo: min(calc(100vh - 352px), calc((100vw - 84px) / var(--r)), calc(560px / var(--r))); grid-template-columns: minmax(0, 1fr); gap: 10px; width: calc(100vw - 32px); max-width: 660px; padding: 14px; }
+    .rc-card { --photo: min(calc(100vh - 352px - var(--more, 0px)), calc((100vw - 84px) / var(--r)), calc(560px / var(--r))); grid-template-columns: minmax(0, 1fr); gap: 10px; width: calc(100vw - 32px); max-width: 660px; padding: 14px; }
     .rc-head b { font-size: 25px; }
     .rc-table { margin-top: 10px; }
     .rc-table > div { min-height: 31px; padding: 4px 5px 4px; }
     .rc-table > .note { min-height: 0; flex-wrap: nowrap; align-items: flex-end; }
     .rc-table > .note .rc-hand { top: -3px; }
+    .rc-card:has(.long) { --more: 104px; }   /* a long note takes a few lines of its own, so the photo gives up a little height */
+    .rc-table > .long { flex-wrap: wrap; align-items: flex-start; gap: 7px; padding: 6px 5px 7px; } .rc-table > .long .rc-hand { top: 0; }
     .rc-hand { font-size: 26px; }
     .rc-box { padding: 12px 10px; }
     .rc-stamp { position: absolute; z-index: 1; right: 22px; top: 48px; width: 42px; height: 42px; margin: 0; }
@@ -263,7 +265,7 @@ shapes = Hash.new do |h, path|
   pw, ph = `sips -g pixelWidth -g pixelHeight "#{path}"`.scan(/pixel(?:Width|Height): (\d+)/).flatten.map(&:to_f)
   h[path] = pw / ph
 end
-tiles = PICS.each_with_index.map do |(file, city, country, year, note), i|
+tiles = PICS.each_with_index.map do |(file, city, country, year, note, by), i|
   src = "images/pics/#{file}"
   small = src.sub('.jpg', '-s.jpg')
   path = File.join(SITE, src)
@@ -276,7 +278,7 @@ tiles = PICS.each_with_index.map do |(file, city, country, year, note), i|
   tilt = "#{(tilt.to_f * 0.55).round(2)}deg" if r > 1.2   # wide photos tilt less, so they stay inside their box
   line = ->(label, text, cls = nil) { %(<div#{%( class="#{cls}") if cls}><span class="rc-lab">#{label}</span><span class="rc-hand">#{esc(text.to_s)}</span></div>) }
   card = %(<div class="rc-info"><div class="rc-head"><b>#{PLAY_NAME}</b><span class="rc-lab">Pics</span></div>) +
-         %(<div class="rc-table">#{line.('Taken by', 'Jessica Baker')}#{line.('City', city)}#{line.('Country', country)}#{line.('Year', year, 'half')}#{line.('Photo N°', num, 'half')}#{line.('Notes', note, 'note')}</div>) +
+         %(<div class="rc-table">#{line.('Taken by', by || 'Jessica Baker')}#{line.('City', city)}#{line.('Country', country)}#{line.('Year', year, 'half')}#{line.('Photo N°', num, 'half')}#{line.('Notes', note, note.to_s.size > 32 ? 'note long' : 'note')}</div>) +
          %(<span class="rc-stamp" aria-hidden="true"><svg viewBox="0 0 90 90"><use href="#rc-mark"/></svg></span></div>) +
          %(<div class="rc-box"><div class="rc-pol"><img src="#{url}" alt="#{alt}"></div></div>)
   %(        <button class="rc-t" type="button" style="--r:#{r.round(4)};--t:#{tilt};--s:#{turn}" aria-haspopup="dialog"><img src="#{small}?v=#{File.mtime(path).to_i.to_s(36)}" alt="#{alt}" loading="lazy"><template>#{card}</template></button>)
