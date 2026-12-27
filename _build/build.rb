@@ -88,7 +88,7 @@ ARROW_SVG = %(<svg class="arw" viewBox="0 0 34 20" fill="none" stroke="currentCo
 MOBILE_MENU = File.read(File.join(__dir__, 'mobilemenu.html'), encoding: 'UTF-8')   # phones + tablets: full-screen menu page
 SOUNDS_JS = File.read(File.join(__dir__, 'sounds.html'), encoding: 'UTF-8')   # soft hover ticks and click pops
 SPIN_JS = File.read(File.join(__dir__, 'spin.html'), encoding: 'UTF-8')   # cursor easter egg: circle the mouse and it becomes the spinning logo
-PLAY_NAME = 'Room'   # the name of the personal work page (was Recess): its title, photo cards, menu link and address all follow this
+PLAY_NAME = 'Rooms'   # the name of the personal work page (was Recess): its title, photo cards, menu link and address all follow this
 PLAY_SLUG = PLAY_NAME.downcase.gsub(/[^a-z0-9]+/, '-')
 RECESS_LIVE = true   # true = this page joins the menu and sitemap, and Google may list it. Off while it still has placeholder photos.
 MENU_LINK = %(\n        <li><a href="agency-client-work.html">Agency + Client</a></li>) + (RECESS_LIVE ? %(\n        <li><a href="#{PLAY_SLUG}.html">#{PLAY_NAME}</a></li>) : '')
