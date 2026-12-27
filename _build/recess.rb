@@ -150,8 +150,7 @@ RECESS_CSS = <<CSS
   .rc-table > .note .rc-hand { top: 0; width: 100%; line-height: .86; }
   .rc-stamp { align-self: flex-end; width: 58px; height: 58px; margin: auto 4px 4px 0; transform: rotate(var(--s)); mix-blend-mode: multiply; opacity: .9; pointer-events: none; }
   .rc-stamp svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .rc-box { position: relative; display: grid; place-items: center; padding: 22px 22px 30px; border: var(--line); }
-  .rc-box > .rc-lab { position: absolute; left: 6px; bottom: 6px; }
+  .rc-box { position: relative; display: grid; place-items: center; padding: 22px; border: var(--line); }
   .rc-pol { transform: rotate(var(--t)); }
   .lb .rc-pol img { height: var(--photo); width: calc(var(--photo) * var(--r)); max-width: none; max-height: none; transform: none; background: #cbc7ba; }
 
@@ -163,7 +162,7 @@ RECESS_CSS = <<CSS
     .rc-table > .note { min-height: 0; flex-wrap: nowrap; align-items: flex-end; }
     .rc-table > .note .rc-hand { top: -3px; }
     .rc-hand { font-size: 26px; }
-    .rc-box { padding: 12px 10px 20px; }
+    .rc-box { padding: 12px 10px; }
     .rc-stamp { position: absolute; z-index: 1; right: 22px; top: 48px; width: 42px; height: 42px; margin: 0; }
   }
   @media (max-height: 520px) and (orientation: landscape) {         /* phones held sideways: a shorter card */
@@ -171,7 +170,7 @@ RECESS_CSS = <<CSS
     .rc-head b { font-size: 22px; } .rc-table { margin-top: 8px; } .rc-hand { font-size: 24px; }
     .rc-table > div { min-height: 30px; padding: 4px 5px; } .rc-table > .note { min-height: 56px; }
     .rc-stamp { width: 42px; height: 42px; }
-    .rc-box { padding: 10px 14px 18px; }
+    .rc-box { padding: 10px 14px; }
   }
   @media (max-width: 1024px) { .rc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
@@ -260,7 +259,7 @@ tiles = PICS.each_with_index.map do |(file, city, country, year, note), i|
   card = %(<div class="rc-info"><div class="rc-head"><b>#{PLAY_NAME}</b><span class="rc-lab">Pics</span></div>) +
          %(<div class="rc-table">#{line.('Taken by', 'Jessica Baker')}#{line.('City', city)}#{line.('Country', country)}#{line.('Year', year, 'half')}#{line.('Photo N°', num, 'half')}#{line.('Notes', note, 'note')}</div>) +
          %(<span class="rc-stamp" aria-hidden="true"><svg viewBox="0 0 90 90"><use href="#rc-mark"/></svg></span></div>) +
-         %(<div class="rc-box"><div class="rc-pol"><img src="#{url}" alt="#{alt}"></div><span class="rc-lab">Reference image</span></div>)
+         %(<div class="rc-box"><div class="rc-pol"><img src="#{url}" alt="#{alt}"></div></div>)
   %(        <button class="rc-t" type="button" style="--r:#{r.round(4)};--t:#{tilt};--s:#{turn}" aria-haspopup="dialog"><img src="#{small}?v=#{File.mtime(path).to_i.to_s(36)}" alt="#{alt}" loading="lazy"><template>#{card}</template></button>)
 end.join("\n")
 
