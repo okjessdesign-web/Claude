@@ -100,8 +100,8 @@ PICS = [
   ['porto-11.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0914
   ['porto-13.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0927
   ['porto-14.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0935
-  ['toronto-01.jpg', 'Toronto', 'Canada', '2026'],   # DSCF0097
-  ['toronto-02.jpg', 'Toronto', 'Canada', '2026'],   # DSCF0105
+  ['toronto-01.jpg', 'Toronto', 'Canada', '2026', "CNE"],   # DSCF0097
+  ['toronto-02.jpg', 'Toronto', 'Canada', '2026', "CNE"],   # DSCF0105
   ['aquarium-01.jpg', 'Toronto', 'Canada', '2026', "Ripley's Aquarium"],   # DSCF0167
   ['aquarium-02.jpg', 'Toronto', 'Canada', '2026', "Ripley's Aquarium"],   # DSCF0255
   ['aquarium-03.jpg', 'Toronto', 'Canada', '2026', "Ripley's Aquarium"],   # DSCF0258
