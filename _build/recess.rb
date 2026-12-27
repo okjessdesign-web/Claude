@@ -25,6 +25,7 @@ PICS = [
   ['virgin-gorda-07.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1275
   ['virgin-gorda-08.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1279
   ['at-sea-01.jpg', 'At sea', nil, '2026'],   # DSCF1213
+  ['dominican-republic-11.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1139
   ['dominican-republic-01.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1149
   ['dominican-republic-02.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1155
   ['dominican-republic-03.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1156
@@ -52,17 +53,31 @@ PICS = [
   ['coimbra-15.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1100
   ['coimbra-17.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1103
   ['coimbra-18.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1104
+  ['guimaraes-08.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF0948
+  ['guimaraes-09.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF0981
   ['guimaraes-01.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF0985
   ['guimaraes-02.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1005
+  ['guimaraes-10.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1012
   ['guimaraes-07.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1016
   ['guimaraes-03.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1023
   ['guimaraes-04.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1029
   ['braga-03.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0780
+  ['braga-13.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0782
+  ['braga-14.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0789
   ['braga-11.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0807
   ['braga-04.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0809
+  ['braga-15.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0813
   ['braga-12.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0836
+  ['braga-16.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0849
+  ['braga-17.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0852
+  ['braga-18.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0854
+  ['braga-19.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0860
   ['braga-01.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0862
+  ['braga-20.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0867
+  ['braga-21.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0882
+  ['braga-22.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0899
   ['lisbon-01.jpg', 'Lisbon', 'Portugal', '2026'],   # DSCF0670
+  ['lisbon-03.jpg', 'Lisbon', 'Portugal', '2026'],   # DSCF0693
   ['lisbon-02.jpg', 'Lisbon', 'Portugal', '2026'],   # DSCF0717
   ['porto-17.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0304
   ['porto-01.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0338
@@ -72,17 +87,21 @@ PICS = [
   ['porto-03.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0465
   ['porto-24.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0526
   ['porto-25.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0527
+  ['porto-35.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0540
   ['porto-28.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0557
   ['porto-05.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0583
   ['porto-06.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0586
   ['porto-31.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0623
   ['porto-32.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0624
+  ['porto-36.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0737
   ['porto-07.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0744
   ['porto-08.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0754
   ['porto-10.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0756
   ['porto-11.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0914
   ['porto-13.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0927
   ['porto-14.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0935
+  ['toronto-01.jpg', 'Toronto', 'Canada', '2026'],   # DSCF0097
+  ['toronto-02.jpg', 'Toronto', 'Canada', '2026'],   # DSCF0105
   ['aquarium-01.jpg', 'Toronto', 'Canada', '2026', "Ripley's Aquarium"],   # DSCF0167
   ['aquarium-02.jpg', 'Toronto', 'Canada', '2026', "Ripley's Aquarium"],   # DSCF0255
   ['aquarium-03.jpg', 'Toronto', 'Canada', '2026', "Ripley's Aquarium"],   # DSCF0258
