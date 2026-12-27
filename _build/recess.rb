@@ -89,7 +89,7 @@ PICS = [
   ['porto-25.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0527
   ['porto-35.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0540
   ['porto-28.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0557
-  ['porto-05.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0583
+  ['porto-05.jpg', 'Porto', 'Portugal', '2026', "Layers into Porto. No people, just hanging laundry"],   # DSCF0583
   ['porto-06.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0586
   ['porto-31.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0623
   ['porto-32.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0624
