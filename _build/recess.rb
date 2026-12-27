@@ -14,9 +14,9 @@ PICS = [
   ['miami-beach-12.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1420
   ['miami-beach-13.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1427
   ['miami-beach-14.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1428
-  ['miami-beach-16.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1474
-  ['miami-beach-19.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1485
-  ['miami-beach-20.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1487
+  ['miami-beach-16.jpg', 'Miami Beach', 'USA', '2026', "Very"],   # DSCF1474
+  ['miami-beach-19.jpg', 'Miami Beach', 'USA', '2026', "photogenic"],   # DSCF1485
+  ['miami-beach-20.jpg', 'Miami Beach', 'USA', '2026', "pelican"],   # DSCF1487
   ['virgin-gorda-01.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1241
   ['virgin-gorda-02.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1242
   ['virgin-gorda-03.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1245
