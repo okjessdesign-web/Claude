@@ -20,7 +20,7 @@ PICS = [
   ['virgin-gorda-01.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1241
   ['virgin-gorda-02.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1242
   ['virgin-gorda-03.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1245
-  ['virgin-gorda-04.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1248
+  ['virgin-gorda-04.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026', "I've always wanted to eat a cactus like in the Nacho Libre movie"],   # DSCF1248
   ['virgin-gorda-06.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1255
   ['virgin-gorda-07.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026', "Framed by Justin", 'Handed off'],   # DSCF1275
   ['virgin-gorda-08.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026', "Framed by Justin", 'Handed off'],   # DSCF1279
