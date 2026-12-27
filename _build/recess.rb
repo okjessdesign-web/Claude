@@ -25,7 +25,7 @@ PICS = [
   ['virgin-gorda-07.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026', "Framed by Justin", 'Handed off'],   # DSCF1275
   ['virgin-gorda-08.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026', "Framed by Justin", 'Handed off'],   # DSCF1279
   ['at-sea-01.jpg', 'At sea', nil, '2026'],   # DSCF1213
-  ['dominican-republic-11.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1139
+  ['dominican-republic-11.jpg', 'Puerto Plata', 'Dominican Republic', '2026', "Sussy model"],   # DSCF1139
   ['dominican-republic-01.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1149
   ['dominican-republic-02.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1155
   ['dominican-republic-03.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1156
