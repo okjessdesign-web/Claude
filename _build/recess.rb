@@ -44,7 +44,7 @@ PICS = [
   ['coimbra-06.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1077
   ['coimbra-07.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1078
   ['coimbra-08.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1079
-  ['coimbra-09.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1080
+  ['coimbra-09.jpg', 'Coimbra', 'Portugal', '2026', "One billionth picture of a palm tree"],   # DSCF1080
   ['coimbra-10.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1084
   ['coimbra-11.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1085
   ['coimbra-12.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1087
