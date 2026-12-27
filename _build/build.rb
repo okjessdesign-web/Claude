@@ -90,7 +90,7 @@ SOUNDS_JS = File.read(File.join(__dir__, 'sounds.html'), encoding: 'UTF-8')   # 
 SPIN_JS = File.read(File.join(__dir__, 'spin.html'), encoding: 'UTF-8')   # cursor easter egg: circle the mouse and it becomes the spinning logo
 PLAY_NAME = 'Room'   # the name of the personal work page (was Recess): its title, photo cards, menu link and address all follow this
 PLAY_SLUG = PLAY_NAME.downcase.gsub(/[^a-z0-9]+/, '-')
-RECESS_LIVE = false   # true = this page joins the menu and sitemap, and Google may list it. Off while it still has placeholder photos.
+RECESS_LIVE = true   # true = this page joins the menu and sitemap, and Google may list it. Off while it still has placeholder photos.
 MENU_LINK = %(\n        <li><a href="agency-client-work.html">Agency + Client</a></li>) + (RECESS_LIVE ? %(\n        <li><a href="#{PLAY_SLUG}.html">#{PLAY_NAME}</a></li>) : '')
 ICONS = %(<link rel="icon" href="favicon.ico" sizes="48x48">\n<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">\n<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="icon" href="apple-touch-icon.png" type="image/png" sizes="180x180">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n)   # tab icon = the asterisk logo
 def arrows(s)
@@ -98,6 +98,7 @@ def arrows(s)
   s.gsub(%(<span aria-hidden="true">&rarr;</span>), ARROW_SVG)
    .sub(%r{(<li><a href="(?:index\.html)?#works">Works</a></li>)}) { $1 + MENU_LINK }   # menu link to the Agency + Client Work page
    .sub(%r{\n *<li><a href="(?:index\.html)?#info">Info</a></li>}, '')
+   .sub('<a href="https://okjess.com/playground">Playground</a>') { RECESS_LIVE ? %(<a href="#{PLAY_SLUG}.html">#{PLAY_NAME}</a>) : $& }   # footer
    .sub('<li><a href="#contact">Contact</a></li>', '<li><a href="contact.html">Contact</a></li>')
    .sub('</body>') { VIDEO_JS + SPIN_JS + MOBILE_MENU + SOUNDS_JS + '</body>' }   # Info taken out of the menu
 end
@@ -1015,7 +1016,7 @@ SEO = {
   'contact' => ["Contact | Okjess",
               "Get in touch with #{NAME}, an independent graphic designer in Toronto. Now booking projects for 2027.",
               'images/og-image.png'],
-  PLAY_SLUG => ["#{PLAY_NAME} | Okjess", "#{PLAY_NAME}: photos, illustrations and designs #{NAME} makes for fun.", 'images/og-image.png'],
+  PLAY_SLUG => ["#{PLAY_NAME} | Okjess", "Photos, illustrations and personal design projects by #{NAME}.", 'images/og-image.png'],
   '404' => ['Page not found | Okjess', "#{NAME} (Okjess), graphic designer in Toronto.", 'images/og-image.png'],
 }
 P.each do |slug, p|

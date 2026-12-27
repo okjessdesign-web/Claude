@@ -1,15 +1,92 @@
-# ===== Recess: Jess's own work. One page, three categories (pics, illustrations, designs) picked at the top =====
-# Loaded by build.rb. Photos live in images/recess/.
+# ===== The personal work page. One page, three categories (pics, illustrations, designs) picked at the top =====
+# Loaded by build.rb. Its name is PLAY_NAME there. Photos live in images/pics/, each in two sizes: name.jpg for the card and name-s.jpg for the grid.
 #
-# To add a photo: put the file in images/recess/ and add a line to PICS, in the order you want them seen:
-#   ['file.jpg', 'City, Country', 'year', 'a short note']      year and note are optional; leave them out and that line stays blank
-# The grid lays itself out for as many photos as there are, uncropped. Clicking one opens it as an archive card with those details written in.
-# The earlier page, with every photo already on its stack, is the git tag "banana".
-#
-# Stand-ins from the other sites until the real photos are in (a name with a / is read from the site folder)
-PICS = (%w[seekers/img/forest-poster.jpg corbeau/img/photo-cheers.jpg noko/img/animal-owl.jpg seekers/img/traveller-coast.jpg noko/img/animal-shark.jpg images/control-room.jpg
-           corbeau/img/photo-cocktail.jpg noko/img/animal-orca.jpg corbeau/img/photo-lounge.jpg noko/img/animal-cougar.jpg seekers/img/traveller-hiker.jpg noko/img/animal-puffin.jpg
-           noko/img/animal-caribou.jpg noko/img/animal-turtle.jpg noko/img/animal-pika.jpg noko/img/animal-bobolink.jpg noko/img/animal-ferret.jpg] * 3).first(42).map { |file| [file, 'City, Country', 'Year', 'A note about this one'] }
+# One line per photo, in the order they are seen:  ['file.jpg', 'City', 'Country', 'year', 'a short note']
+# nil or a missing note leaves that line of the card blank. The comment is the camera's own file name.
+PICS = [
+  ['miami-beach-01.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1331
+  ['miami-beach-02.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1339
+  ['miami-beach-04.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1347
+  ['miami-beach-05.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1356
+  ['miami-beach-06.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1375
+  ['miami-beach-07.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1388
+  ['miami-beach-10.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1410
+  ['miami-beach-12.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1420
+  ['miami-beach-13.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1427
+  ['miami-beach-14.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1428
+  ['miami-beach-16.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1474
+  ['miami-beach-19.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1485
+  ['miami-beach-20.jpg', 'Miami Beach', 'USA', '2026'],   # DSCF1487
+  ['virgin-gorda-01.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1241
+  ['virgin-gorda-02.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1242
+  ['virgin-gorda-03.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1245
+  ['virgin-gorda-04.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1248
+  ['virgin-gorda-06.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1255
+  ['virgin-gorda-07.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1275
+  ['virgin-gorda-08.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1279
+  ['at-sea-01.jpg', 'At sea', nil, '2026'],   # DSCF1213
+  ['dominican-republic-01.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1149
+  ['dominican-republic-02.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1155
+  ['dominican-republic-03.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1156
+  ['dominican-republic-04.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1160
+  ['dominican-republic-06.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1162
+  ['dominican-republic-07.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1173
+  ['dominican-republic-08.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1199
+  ['dominican-republic-09.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1200
+  ['dominican-republic-10.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1208
+  ['coimbra-23.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1031
+  ['coimbra-01.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1053
+  ['coimbra-02.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1054
+  ['coimbra-03.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1055
+  ['coimbra-04.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1056
+  ['coimbra-05.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1073
+  ['coimbra-06.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1077
+  ['coimbra-07.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1078
+  ['coimbra-08.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1079
+  ['coimbra-09.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1080
+  ['coimbra-10.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1084
+  ['coimbra-11.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1085
+  ['coimbra-12.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1087
+  ['coimbra-13.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1094
+  ['coimbra-14.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1097
+  ['coimbra-15.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1100
+  ['coimbra-17.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1103
+  ['coimbra-18.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1104
+  ['guimaraes-01.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF0985
+  ['guimaraes-02.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1005
+  ['guimaraes-07.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1016
+  ['guimaraes-03.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1023
+  ['guimaraes-04.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1029
+  ['braga-03.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0780
+  ['braga-11.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0807
+  ['braga-04.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0809
+  ['braga-12.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0836
+  ['braga-01.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0862
+  ['lisbon-01.jpg', 'Lisbon', 'Portugal', '2026'],   # DSCF0670
+  ['lisbon-02.jpg', 'Lisbon', 'Portugal', '2026'],   # DSCF0717
+  ['porto-17.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0304
+  ['porto-01.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0338
+  ['porto-18.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0343
+  ['porto-19.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0345
+  ['porto-02.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0379
+  ['porto-03.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0465
+  ['porto-24.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0526
+  ['porto-25.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0527
+  ['porto-28.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0557
+  ['porto-05.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0583
+  ['porto-06.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0586
+  ['porto-31.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0623
+  ['porto-32.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0624
+  ['porto-07.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0744
+  ['porto-08.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0754
+  ['porto-10.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0756
+  ['porto-11.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0914
+  ['porto-13.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0927
+  ['porto-14.jpg', 'Porto', 'Portugal', '2026'],   # DSCF0935
+  ['aquarium-01.jpg', 'Toronto', 'Canada', '2026', "Ripley's Aquarium"],   # DSCF0167
+  ['aquarium-02.jpg', 'Toronto', 'Canada', '2026', "Ripley's Aquarium"],   # DSCF0255
+  ['aquarium-03.jpg', 'Toronto', 'Canada', '2026', "Ripley's Aquarium"],   # DSCF0258
+]
 
 # The description under the title, one per category. Three lines each; keep a line under about 36 letters so it fits on a phone
 DESC = {
@@ -168,21 +245,23 @@ shapes = Hash.new do |h, path|
   pw, ph = `sips -g pixelWidth -g pixelHeight "#{path}"`.scan(/pixel(?:Width|Height): (\d+)/).flatten.map(&:to_f)
   h[path] = pw / ph
 end
-tiles = PICS.each_with_index.map do |(file, place, year, note), i|
-  src = file.include?('/') ? file : "images/recess/#{file}"
+tiles = PICS.each_with_index.map do |(file, city, country, year, note), i|
+  src = "images/pics/#{file}"
+  small = src.sub('.jpg', '-s.jpg')
   path = File.join(SITE, src)
   r, n = shapes[path], i + 1
   num = format('%02d', n)
-  city, country = place.split(/,\s*/, 2)
+  place = [city, country].compact.join(', ')
+  alt = esc(["Photo #{num}", place].reject(&:empty?).join(', '))
   url = "#{src}?v=#{File.mtime(path).to_i.to_s(36)}"
   tilt, turn = TILTS[i % TILTS.size]
   tilt = "#{(tilt.to_f * 0.55).round(2)}deg" if r > 1.2   # wide photos tilt less, so they stay inside their box
   line = ->(label, text, cls = nil) { %(<div#{%( class="#{cls}") if cls}><span class="rc-lab">#{label}</span><span class="rc-hand">#{esc(text.to_s)}</span></div>) }
   card = %(<div class="rc-info"><div class="rc-head"><b>#{PLAY_NAME}</b><span class="rc-lab">Pics</span></div>) +
-         %(<div class="rc-table">#{line.('Taken by', file.include?('/') ? 'Stand-in photo' : 'Jessica Baker')}#{line.('City', city)}#{line.('Country', country)}#{line.('Year', year, 'half')}#{line.('Photo N°', num, 'half')}#{line.('Notes', note, 'note')}</div>) +
+         %(<div class="rc-table">#{line.('Taken by', 'Jessica Baker')}#{line.('City', city)}#{line.('Country', country)}#{line.('Year', year, 'half')}#{line.('Photo N°', num, 'half')}#{line.('Notes', note, 'note')}</div>) +
          %(<span class="rc-stamp" aria-hidden="true"><svg viewBox="0 0 90 90"><use href="#rc-mark"/></svg></span></div>) +
-         %(<div class="rc-box"><div class="rc-pol"><img src="#{url}" alt="Photo #{num}, #{esc(place)}"></div><span class="rc-lab">Reference image</span></div>)
-  %(        <button class="rc-t" type="button" style="--r:#{r.round(4)};--t:#{tilt};--s:#{turn}" aria-haspopup="dialog"><img src="#{url}" alt="Photo #{num}, #{esc(place)}" loading="lazy"><template>#{card}</template></button>)
+         %(<div class="rc-box"><div class="rc-pol"><img src="#{url}" alt="#{alt}"></div><span class="rc-lab">Reference image</span></div>)
+  %(        <button class="rc-t" type="button" style="--r:#{r.round(4)};--t:#{tilt};--s:#{turn}" aria-haspopup="dialog"><img src="#{small}?v=#{File.mtime(path).to_i.to_s(36)}" alt="#{alt}" loading="lazy"><template>#{card}</template></button>)
 end.join("\n")
 
 recess = <<~HTML
