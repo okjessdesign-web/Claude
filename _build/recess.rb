@@ -60,7 +60,7 @@ PICS = [
   ['guimaraes-10.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1012
   ['guimaraes-07.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1016
   ['guimaraes-03.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1023
-  ['guimaraes-04.jpg', 'Guimarães', 'Portugal', '2026'],   # DSCF1029
+  ['guimaraes-04.jpg', 'Guimarães', 'Portugal', '2026', "These cats almost made us miss our train. We had to run uphill after this.."],   # DSCF1029
   ['braga-03.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0780
   ['braga-13.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0782
   ['braga-14.jpg', 'Braga', 'Portugal', '2026'],   # DSCF0789
