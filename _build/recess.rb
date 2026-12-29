@@ -115,29 +115,22 @@ DESC = {
 }
 
 # The drawings, cut out and stuck to the wall. Pictures are in images/illustrations/, their scissor lines in _build/illustrations.json (made with _build/cut/).
-# One line each, in the order they hang:  ['name', 'what it is', size, tilt in degrees, tape or pin, where along the top it is stuck (0 left to 1 right)]
+# One line each, in the order they hang:  ['name', 'what it is', size, tilt in degrees, where along the top it is taped (0 left to 1 right)]
 ART = [
-  ['fish', 'Blue fish', 1.05, 3, :tape, [0.3]],
-  ['tiger', 'Pencil sketch of a tiger', 1.3, 2, :tape, [0.45]],
-  ['blueberries', 'Three blueberries', 0.8, 4, :pin, [0.68]],
-  ['papaya-blue', 'Papaya with a blue skin', 0.88, 3, :tape, [0.5]],
-  ['crocodile', 'Pencil sketch of a crocodile eating berries', 1.3, -1.5, :tape, [0.52]],
-  ['dragonfruit', 'Dragon fruit', 0.95, 4, :tape, [0.6]],
-  ['cat', 'Black and white cat', 1.0, 2, :pin, [0.89]],
-  ['banana', 'Banana', 0.9, -3, :pin, [0.45]],
-  ['dragonfruit-small', 'Small dragon fruit cut in half', 0.8, 3, :pin, [0.62]],
-  ['sackboy', 'Sackboy running', 1.15, 1.5, :tape, [0.42]],
-  ['papaya', 'Papaya cut in half', 0.88, -5, :tape, [0.45]],
-  ['lemur', 'Pencil sketch of a lemur holding up a fruit', 1.3, -1, :tape, [0.12, 0.86]],
-  ['wolf', 'Kid in a wolf hood', 1.25, -1.5, :tape, [0.5]],
-  ['papaya-small', 'Small papaya cut in half', 0.78, 5, :tape, [0.5]],
-  ['crocodile-walking', 'Pencil sketch of a crocodile walking', 1.2, -2, :tape, [0.38]],
-  ['pomegranate', 'Pomegranates in ink and watercolour', 1.05, 2.5, :tape, [0.12, 0.9]],
-  ['fox', 'Small fox', 0.8, -4, :pin, [0.5]],
-  ['squid', 'Ink drawing of a squid', 1.3, 1.5, :tape, [0.27, 0.86]],
-  ['plums', 'Plums in ink and watercolour', 1.05, -2, :tape, [0.5]],
-  ['toucan', 'Toucan with a fish in its beak', 1.25, -2, :tape, [0.22, 0.86]],
-  ['dragonfruit-cut', 'Dragon fruit cut in half', 0.95, -4, :pin, [0.62]]
+  ['papaya', 'Papaya cut in half', 0.88, -5, [0.45]],
+  ['pomegranate', 'Pomegranates in ink and watercolour', 1.05, 2.5, [0.12, 0.9]],
+  ['banana', 'Banana', 0.9, -3, [0.45]],
+  ['tiger', 'Pencil sketch of a tiger', 1.3, 2, [0.45]],
+  ['cat', 'Black and white cat', 1.0, 2, [0.72]],
+  ['crocodile', 'Pencil sketch of a crocodile eating berries', 1.3, -1.5, [0.52]],
+  ['dragonfruit', 'Dragon fruit', 0.95, 4, [0.6]],
+  ['squid', 'Ink drawing of a squid', 1.3, -3, [0.2]],
+  ['fish', 'Blue fish', 1.05, 3, [0.3]],
+  ['felt-creature', 'Hand-sewn felt creature with big eyes', 1.2, 2, [0.53]],
+  ['toucan', 'Toucan with a fish in its beak', 1.25, -2, [0.25, 0.82]],
+  ['plums', 'Plums in ink and watercolour', 1.05, -2, [0.5]],
+  ['lemur', 'Pencil sketch of a lemur holding up a fruit', 1.3, -1, [0.12, 0.86]],
+  ['sackboy', 'Sackboy running', 1.15, 1.5, [0.42]]
 ]
 
 RECESS_CSS = <<CSS
@@ -154,7 +147,8 @@ RECESS_CSS = <<CSS
   .rc-switch button:hover { opacity: .75; }
   .rc-switch button[aria-selected="true"] { color: var(--fg); opacity: 1; }
   .rc-switch button:focus-visible, .lb .x:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }   /* keyboard only: an underline instead of a box */
-  .rc-t:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+  .rc-t:focus, .rc-i:focus { outline: none; }
+  .tabbing .rc-t:focus, .tabbing .rc-i:focus { outline: 1px solid var(--ink); outline-offset: 6px; }   /* only for people moving with the Tab key */
 
   .rc-desc { margin: var(--half) var(--in) 0; transition: opacity .35s ease; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--fg); }   /* same type as the homepage intro */
   .rc-desc.out { opacity: 0; }
@@ -175,14 +169,12 @@ RECESS_CSS = <<CSS
   .rc-dev .rc-t.in img { opacity: 1; filter: none; transition: opacity 1.1s ease, filter 2.2s ease .15s; }
   @media (prefers-reduced-motion: reduce) { .rc-dev .rc-t img { opacity: 1; filter: none; } .rc-dev .rc-t.in img, .rc-set { transition: none; } }
 
-  /* the drawings: cut out with scissors, then taped or pinned up. Size follows area, so a long fish and a tall cat look equally big */
-  .rc-wall { --u: clamp(120px, 12.8vw, 250px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: clamp(48px, 5vw, 96px) 3vw; }
+  /* the drawings: cut out with scissors, then taped up. Size follows area, so a long fish and a tall cat look equally big */
+  .rc-wall { --u: clamp(120px, 15vw, 290px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: clamp(48px, 5vw, 96px) 3vw; }
   .rc-i { position: relative; flex: none; width: calc(var(--u) * var(--k)); aspect-ratio: var(--r); padding: 0; border: 0; background: none; cursor: zoom-in; transform: rotate(var(--t)); filter: drop-shadow(0 1px 1px rgba(40, 34, 20, .28)) drop-shadow(0 5px 6px rgba(40, 34, 20, .16)); -webkit-tap-highlight-color: transparent; }
   .rc-i img, .rc-art img { display: block; width: 100%; height: 100%; clip-path: var(--c); }
-  .rc-i:focus-visible { outline: 2px solid var(--fg); outline-offset: 6px; }
   .rc-tape { position: absolute; left: var(--x); top: var(--y); width: 58px; height: 19px; margin: -9px 0 0 -29px; transform: rotate(var(--a)); background: linear-gradient(90deg, rgba(255, 255, 255, .22), transparent 12% 88%, rgba(255, 255, 255, .22)), rgba(226, 210, 164, .86);
     clip-path: polygon(0 0, 100% 0, 97% 14%, 100% 30%, 97.5% 46%, 100% 62%, 97% 80%, 100% 100%, 0 100%, 3% 84%, 0 68%, 2.5% 52%, 0 36%, 3% 18%); }
-  .rc-pin { position: absolute; left: var(--x); top: var(--y); width: 13px; height: 13px; margin: 3px 0 0 -6px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #e8665a 0 12%, #c62a1e 34%, #9c1a11 100%); box-shadow: 1px 3px 3px rgba(40, 20, 10, .45); }
 
   /* a drawing opened: just the drawing, big */
   .rc-art { --w: min(calc(100vw - 180px), calc((100vh - 110px) * var(--r)), 1150px); width: var(--w); aspect-ratio: var(--r); cursor: zoom-out; filter: drop-shadow(0 2px 2px rgba(40, 34, 20, .25)) drop-shadow(0 14px 18px rgba(40, 34, 20, .18)); }
@@ -234,7 +226,7 @@ RECESS_CSS = <<CSS
   }
   @media (max-width: 1024px) { .rc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
-    .rc-wall { --u: 31vw; gap: 48px 4vw; } .rc-tape { width: 44px; height: 15px; margin: -7px 0 0 -22px; } .rc-pin { width: 11px; height: 11px; }
+    .rc-wall { --u: 31vw; gap: 48px 4vw; } .rc-tape { width: 44px; height: 15px; margin: -7px 0 0 -22px; }
     .rc-art { --w: min(calc(100vw - 32px), calc((100vh - 170px) * var(--r))); }
     .hero.pt { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 104px; }
     .rc-switch { gap: 12px 20px; }
@@ -282,6 +274,9 @@ RECESS_JS = <<'JS'
   function fromHash() { pick(location.hash.slice(1), true); }
   window.addEventListener('hashchange', fromHash); fromHash();
 
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') root.classList.add('tabbing'); });
+  document.addEventListener('pointerdown', function () { root.classList.remove('tabbing'); });
+
   // click a photo or a drawing to see it big. The arrows stay within the set you opened
   var lb = document.getElementById('lb'), big = lb.querySelector('.rc-card'), at = 0, list = cards, art = [].slice.call(document.querySelectorAll('.rc-i'));
   function show(i) { at = (i + list.length) % list.length; big.className = list === art ? 'rc-art' : 'rc-card'; big.innerHTML = list[at].querySelector('template').innerHTML; big.setAttribute('style', list[at].getAttribute('style')); }
@@ -327,13 +322,13 @@ end.join("\n")
 
 require 'json'
 cuts = JSON.parse(File.read(File.join(__dir__, 'illustrations.json')))
-wall = ART.each_with_index.map do |(name, what, size, tilt, stuck, spots), i|
+wall = ART.each_with_index.map do |(name, what, size, tilt, spots), i|
   c = cuts.fetch(name); src = "images/illustrations/#{name}"; ver = File.mtime(File.join(SITE, "#{src}.jpg")).to_i.to_s(36)
   r = c['w'] / c['h'].to_f
   # the drawing's own top edge at x, so the tape sits on paper and not on air
   top = ->(x) { c['d'].each_cons(2).to_a.push([c['d'].last, c['d'].first]).map { |a, b| lo, hi = [a, b].sort_by(&:first); next unless x.between?(lo[0], hi[0]) && hi[0] > lo[0]; lo[1] + (hi[1] - lo[1]) * (x - lo[0]) / (hi[0] - lo[0]) }.compact.min }
   fix = spots.each_with_index.map { |x, j| x *= 100; y = top[x]; a = spots.size > 1 ? [-34, 32][j] : [-4, 5, -7][i % 3]
-    %(<span class="rc-#{stuck}" style="--x:#{x.round(1)}%;--y:#{y.round(1)}%;--a:#{a}deg" aria-hidden="true"></span>) }.join
+    %(<span class="rc-tape" style="--x:#{x.round(1)}%;--y:#{y.round(1)}%;--a:#{a}deg" aria-hidden="true"></span>) }.join
   poly = c['d'].map { |x, y| "#{x}% #{y}%" }.join(',')
   %(        <button class="rc-i" type="button" style="--r:#{r.round(4)};--k:#{(Math.sqrt(r) * size).round(3)};--t:#{tilt}deg;--c:polygon(#{poly})" aria-haspopup="dialog"><img src="#{src}-s.jpg?v=#{ver}" alt="#{esc(what)}" loading="lazy">#{fix}<template><img src="#{src}.jpg?v=#{ver}" alt="#{esc(what)}"></template></button>)
 end.join("\n")
