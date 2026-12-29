@@ -133,6 +133,13 @@ ART = [
   ['dragonfruit', 'Dragon fruit', 1.0, 3, [0.48]]
 ]
 
+# The Designs tab, in order: [file in images/designs, title, line under it]
+DESIGNS = [
+  ['toppings.webp', 'Toppings', 'A premium jam brand made for charcuterie boards.'],
+  ['indigenous-posters.webp', 'Indigenous Poster Series', 'Posters that reframe major Canadian cities through their Indigenous names.'],
+  ['los-artropodos.webp', 'Los Artropodos', 'LP cover for a Latin music band, inspired by Mexican motifs.']
+]
+
 RECESS_CSS = <<CSS
 
   /* ===== Personal work ===== */
@@ -147,8 +154,8 @@ RECESS_CSS = <<CSS
   .rc-switch button:hover { opacity: .75; }
   .rc-switch button[aria-selected="true"] { color: var(--fg); opacity: 1; }
   .rc-switch button:focus-visible, .lb .x:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }   /* keyboard only: an underline instead of a box */
-  .rc-t:focus, .rc-i:focus { outline: none; }
-  .tabbing .rc-t:focus, .tabbing .rc-i:focus { outline: 1px solid var(--ink); outline-offset: 6px; }   /* only for people moving with the Tab key */
+  .rc-t:focus, .rc-i:focus, .rc-d:focus { outline: none; }
+  .tabbing .rc-t:focus, .tabbing .rc-i:focus, .tabbing .rc-d:focus { outline: 1px solid var(--ink); outline-offset: 6px; }   /* only for people moving with the Tab key */
 
   .rc-desc { margin: var(--half) var(--in) 0; transition: opacity .35s ease; font-family: var(--label); font-weight: 500; font-size: clamp(12px, 1vw, 15px); line-height: 1.35; letter-spacing: .01em; text-transform: uppercase; color: var(--fg); }   /* same type as the homepage intro */
   .rc-desc.out { opacity: 0; }
@@ -157,7 +164,6 @@ RECESS_CSS = <<CSS
   .rc-set { padding: 5vw var(--in) 0; margin: 0 0 9vw; transition: opacity .35s ease; }
   .rc-set[hidden] { display: none; }
   .rc-set.out { opacity: 0; }
-  .rc-soon { min-height: 38vh; font-family: var(--mono); font-size: 12px; line-height: 1.6; text-transform: uppercase; color: var(--ink); }
 
   /* the grid: small photos in their own shapes, all the same height, centred in even columns with a lot of room around them */
   .rc-grid { --cell: 1.5; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(48px, 6.6vw, 130px) clamp(40px, 7.6vw, 150px); }
@@ -176,8 +182,19 @@ RECESS_CSS = <<CSS
   .rc-tape { position: absolute; left: var(--x); top: var(--y); width: 58px; height: 19px; margin: -9px 0 0 -29px; transform: rotate(var(--a)); background: linear-gradient(90deg, rgba(255, 255, 255, .22), transparent 12% 88%, rgba(255, 255, 255, .22)), rgba(226, 210, 164, .86);
     clip-path: polygon(0 0, 100% 0, 97% 14%, 100% 30%, 97.5% 46%, 100% 62%, 97% 80%, 100% 100%, 0 100%, 3% 84%, 0 68%, 2.5% 52%, 0 36%, 3% 18%); }
 
+  /* designs: hung like a gallery. Thin black frames with a white mat, all the same height, a wall label under each */
+  .rc-row { --mat: clamp(16px, 1.7vw, 34px); --fr: 5px; display: flex; align-items: flex-start; gap: clamp(36px, 5vw, 100px); }
+  .rc-row figure { flex: var(--r) 1 calc((var(--mat) + var(--fr)) * 2); min-width: 0; margin: 0; }
+  .rc-d { display: block; box-sizing: border-box; width: 100%; padding: var(--mat); border: var(--fr) solid #1b1a18; border-radius: 0; background: #f7f5f0; cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+    box-shadow: inset 0 2px 5px rgba(30, 26, 18, .22), 0 2px 3px rgba(40, 34, 20, .22), 0 16px 24px -8px rgba(40, 34, 20, .34); }
+  .rc-d img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); }
+  .rc-row figcaption { width: fit-content; max-width: 236px; margin-top: 30px; padding: 11px 14px 12px; background: #f7f5f0; box-shadow: 0 1px 2px rgba(40, 34, 20, .26); font-family: var(--label); font-weight: 500; font-size: 12px; line-height: 1.4; text-wrap: balance; color: var(--ink); }
+  .rc-row b { display: block; margin-bottom: 3px; font-weight: 500; color: var(--fg); }
+  @media (max-width: 900px) { .rc-row { flex-direction: column; gap: 58px; } .rc-row figure { flex: none; width: 100%; } .rc-row figcaption { margin-top: 20px; } }
+
   /* a drawing opened: just the drawing, big */
   .rc-art { --w: min(calc(100vw - 180px), calc((100vh - 110px) * var(--r)), 1150px); width: var(--w); aspect-ratio: var(--r); cursor: zoom-out; filter: drop-shadow(0 2px 2px rgba(40, 34, 20, .25)) drop-shadow(0 14px 18px rgba(40, 34, 20, .18)); }
+  .rc-art.plain { --m: 26px; --w: min(calc(100vw - 250px), calc((100vh - 170px) * var(--r)), 1100px); filter: none; background: #f7f5f0; box-shadow: 0 0 0 var(--m) #f7f5f0, 0 0 0 calc(var(--m) + 6px) #1b1a18, 0 26px 44px 18px rgba(40, 34, 20, .22); }   /* opened: still in its frame */
   .lb .rc-art img { max-width: none; max-height: none; object-fit: fill; }
 
   /* opened: an archive card with the photo laid on it. The page behind goes soft and shows faintly through the card */
@@ -227,7 +244,7 @@ RECESS_CSS = <<CSS
   @media (max-width: 1024px) { .rc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
     .rc-wall { --u: 31vw; gap: 48px 4vw; } .rc-tape { width: 44px; height: 15px; margin: -7px 0 0 -22px; }
-    .rc-art { --w: min(calc(100vw - 32px), calc((100vh - 170px) * var(--r))); }
+    .rc-art { --w: min(calc(100vw - 32px), calc((100vh - 170px) * var(--r))); } .rc-art.plain { --m: 12px; --w: min(calc(100vw - 64px), calc((100vh - 210px) * var(--r))); }
     .hero.pt { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 104px; }
     .rc-switch { gap: 12px 20px; }
     .rc-switch button { font-size: 12px; }
@@ -277,12 +294,12 @@ RECESS_JS = <<'JS'
   document.addEventListener('keydown', function (e) { if (e.key === 'Tab') root.classList.add('tabbing'); });
   document.addEventListener('pointerdown', function () { root.classList.remove('tabbing'); });
 
-  // click a photo or a drawing to see it big. The arrows stay within the set you opened
-  var lb = document.getElementById('lb'), big = lb.querySelector('.rc-card'), at = 0, list = cards, art = [].slice.call(document.querySelectorAll('.rc-i'));
-  function show(i) { at = (i + list.length) % list.length; big.className = list === art ? 'rc-art' : 'rc-card'; big.innerHTML = list[at].querySelector('template').innerHTML; big.setAttribute('style', list[at].getAttribute('style')); }
-  function open(i, from) { list = from; lb.setAttribute('aria-label', from === art ? 'Illustration' : 'Photo'); show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lb.querySelector('.x').focus({ preventScroll: true }); }
+  // click a photo, a drawing or a design to see it big. The arrows stay within the set you opened
+  var lb = document.getElementById('lb'), big = lb.querySelector('.rc-card'), at = 0, list = cards, art = [].slice.call(document.querySelectorAll('.rc-i')), designs = [].slice.call(document.querySelectorAll('.rc-d'));
+  function show(i) { at = (i + list.length) % list.length; big.className = list === art ? 'rc-art' : list === designs ? 'rc-art plain' : 'rc-card'; big.innerHTML = list[at].querySelector('template').innerHTML; big.setAttribute('style', list[at].getAttribute('style')); }
+  function open(i, from) { list = from; lb.setAttribute('aria-label', from === art ? 'Illustration' : from === designs ? 'Design' : 'Photo'); show(i); lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lb.querySelector('.x').focus({ preventScroll: true }); }
   function close() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); list[at].focus({ preventScroll: true }); }
-  [cards, art].forEach(function (set) { set.forEach(function (c, i) { c.addEventListener('click', function () { open(i, set); }); }); });
+  [cards, art, designs].forEach(function (set) { set.forEach(function (c, i) { c.addEventListener('click', function () { open(i, set); }); }); });
   lb.querySelector('.pv').addEventListener('click', function (e) { e.stopPropagation(); show(at - 1); });
   lb.querySelector('.nx').addEventListener('click', function (e) { e.stopPropagation(); show(at + 1); });
   lb.addEventListener('click', close);
@@ -333,6 +350,12 @@ wall = ART.each_with_index.map do |(name, what, size, tilt, spots), i|
   %(        <button class="rc-i" type="button" style="--r:#{r.round(4)};--k:#{(Math.sqrt(r) * size).round(3)};--t:#{tilt}deg;--c:polygon(#{poly})" aria-haspopup="dialog"><img src="#{src}-s.jpg?v=#{ver}" alt="#{esc(what)}" loading="lazy">#{fix}<template><img src="#{src}.jpg?v=#{ver}" alt="#{esc(what)}"></template></button>)
 end.join("\n")
 
+row = DESIGNS.map do |file, title, line|
+  src = "images/designs/#{file}"; path = File.join(SITE, src); r = shapes[path].round(4)
+  img = %(<img src="#{src}?v=#{File.mtime(path).to_i.to_s(36)}" alt="#{esc(title)}")
+  %(        <figure style="--r:#{r}"><button class="rc-d" type="button" style="--r:#{r}" aria-haspopup="dialog">#{img} loading="lazy"><template>#{img}></template></button><figcaption><b>#{esc(title)}</b>#{esc(line)}</figcaption></figure>)
+end.join("\n")
+
 recess = <<~HTML
   #{page_head("#{PLAY_NAME} | Okjess").rstrip}
   #{EXTRA_CSS.rstrip}
@@ -367,7 +390,11 @@ recess = <<~HTML
   #{wall}
       </div>
     </section>
-    <section class="rc-set out" id="rc-designs" role="tabpanel" aria-label="Designs" hidden><p class="rc-soon">Coming soon.</p></section>
+    <section class="rc-set out" id="rc-designs" role="tabpanel" aria-label="Designs" hidden>
+      <div class="rc-row">
+  #{row}
+      </div>
+    </section>
   </main>
 
   <!-- the stamp on the cards: the logo, in slightly uneven ink -->
@@ -395,6 +422,6 @@ recess = <<~HTML
   #{RECESS_JS}
   #{tail}
 HTML
-recess = title_in_margins(recess).sub('&display=swap"', '&family=Reenie+Beanie&display=swap"').sub('.ag-tile, .rc-p', '.ag-tile, .rc-t, .rc-i')   # the cursor doesn't snap to the photos
+recess = title_in_margins(recess).sub('&display=swap"', '&family=Reenie+Beanie&display=swap"').sub('.ag-tile, .rc-p', '.ag-tile, .rc-t, .rc-i, .rc-d')   # the cursor doesn't snap to the photos
 File.write(File.join(SITE, "#{PLAY_SLUG}.html"), arrows(recess))
 puts "#{PLAY_SLUG}.html  #{recess.bytesize / 1024} KB"
