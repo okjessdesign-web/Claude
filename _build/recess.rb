@@ -117,20 +117,20 @@ DESC = {
 # The drawings, cut out and stuck to the wall. Pictures are in images/illustrations/, their scissor lines in _build/illustrations.json (made with _build/cut/).
 # One line each, in the order they hang:  ['name', 'what it is', size, tilt in degrees, where along the top it is taped (0 left to 1 right)]
 ART = [
-  ['papaya', 'Papaya cut in half', 0.88, -5, [0.45]],
+  ['papaya', 'Papaya cut in half', 0.95, -9, [0.55]],
   ['pomegranate', 'Pomegranates in ink and watercolour', 1.05, 2.5, [0.12, 0.9]],
   ['banana', 'Banana', 0.9, -3, [0.45]],
   ['tiger', 'Pencil sketch of a tiger', 1.3, 2, [0.45]],
   ['cat', 'Black and white cat', 1.0, 2, [0.72]],
   ['crocodile', 'Pencil sketch of a crocodile eating berries', 1.3, -1.5, [0.52]],
-  ['dragonfruit', 'Dragon fruit', 0.95, 4, [0.6]],
+  ['sackboy', 'Sackboy running', 1.15, 1.5, [0.42]],
   ['squid', 'Ink drawing of a squid', 1.3, -3, [0.2]],
   ['fish', 'Blue fish', 1.05, 3, [0.3]],
   ['felt-creature', 'Hand-sewn felt creature with big eyes', 1.2, 2, [0.53]],
   ['toucan', 'Toucan with a fish in its beak', 1.25, -2, [0.25, 0.82]],
   ['plums', 'Plums in ink and watercolour', 1.05, -2, [0.5]],
   ['lemur', 'Pencil sketch of a lemur holding up a fruit', 1.3, -1, [0.12, 0.86]],
-  ['sackboy', 'Sackboy running', 1.15, 1.5, [0.42]]
+  ['dragonfruit', 'Dragon fruit', 1.0, 3, [0.48]]
 ]
 
 RECESS_CSS = <<CSS
@@ -170,7 +170,7 @@ RECESS_CSS = <<CSS
   @media (prefers-reduced-motion: reduce) { .rc-dev .rc-t img { opacity: 1; filter: none; } .rc-dev .rc-t.in img, .rc-set { transition: none; } }
 
   /* the drawings: cut out with scissors, then taped up. Size follows area, so a long fish and a tall cat look equally big */
-  .rc-wall { --u: clamp(120px, 15vw, 290px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: clamp(48px, 5vw, 96px) 3vw; }
+  .rc-wall { --u: clamp(120px, 15.8vw, 300px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-around; gap: clamp(48px, 5vw, 96px) 3vw; }
   .rc-i { position: relative; flex: none; width: calc(var(--u) * var(--k)); aspect-ratio: var(--r); padding: 0; border: 0; background: none; cursor: zoom-in; transform: rotate(var(--t)); filter: drop-shadow(0 1px 1px rgba(40, 34, 20, .28)) drop-shadow(0 5px 6px rgba(40, 34, 20, .16)); -webkit-tap-highlight-color: transparent; }
   .rc-i img, .rc-art img { display: block; width: 100%; height: 100%; clip-path: var(--c); }
   .rc-tape { position: absolute; left: var(--x); top: var(--y); width: 58px; height: 19px; margin: -9px 0 0 -29px; transform: rotate(var(--a)); background: linear-gradient(90deg, rgba(255, 255, 255, .22), transparent 12% 88%, rgba(255, 255, 255, .22)), rgba(226, 210, 164, .86);
