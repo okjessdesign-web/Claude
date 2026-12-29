@@ -182,20 +182,11 @@ RECESS_CSS = <<CSS
   .rc-tape { position: absolute; left: var(--x); top: var(--y); width: 58px; height: 19px; margin: -9px 0 0 -29px; transform: rotate(var(--a)); background: linear-gradient(90deg, rgba(255, 255, 255, .22), transparent 12% 88%, rgba(255, 255, 255, .22)), rgba(226, 210, 164, .86);
     clip-path: polygon(0 0, 100% 0, 97% 14%, 100% 30%, 97.5% 46%, 100% 62%, 97% 80%, 100% 100%, 0 100%, 3% 84%, 0 68%, 2.5% 52%, 0 36%, 3% 18%); }
 
-  /* designs: each work lies on a loose sheet of grid paper, all the same height, nothing cropped. On hover the sheet twitches; the work stays still */
-  .rc-row { --edge: clamp(20px, 2.2vw, 44px); display: flex; align-items: flex-start; gap: clamp(32px, 4vw, 80px); }
-  .rc-row > .rc-d { flex: var(--r) 1 calc(var(--edge) * 2); min-width: 0; }
-  .rc-d { position: relative; display: block; box-sizing: border-box; width: 100%; padding: var(--edge); border: 0; background: none; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
-  .rc-d img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: var(--r); }
-  .rc-paper { position: absolute; inset: 0; transform: rotate(var(--t)); pointer-events: none; box-shadow: 0 1px 2px rgba(40, 34, 20, .2), 0 8px 14px -8px rgba(40, 34, 20, .22);
-    background: linear-gradient(rgba(84, 118, 150, .34) 1px, transparent 1px) 0 0 / 50px 50px, linear-gradient(90deg, rgba(84, 118, 150, .34) 1px, transparent 1px) 0 0 / 50px 50px,
-      linear-gradient(rgba(84, 118, 150, .2) 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, rgba(84, 118, 150, .2) 1px, transparent 1px) 0 0 / 10px 10px, rgba(249, 249, 246, .86); }
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .rc-d:hover .rc-paper { animation: rc-twitch 1.5s step-end infinite; } }
-  @keyframes rc-twitch {   /* a few quick jerks, then still, then again */
-    0% { transform: rotate(calc(var(--t) + 1.1deg)) translate(2px, -1px); } 6% { transform: rotate(calc(var(--t) - .8deg)) translate(-2px, 1px); }
-    12% { transform: rotate(calc(var(--t) + .5deg)) translate(1px, 2px); } 18% { transform: rotate(calc(var(--t) - .3deg)) translate(-1px, 0); } 24%, 100% { transform: rotate(var(--t)); }
-  }
-  @media (max-width: 900px) { .rc-row { flex-direction: column; gap: 52px; } .rc-row > .rc-d { flex: none; } }
+  /* designs: just the works, in one row at the same height, nothing cropped */
+  .rc-row { display: flex; align-items: flex-start; gap: clamp(24px, 3vw, 60px); }
+  .rc-d { flex: var(--r) 1 0; min-width: 0; display: block; padding: 0; border: 0; border-radius: 0; background: none; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .rc-d img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); }
+  @media (max-width: 900px) { .rc-row { flex-direction: column; align-items: stretch; gap: 32px; } .rc-d { flex: none; } }
 
   /* a drawing opened: just the drawing, big */
   .rc-art { position: relative; --w: min(calc(100vw - 180px), calc((100vh - 110px) * var(--r)), 1150px); width: var(--w); aspect-ratio: var(--r); cursor: zoom-out; filter: drop-shadow(0 2px 2px rgba(40, 34, 20, .25)) drop-shadow(0 14px 18px rgba(40, 34, 20, .18)); }
@@ -357,10 +348,10 @@ wall = ART.each_with_index.map do |(name, what, size, tilt, spots), i|
   %(        <button class="rc-i" type="button" style="--r:#{r.round(4)};--k:#{(Math.sqrt(r) * size).round(3)};--t:#{tilt}deg;--c:polygon(#{poly})" aria-haspopup="dialog"><img src="#{src}-s.jpg?v=#{ver}" alt="#{esc(what)}" loading="lazy">#{fix}<template><img src="#{src}.jpg?v=#{ver}" alt="#{esc(what)}"></template></button>)
 end.join("\n")
 
-row = DESIGNS.each_with_index.map do |(file, title, line), i|
+row = DESIGNS.map do |file, title, line|
   src = "images/designs/#{file}"; path = File.join(SITE, src); r = shapes[path].round(4)
   img = %(<img src="#{src}?v=#{File.mtime(path).to_i.to_s(36)}" alt="#{esc(title)}")
-  %(        <button class="rc-d" type="button" style="--r:#{r};--t:#{%w[-1.3deg .8deg -.7deg][i % 3]}" aria-haspopup="dialog"><span class="rc-paper" aria-hidden="true"></span>#{img} loading="lazy"><template>#{img}><p class="rc-about"><b>#{esc(title)}</b>#{esc(line)}</p></template></button>)
+  %(        <button class="rc-d" type="button" style="--r:#{r}" aria-haspopup="dialog">#{img} loading="lazy"><template>#{img}><p class="rc-about"><b>#{esc(title)}</b>#{esc(line)}</p></template></button>)
 end.join("\n")
 
 recess = <<~HTML
