@@ -133,7 +133,7 @@ ART = [
   ['dragonfruit', 'Dragon fruit', 1.0, 3, [0.48]]
 ]
 
-# The Designs tab, in order: [file in images/designs, title, line under it]
+# The Designs tab, in order: [file in images/designs, title, description], both shown once it's opened
 DESIGNS = [
   ['toppings.webp', 'Toppings', 'A premium jam brand made for charcuterie boards.'],
   ['indigenous-posters.webp', 'Indigenous Poster Series', 'Posters that reframe major Canadian cities through their Indigenous names.'],
@@ -182,19 +182,26 @@ RECESS_CSS = <<CSS
   .rc-tape { position: absolute; left: var(--x); top: var(--y); width: 58px; height: 19px; margin: -9px 0 0 -29px; transform: rotate(var(--a)); background: linear-gradient(90deg, rgba(255, 255, 255, .22), transparent 12% 88%, rgba(255, 255, 255, .22)), rgba(226, 210, 164, .86);
     clip-path: polygon(0 0, 100% 0, 97% 14%, 100% 30%, 97.5% 46%, 100% 62%, 97% 80%, 100% 100%, 0 100%, 3% 84%, 0 68%, 2.5% 52%, 0 36%, 3% 18%); }
 
-  /* designs: hung like a gallery. Thin black frames with a white mat, all the same height, a wall label under each */
-  .rc-row { --mat: clamp(16px, 1.7vw, 34px); --fr: 5px; display: flex; align-items: flex-start; gap: clamp(36px, 5vw, 100px); }
-  .rc-row figure { flex: var(--r) 1 calc((var(--mat) + var(--fr)) * 2); min-width: 0; margin: 0; }
-  .rc-d { display: block; box-sizing: border-box; width: 100%; padding: var(--mat); border: var(--fr) solid #1b1a18; border-radius: 0; background: #f7f5f0; cursor: zoom-in; -webkit-tap-highlight-color: transparent;
-    box-shadow: inset 0 2px 5px rgba(30, 26, 18, .22), 0 2px 3px rgba(40, 34, 20, .22), 0 16px 24px -8px rgba(40, 34, 20, .34); }
-  .rc-d img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); }
-  .rc-row figcaption { width: fit-content; max-width: 236px; margin-top: 30px; padding: 11px 14px 12px; background: #f7f5f0; box-shadow: 0 1px 2px rgba(40, 34, 20, .26); font-family: var(--label); font-weight: 500; font-size: 12px; line-height: 1.4; text-wrap: balance; color: var(--ink); }
-  .rc-row b { display: block; margin-bottom: 3px; font-weight: 500; color: var(--fg); }
-  @media (max-width: 900px) { .rc-row { flex-direction: column; gap: 58px; } .rc-row figure { flex: none; width: 100%; } .rc-row figcaption { margin-top: 20px; } }
+  /* designs: each work lies on a loose sheet of grid paper, all the same height, nothing cropped. On hover the sheet twitches; the work stays still */
+  .rc-row { --edge: clamp(20px, 2.2vw, 44px); display: flex; align-items: flex-start; gap: clamp(32px, 4vw, 80px); }
+  .rc-row > .rc-d { flex: var(--r) 1 calc(var(--edge) * 2); min-width: 0; }
+  .rc-d { position: relative; display: block; box-sizing: border-box; width: 100%; padding: var(--edge); border: 0; background: none; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+  .rc-d img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: var(--r); }
+  .rc-paper { position: absolute; inset: 0; transform: rotate(var(--t)); pointer-events: none; box-shadow: 0 1px 2px rgba(40, 34, 20, .2), 0 8px 14px -8px rgba(40, 34, 20, .22);
+    background: linear-gradient(rgba(84, 118, 150, .34) 1px, transparent 1px) 0 0 / 50px 50px, linear-gradient(90deg, rgba(84, 118, 150, .34) 1px, transparent 1px) 0 0 / 50px 50px,
+      linear-gradient(rgba(84, 118, 150, .2) 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, rgba(84, 118, 150, .2) 1px, transparent 1px) 0 0 / 10px 10px, rgba(249, 249, 246, .86); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .rc-d:hover .rc-paper { animation: rc-twitch 1.5s step-end infinite; } }
+  @keyframes rc-twitch {   /* a few quick jerks, then still, then again */
+    0% { transform: rotate(calc(var(--t) + 1.1deg)) translate(2px, -1px); } 6% { transform: rotate(calc(var(--t) - .8deg)) translate(-2px, 1px); }
+    12% { transform: rotate(calc(var(--t) + .5deg)) translate(1px, 2px); } 18% { transform: rotate(calc(var(--t) - .3deg)) translate(-1px, 0); } 24%, 100% { transform: rotate(var(--t)); }
+  }
+  @media (max-width: 900px) { .rc-row { flex-direction: column; gap: 52px; } .rc-row > .rc-d { flex: none; } }
 
   /* a drawing opened: just the drawing, big */
-  .rc-art { --w: min(calc(100vw - 180px), calc((100vh - 110px) * var(--r)), 1150px); width: var(--w); aspect-ratio: var(--r); cursor: zoom-out; filter: drop-shadow(0 2px 2px rgba(40, 34, 20, .25)) drop-shadow(0 14px 18px rgba(40, 34, 20, .18)); }
-  .rc-art.plain { --m: 26px; --w: min(calc(100vw - 250px), calc((100vh - 170px) * var(--r)), 1100px); filter: none; background: #f7f5f0; box-shadow: 0 0 0 var(--m) #f7f5f0, 0 0 0 calc(var(--m) + 6px) #1b1a18, 0 26px 44px 18px rgba(40, 34, 20, .22); }   /* opened: still in its frame */
+  .rc-art { position: relative; --w: min(calc(100vw - 180px), calc((100vh - 110px) * var(--r)), 1150px); width: var(--w); aspect-ratio: var(--r); cursor: zoom-out; filter: drop-shadow(0 2px 2px rgba(40, 34, 20, .25)) drop-shadow(0 14px 18px rgba(40, 34, 20, .18)); }
+  .rc-art.plain { --w: min(calc(100vw - 180px), calc((100vh - 220px) * var(--r)), 1100px); filter: none; }   /* a design opened: the work, with its title and description under it */
+  .rc-about { position: absolute; left: 0; top: 100%; width: 100%; max-width: 420px; margin: 16px 0 0; text-align: left; font-family: var(--label); font-weight: 500; font-size: clamp(13px, 1vw, 15px); line-height: 1.35; text-wrap: balance; color: var(--ink); }
+  .rc-about b { display: block; font-weight: 500; color: var(--fg); }
   .lb .rc-art img { max-width: none; max-height: none; object-fit: fill; }
 
   /* opened: an archive card with the photo laid on it. The page behind goes soft and shows faintly through the card */
@@ -244,7 +251,7 @@ RECESS_CSS = <<CSS
   @media (max-width: 1024px) { .rc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
     .rc-wall { --u: 31vw; gap: 48px 4vw; } .rc-tape { width: 44px; height: 15px; margin: -7px 0 0 -22px; }
-    .rc-art { --w: min(calc(100vw - 32px), calc((100vh - 170px) * var(--r))); } .rc-art.plain { --m: 12px; --w: min(calc(100vw - 64px), calc((100vh - 210px) * var(--r))); }
+    .rc-art { --w: min(calc(100vw - 32px), calc((100vh - 170px) * var(--r))); } .rc-art.plain { --w: min(calc(100vw - 32px), calc((100vh - 300px) * var(--r))); }
     .hero.pt { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 104px; }
     .rc-switch { gap: 12px 20px; }
     .rc-switch button { font-size: 12px; }
@@ -350,10 +357,10 @@ wall = ART.each_with_index.map do |(name, what, size, tilt, spots), i|
   %(        <button class="rc-i" type="button" style="--r:#{r.round(4)};--k:#{(Math.sqrt(r) * size).round(3)};--t:#{tilt}deg;--c:polygon(#{poly})" aria-haspopup="dialog"><img src="#{src}-s.jpg?v=#{ver}" alt="#{esc(what)}" loading="lazy">#{fix}<template><img src="#{src}.jpg?v=#{ver}" alt="#{esc(what)}"></template></button>)
 end.join("\n")
 
-row = DESIGNS.map do |file, title, line|
+row = DESIGNS.each_with_index.map do |(file, title, line), i|
   src = "images/designs/#{file}"; path = File.join(SITE, src); r = shapes[path].round(4)
   img = %(<img src="#{src}?v=#{File.mtime(path).to_i.to_s(36)}" alt="#{esc(title)}")
-  %(        <figure style="--r:#{r}"><button class="rc-d" type="button" style="--r:#{r}" aria-haspopup="dialog">#{img} loading="lazy"><template>#{img}></template></button><figcaption><b>#{esc(title)}</b>#{esc(line)}</figcaption></figure>)
+  %(        <button class="rc-d" type="button" style="--r:#{r};--t:#{%w[-1.3deg .8deg -.7deg][i % 3]}" aria-haspopup="dialog"><span class="rc-paper" aria-hidden="true"></span>#{img} loading="lazy"><template>#{img}><p class="rc-about"><b>#{esc(title)}</b>#{esc(line)}</p></template></button>)
 end.join("\n")
 
 recess = <<~HTML
