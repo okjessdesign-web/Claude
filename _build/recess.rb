@@ -24,7 +24,6 @@ PICS = [
   ['virgin-gorda-06.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026'],   # DSCF1255
   ['virgin-gorda-07.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026', "Framed by Justin", 'Handed off'],   # DSCF1275
   ['virgin-gorda-08.jpg', 'Virgin Gorda', 'British Virgin Islands', '2026', "Framed by Justin", 'Handed off'],   # DSCF1279
-  ['at-sea-01.jpg', 'At sea', nil, '2026'],   # DSCF1213
   ['dominican-republic-11.jpg', 'Puerto Plata', 'Dominican Republic', '2026', "Stussy model"],   # DSCF1139
   ['dominican-republic-01.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1149
   ['dominican-republic-02.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1155
@@ -33,7 +32,6 @@ PICS = [
   ['dominican-republic-06.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1162
   ['dominican-republic-07.jpg', 'Puerto Plata', 'Dominican Republic', '2026', "Maybe the most underwhelming jump shot ever lol\nFramed by Justin", 'Handed off'],   # DSCF1173
   ['dominican-republic-08.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1199
-  ['dominican-republic-09.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1200
   ['dominican-republic-10.jpg', 'Puerto Plata', 'Dominican Republic', '2026'],   # DSCF1208
   ['coimbra-23.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1031
   ['coimbra-01.jpg', 'Coimbra', 'Portugal', '2026'],   # DSCF1053
